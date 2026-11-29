@@ -1,0 +1,31 @@
+{
+  "timezone": "Asia/Kolkata",
+  "site": "https://www.darklightchess.com",
+  "safety": {
+    "publishApproved": false,
+    "_note": "Agent-written content is ALWAYS draft: true. The agent never flips draft to false; a human does that in a reviewed PR. publishApproved only unlocks the `publish-check` command, which lists drafts a human has marked reviewed.",
+    "neverTouchBranches": ["main"],
+    "weeklyBranchPrefix": "seo-agent/"
+  },
+  "limits": { "newKeywordsPerWeek": 50, "blogDraftsPerWeek": 2, "httpDelayMs": 1200, "httpRetries": 3 },
+  "markets": {
+    "USA": { "page": "/online-chess-classes-usa/", "code": "us" },
+    "UK": { "page": "/online-chess-classes-uk/", "code": "gb" },
+    "Australia": { "page": "/online-chess-classes-australia/", "code": "au", "note": "page exists but is noindex until verified local evidence is added" },
+    "India": { "page": "/online-chess-classes-india/", "code": "in" },
+    "Canada": { "page": "/online-chess-classes-canada/", "code": "ca" },
+    "Coimbatore": { "page": "/chess-classes-coimbatore/", "code": "in" }
+  },
+  "competitors": [
+    { "name": "Kingdom of Chess", "url": "https://www.kingdomofchess.com" },
+    { "name": "Chess Gaja", "url": "https://www.chessgaja.com" },
+    { "name": "Outschool", "url": "https://outschool.com" },
+    { "name": "ChessKid", "url": "https://www.chesskid.com" },
+    { "name": "Story Time Chess", "url": "https://www.storytimechess.com" },
+    { "name": "MM Chess", "url": "https://mmchess.org" },
+    { "name": "Chess Max Academy", "url": "https://www.chessmaxacademy.com" },
+    { "name": "US Chess Academy", "url": "https://www.uschessacademy.com" },
+    { "name": "Chess Institute of Canada", "url": "https://www.chessinstitute.ca" },
+    { "name": "Kaabil Kids", "url": "https://www.kaabilkids.com" }
+  ]
+}

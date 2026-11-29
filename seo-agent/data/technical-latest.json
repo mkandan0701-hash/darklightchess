@@ -1,0 +1,168 @@
+{
+  "week": "2026-W48",
+  "date": "2026-11-29",
+  "pages": 55,
+  "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 26
+  },
+  "issues": [
+    {
+      "severity": "low",
+      "check": "cwv",
+      "page": "/gallery/",
+      "msg": "<img> without width/height (layout shift): "
+    },
+    {
+      "severity": "low",
+      "check": "description",
+      "page": "/chess-classes-for-beginners/",
+      "msg": "description is 174 chars"
+    },
+    {
+      "severity": "low",
+      "check": "description",
+      "page": "/chess-classes-for-young-kids/",
+      "msg": "description is 166 chars"
+    },
+    {
+      "severity": "low",
+      "check": "description",
+      "page": "/",
+      "msg": "description is 175 chars"
+    },
+    {
+      "severity": "low",
+      "check": "description",
+      "page": "/one-to-one-chess-coaching/",
+      "msg": "description is 176 chars"
+    },
+    {
+      "severity": "low",
+      "check": "description",
+      "page": "/online-chess-classes/",
+      "msg": "description is 171 chars"
+    },
+    {
+      "severity": "low",
+      "check": "description",
+      "page": "/tournament-chess-coaching/",
+      "msg": "description is 169 chars"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/404.html",
+      "msg": "heading level skips from h1 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/about/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/chess-classes-for-young-kids/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/contact/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/courses/advanced/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/courses/advanced-beginner/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/courses/beginner/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/courses/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/courses/intermediate/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/courses/master/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/homeschool-chess-classes/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/online-chess-classes/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "headings",
+      "page": "/privacy-policy/",
+      "msg": "heading level skips from h2 to h4"
+    },
+    {
+      "severity": "low",
+      "check": "title",
+      "page": "/blog/how-tournaments-build-your-childs-confidence/",
+      "msg": "title is 67 chars (may truncate in results)"
+    },
+    {
+      "severity": "low",
+      "check": "title",
+      "page": "/blog/",
+      "msg": "title is 68 chars (may truncate in results)"
+    },
+    {
+      "severity": "low",
+      "check": "title",
+      "page": "/chess-classes-for-beginners/",
+      "msg": "title is 78 chars (may truncate in results)"
+    },
+    {
+      "severity": "low",
+      "check": "title",
+      "page": "/contact/",
+      "msg": "title is 68 chars (may truncate in results)"
+    },
+    {
+      "severity": "low",
+      "check": "title",
+      "page": "/online-chess-classes/",
+      "msg": "title is 69 chars (may truncate in results)"
+    },
+    {
+      "severity": "low",
+      "check": "title",
+      "page": "/tournament-chess-coaching/",
+      "msg": "title is 71 chars (may truncate in results)"
+    }
+  ]
+}

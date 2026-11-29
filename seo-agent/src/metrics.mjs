@@ -1,0 +1,116 @@
+// Metrics collection (Fri/Sun), weekly report and dashboard data.
+// Every number carries provenance: measured (API) or unavailable. There are no
+// estimates mixed in; where an estimate is shown it is labelled "estimate".
+import { join } from "node:path";
+import { readdirSync, existsSync } from "node:fs";
+import { parseCsv } from "./lib/csv.mjs";
+import { DATA, REPORTS, AGENT_DIR, BLOG_DIR, readText, readJson, writeJson, writeText, parseFrontmatter, isoWeek, today } from "./lib/util.mjs";
+import { gscQuery, ga4Report, ahrefsStatus } from "./lib/integrations.mjs";
+import { log } from "./lib/log.mjs";
+
+const U = "unknown";
+const dirV = (r, i) => r.dimensionValues?.[i]?.value;
+const metV = (r, i) => Number(r.metricValues?.[i]?.value ?? 0);
+
+export function sumGsc(rows) {
+  const clicks = rows.reduce((a, r) => a + r.clicks, 0), impressions = rows.reduce((a, r) => a + r.impressions, 0);
+  const pos = impressions ? rows.reduce((a, r) => a + r.position * r.impressions, 0) / impressions : null;
+  return { clicks, impressions, ctr: impressions ? clicks / impressions : null, avgPosition: pos };
+}
+
+export async function collectMetrics() {
+  const week = isoWeek(), date = today();
+  const m = { week, date, search: { status: "unavailable" }, analytics: { status: "unavailable" }, backlinks: { status: "unavailable" }, content: {}, technical: {}, keywords: {} };
+
+  const gscTotals = await gscQuery({ days: 7, dimensions: ["date"], rowLimit: 100 });
+  if (gscTotals.status === "ok") {
+    const byCountry = await gscQuery({ days: 7, dimensions: ["country"], rowLimit: 25 });
+    const queries = await gscQuery({ days: 7, dimensions: ["query"], rowLimit: 100 });
+    m.search = {
+      status: "measured", source: gscTotals.source, ...sumGsc(gscTotals.data),
+      byCountry: byCountry.status === "ok" ? byCountry.data.map((r) => ({ country: r.keys[0], clicks: r.clicks, impressions: r.impressions, position: r.position })) : U,
+      topQueries: queries.status === "ok" ? queries.data.map((r) => ({ query: r.keys[0], clicks: r.clicks, impressions: r.impressions, position: r.position })) : U,
+    };
+  } else m.search = { status: "unavailable", requirement: gscTotals.requirement };
+
+  const sessions = await ga4Report({ days: 7, dimensions: ["country"], metrics: ["sessions"] });
+  const events = await ga4Report({ days: 7, dimensions: ["country", "landingPage"], metrics: ["eventCount"], eventNames: ["generate_lead", "whatsapp_click"] });
+  if (sessions.status === "ok") {
+    const ev = events.status === "ok" ? events.data : [];
+    const sum = (name) => ev.filter((r) => dirV(r, 2) === name).reduce((a, r) => a + metV(r, 0), 0);
+    m.analytics = {
+      status: "measured", source: sessions.source,
+      organicSessions: sessions.data.reduce((a, r) => a + metV(r, 0), 0),
+      sessionsByCountry: sessions.data.map((r) => ({ country: dirV(r, 0), sessions: metV(r, 0) })),
+      formSubmissions: events.status === "ok" ? sum("generate_lead") : U,
+      whatsappClicks: events.status === "ok" ? sum("whatsapp_click") : U,
+      leadsByLandingPage: ev.filter((r) => dirV(r, 2) === "generate_lead").map((r) => ({ country: dirV(r, 0), page: dirV(r, 1), leads: metV(r, 0) })),
+      demoBookings: "unknown (no dedicated GA4 event; add a booking-confirmation event or count from the CRM)",
+    };
+  } else m.analytics = { status: "unavailable", requirement: sessions.requirement };
+
+  const bl = ahrefsStatus();
+  m.backlinks = bl.status === "ok" ? { status: "token-present", note: "Ahrefs fetch not implemented in this build; see automation-setup.md" } : { status: "unavailable", requirement: bl.requirement, referringDomains: U };
+
+  const kws = parseCsv(readText(join(DATA, "keywords.csv")));
+  m.keywords = { tracked: kws.length, discoveredThisWeek: kws.filter((k) => k.date_discovered >= weekStart(date)).length, withKnownVolume: kws.filter((k) => k.volume && k.volume !== U && k.volume !== "unknown").length };
+  const posts = readdirSync(BLOG_DIR).filter((f) => f.endsWith(".md")).map((f) => parseFrontmatter(readText(join(BLOG_DIR, f))).data);
+  m.content = { published: posts.filter((p) => p?.draft === "false").length, pendingDrafts: posts.filter((p) => p?.draft !== "false").length };
+  const tech = readJson(join(DATA, "technical-latest.json"), null);
+  m.technical = tech ? { status: "measured (static build audit)", counts: tech.counts, auditedOn: tech.date } : { status: "not yet run" };
+
+  writeJson(join(DATA, "metrics", `${week}.json`), m);
+  log("info", "metrics", `search=${m.search.status} analytics=${m.analytics.status}`);
+  return m;
+}
+
+function weekStart(date) {
+  const d = new Date(date + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
+const pct = (a, b) => (typeof a === "number" && typeof b === "number" && b !== 0 ? `${(((a - b) / b) * 100).toFixed(0)}%` : "n/a");
+const f = (v, d = 0) => (typeof v === "number" ? v.toFixed(d) : U);
+
+export function loadHistory() {
+  const dir = join(DATA, "metrics");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((x) => /^\d{4}-W\d\d\.json$/.test(x)).sort().map((x) => readJson(join(dir, x)));
+}
+
+export function weeklyReport(cur, prev) {
+  const s = cur.search, p = prev?.search, a = cur.analytics, pa = prev?.analytics;
+  const row = (label, c, pv, d = 0) => `| ${label} | ${f(c, d)} | ${f(pv, d)} | ${pct(c, pv)} |`;
+  return [
+    `# Weekly SEO report ${cur.week}`, "", `Generated ${cur.date} (Asia/Kolkata). **Measured** = from official APIs. **unknown / unavailable** = no data source connected; nothing is estimated.`, "",
+    "## Search (Google Search Console, last 7 days)",
+    s.status === "measured" ? ["| Metric | This week | Last week | Change |", "|---|---|---|---|", row("Clicks", s.clicks, p?.clicks), row("Impressions", s.impressions, p?.impressions), row("CTR %", s.ctr * 100, p?.ctr != null ? p.ctr * 100 : undefined, 2), row("Avg position", s.avgPosition, p?.avgPosition, 1)].join("\n") : `Unavailable. ${s.requirement}`,
+    "", "## Organic traffic and leads (GA4, last 7 days)",
+    a.status === "measured" ? [`- Organic sessions: ${a.organicSessions} (last week ${f(pa?.organicSessions)})`, `- Form submissions (generate_lead): ${a.formSubmissions}`, `- WhatsApp clicks: ${a.whatsappClicks}`, `- Demo bookings: ${a.demoBookings}`,
+      `- Conversion rate (leads/sessions): ${typeof a.formSubmissions === "number" && a.organicSessions ? ((a.formSubmissions / a.organicSessions) * 100).toFixed(2) + "%" : U}`].join("\n") : `Unavailable. ${a.requirement}`,
+    "", "## Backlinks / referring domains", cur.backlinks.status === "unavailable" ? `unknown. ${cur.backlinks.requirement}` : cur.backlinks.note,
+    "", "## Content and keywords (counted from the repo)",
+    `- Published articles: ${cur.content.published}; pending drafts awaiting review: ${cur.content.pendingDrafts}`,
+    `- Keywords tracked: ${cur.keywords.tracked} (${cur.keywords.discoveredThisWeek} discovered this week; ${cur.keywords.withKnownVolume} with a known volume)`,
+    "", "## Technical", cur.technical.counts ? `${cur.technical.counts.high} high / ${cur.technical.counts.medium} medium / ${cur.technical.counts.low} low issues (audit ${cur.technical.auditedOn}).` : "Audit not run yet.",
+    "", "## Actions needing a human", "- Review pending drafts and open PRs from `seo-agent/` branches.", "- Connect any credential listed in `seo-agent/data/integration-requirements.md`.",
+  ].join("\n") + "\n";
+}
+
+export function monthlyRollup(history) {
+  const last4 = history.slice(-4), prev4 = history.slice(-8, -4);
+  const tot = (arr, fn) => (arr.length && arr.every((h) => typeof fn(h) === "number") ? arr.reduce((a, h) => a + fn(h), 0) : null);
+  const rows = [["Clicks", (h) => (h.search.status === "measured" ? h.search.clicks : null)], ["Impressions", (h) => (h.search.status === "measured" ? h.search.impressions : null)], ["Organic sessions", (h) => (h.analytics.status === "measured" ? h.analytics.organicSessions : null)], ["Form submissions", (h) => (h.analytics.status === "measured" ? h.analytics.formSubmissions : null)], ["WhatsApp clicks", (h) => (h.analytics.status === "measured" ? h.analytics.whatsappClicks : null)]];
+  return [`# Monthly comparison (last ${last4.length} weeks vs previous ${prev4.length})`, "", "| Metric | Last 4 weeks | Previous 4 weeks | Change |", "|---|---|---|---|",
+    ...rows.map(([l, fn]) => `| ${l} | ${f(tot(last4, fn))} | ${f(tot(prev4, fn))} | ${pct(tot(last4, fn), tot(prev4, fn))} |`), "", "unknown = a week in the window had no measured data."].join("\n") + "\n";
+}
+
+export async function runReport() {
+  const week = isoWeek();
+  const cur = await collectMetrics();
+  const hist = loadHistory();
+  const prev = hist.filter((h) => h.week < week).pop();
+  writeText(join(REPORTS, `weekly-${week}.md`), weeklyReport(cur, prev) + "\n" + monthlyRollup(hist));
+  writeText(join(AGENT_DIR, "dashboard", "data.js"), `window.SEO_DATA = ${JSON.stringify({ generated: today(), history: hist })};\n`);
+  return { week };
+}

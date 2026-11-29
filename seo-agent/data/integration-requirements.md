@@ -1,0 +1,3 @@
+- **Google Search Console**: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property.
+- **Keyword volume provider**: set DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD (DataForSEO), or wire Ahrefs/Semrush, to fill volume. Until then volume and difficulty stay 'unknown'.
+- **Backlinks / referring domains**: set AHREFS_API_TOKEN (or Semrush key). Without it backlink counts and referring domains are 'unknown'. Google Search Console 'Links' report can be checked manually meanwhile.
