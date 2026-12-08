@@ -6,7 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { EMAIL, PHONE_DISPLAY, PRIMARY_BRANCH, SITE_NAME } from "../consts";
 
-const lastUpdated = "28 October 2026";
+const lastUpdated = "8 December 2026";
 ---
 
 <BaseLayout
@@ -36,7 +36,7 @@ const lastUpdated = "28 October 2026";
         <ul>
           <li>your name, email address and phone or WhatsApp number;</li>
           <li>the student's age group, chess experience, preferred class mode and course;</li>
-          <li>your country and time zone (the time zone is filled in automatically from your browser, and you can change it);</li>
+          <li>your country and time zone (the time zone is filled in automatically from your browser, and you can change it), and, if you choose to give them, your city and preferred class days and times;</li>
           <li>any message you write, and the page you submitted the form from.</li>
         </ul>
         <p>We do not ask for the student's full name, date of birth or school, and we don't collect payment details through this website.</p>
@@ -74,6 +74,11 @@ const lastUpdated = "28 October 2026";
         <h2>Your choices</h2>
         <p>
           You can ask to see, correct or delete the information we hold about you or your child, or ask us to stop contacting you, by emailing <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or calling {PHONE_DISPLAY}.
+        </p>
+
+        <h2>Visitors from Australia</h2>
+        <p>
+          If you are in Australia, we handle your information in line with the Australian Privacy Principles as they apply to us. We are based in India, and the services listed above (FormSubmit, our student management system, Vercel and Google) may store or process your information outside Australia, including in India and the United States. You can ask to see or correct your information, or make a complaint, using the contact details above. If you are not satisfied with our response, you can contact the Office of the Australian Information Commissioner (<a href="https://www.oaic.gov.au/" rel="noopener">oaic.gov.au</a>).
         </p>
 
         <h2>Changes</h2>

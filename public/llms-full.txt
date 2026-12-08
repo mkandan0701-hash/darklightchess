@@ -23,6 +23,7 @@ Details: https://www.darklightchess.com/coaches/
 
 ## Fees
 - United States: private 1-to-1 lessons US$15 per hour (fixed USD price). Canada: CA$15 per hour (fixed CAD price). Group prices on request.
+- Australia: from INR 1,000 per hour, about A$17 at recent rates (indicative, not a fixed AUD price).
 - Elsewhere, lessons start from INR 1,000 per hour; other currencies are indicative conversions only. Siblings learning together get a discount. https://www.darklightchess.com/pricing/
 
 ## Time zones (India is UTC+5:30, no daylight saving)
@@ -30,6 +31,7 @@ Details: https://www.darklightchess.com/coaches/
 - Germany, Netherlands, Belgium, Switzerland, Norway: India is 4.5 h ahead in winter (CET), 3.5 h in summer.
 - UAE and Oman: India is 1.5 h ahead all year.
 - Qatar, Saudi Arabia, Kuwait, Bahrain: India is 2.5 h ahead all year.
+- Australia is ahead of India: NSW, Victoria, ACT, Tasmania 4.5 h (5.5 h in Australian daylight time, Oct–Apr); Queensland 4.5 h all year; South Australia 4 h (5 h in daylight time); Northern Territory 4 h; Western Australia 2.5 h all year.
 More: https://www.darklightchess.com/class-timings/
 
 ## Country pages
@@ -45,6 +47,7 @@ More: https://www.darklightchess.com/class-timings/
 - USA: https://www.darklightchess.com/online-chess-classes-usa/
 - Canada: https://www.darklightchess.com/online-chess-classes-canada/
 - India: https://www.darklightchess.com/online-chess-classes-india/
+- Australia: https://www.darklightchess.com/online-chess-classes-australia/ (online only; no Australian branch or local coach)
 - FAQ: https://www.darklightchess.com/faq/
 
 ## Site pages

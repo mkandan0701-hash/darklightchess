@@ -13,7 +13,7 @@ const groups = [
       { question: "What is Darklight Chess Academy?", answer: "A chess academy based in Coimbatore, Tamil Nadu, India. It teaches live online chess classes to students worldwide and offline classes at two centres in Coimbatore." },
       { question: "Who runs the academy?", answer: "The founder is Karuppasamy and the co-founder and head coach is Manikandan." },
       { question: "Who are the coaches?", answer: "They include Marimuthu K, who represented India at the Olympiad in Greece in 2021, Mega Chakraborty, an Asian silver medalist who represented India at the World Women Championship in 2024, and Gopinath, an Open FIDE title winner. The full list is on the coaches page." },
-      { question: "Which countries do your students come from?", answer: "More than 30 countries, including the UK, UAE, Oman, Qatar, Saudi Arabia, Kuwait, Bahrain, Germany, the Netherlands, Belgium, Switzerland, Norway, the US and Canada." },
+      { question: "Which countries do your students come from?", answer: "More than 30 countries, including the UK, UAE, Oman, Qatar, Saudi Arabia, Kuwait, Bahrain, Germany, the Netherlands, Belgium, Switzerland, Norway, the US, Canada and Australia." },
       { question: "Do you have physical centres?", answer: "Yes, two in Coimbatore: Saibaba Colony and Sowripalayam. Everywhere else, classes are online." },
     ],
   },
@@ -30,7 +30,7 @@ const groups = [
   {
     heading: "Fees and the free chess assessment",
     items: [
-      { question: "How much do lessons cost?", answer: "Lessons start from ₹1,000 per hour. Fees are set in Indian rupees, and our pricing page shows indicative amounts in other currencies." },
+      { question: "How much do lessons cost?", answer: "Private one-to-one lessons are a fixed US$15 per hour in the United States and CA$15 per hour in Canada. Everywhere else, lessons start from ₹1,000 per hour, set in Indian rupees, and our pricing page shows indicative amounts in other currencies." },
       { question: "Is the first class free?", answer: "Yes. The first session is a free chess assessment, with no commitment: a coach plays with the student and recommends a level." },
       { question: "Is there a sibling discount?", answer: "Yes, siblings learning together get a discount." },
       { question: "How do I book the free chess assessment?", answer: "Use the form on any country page or the contact section of the homepage, or message us on WhatsApp at +91 83001 55259." },
@@ -44,6 +44,7 @@ const groups = [
       { question: "How far are the UAE and Oman from India?", answer: "India is 1½ hours ahead of the UAE and Oman, all year." },
       { question: "How far are Qatar, Saudi Arabia, Kuwait and Bahrain from India?", answer: "India is 2½ hours ahead of these countries, all year." },
       { question: "How far is Central Europe from India?", answer: "India is 4½ hours ahead of Germany, the Netherlands, Belgium, Switzerland and Norway in winter, and 3½ hours ahead in summer." },
+      { question: "How far is Australia from India?", answer: "Australia is ahead of India. Sydney, Melbourne and Canberra are 4½ hours ahead (5½ during Australian daylight time), Brisbane is 4½ hours ahead all year, Adelaide is 4 hours ahead (5 in daylight time), and Perth is 2½ hours ahead all year." },
     ],
   },
   {
@@ -52,7 +53,7 @@ const groups = [
       { question: "What age can a child start?", answer: "Our beginner level starts at age 4. There is no upper age limit, and adults can join too." },
       { question: "Can complete beginners join?", answer: "Yes. The beginner track assumes no prior knowledge." },
       { question: "Do you prepare students for tournaments?", answer: "Yes. Tournament coaching can be built around an event the student has entered, with the games reviewed afterwards." },
-      { question: "Will lessons give my child a chess rating?", answer: "Ratings come from playing in rated tournaments, such as ECF events in England or FIDE-rated events. Lessons prepare the student to play well in them." },
+      { question: "Will lessons give my child a chess rating?", answer: "Ratings come from playing in rated tournaments, such as ECF events in England, ACF-rated events in Australia or FIDE-rated events. Lessons prepare the student to play well in them." },
       { question: "Can my child also join a local chess club?", answer: "Yes. Many families combine a local club for games with online coaching for structured training." },
       { question: "Do you teach adults?", answer: "Yes, from complete beginners to improving players." },
     ],
@@ -83,7 +84,7 @@ const all = groups.flatMap((g) => g.items);
         </>
       ))}
       <FaqSchema items={all} />
-      <p style="margin-top:1.4rem;">See also: <a href="/pricing/">fees</a>, <a href="/class-timings/">class timings</a>, and country pages for the <a href="/online-chess-classes-uk/">UK</a>, <a href="/online-chess-classes-uae/">UAE</a> and <a href="/online-chess-classes-europe/">Europe</a>.</p>
+      <p style="margin-top:1.4rem;">See also: <a href="/pricing/">fees</a>, <a href="/class-timings/">class timings</a>, and country pages for the <a href="/online-chess-classes-uk/">UK</a>, <a href="/online-chess-classes-uae/">UAE</a>, <a href="/online-chess-classes-europe/">Europe</a> and <a href="/online-chess-classes-australia/">Australia</a>.</p>
     </div>
   </section>
   <section class="section"><div class="container"><CtaBanner /></div></section>

@@ -4,7 +4,7 @@
 import { join } from "node:path";
 import { readdirSync, existsSync } from "node:fs";
 import { parseCsv } from "./lib/csv.mjs";
-import { DATA, REPORTS, AGENT_DIR, BLOG_DIR, readText, readJson, writeJson, writeText, parseFrontmatter, isoWeek, today } from "./lib/util.mjs";
+import { DATA, REPORTS, AGENT_DIR, BLOG_DIR, readText, readJson, writeJson, writeText, parseFrontmatter, isoWeek, today, config } from "./lib/util.mjs";
 import { gscQuery, ga4Report, ahrefsStatus } from "./lib/integrations.mjs";
 import { log } from "./lib/log.mjs";
 
@@ -49,6 +49,13 @@ export async function collectMetrics() {
     };
   } else m.analytics = { status: "unavailable", requirement: sessions.requirement };
 
+  // Per-market segments (currently Australia) for markets with gscCountry/ga4Country in config.json.
+  m.markets = {};
+  for (const [name, mk] of Object.entries(config().markets)) {
+    if (!mk.gscCountry) continue;
+    m.markets[name] = await collectMarket(mk, m.analytics);
+  }
+
   const bl = ahrefsStatus();
   m.backlinks = bl.status === "ok" ? { status: "token-present", note: "Ahrefs fetch not implemented in this build; see automation-setup.md" } : { status: "unavailable", requirement: bl.requirement, referringDomains: U };
 
@@ -62,6 +69,47 @@ export async function collectMetrics() {
   writeJson(join(DATA, "metrics", `${week}.json`), m);
   log("info", "metrics", `search=${m.search.status} analytics=${m.analytics.status}`);
   return m;
+}
+
+// One market's search + lead numbers. GA4 figures are filtered from the
+// already-fetched country breakdowns, so no extra GA4 calls are made.
+async function collectMarket(mk, analytics) {
+  const out = { page: mk.page, search: { status: "unavailable" }, analytics: { status: "unavailable" } };
+  const totals = await gscQuery({ days: 7, dimensions: ["date"], rowLimit: 100, country: mk.gscCountry });
+  if (totals.status === "ok") {
+    const pages = await gscQuery({ days: 7, dimensions: ["page"], rowLimit: 10, country: mk.gscCountry });
+    const queries = await gscQuery({ days: 7, dimensions: ["query"], rowLimit: 25, country: mk.gscCountry });
+    out.search = {
+      status: "measured", ...sumGsc(totals.data),
+      topPages: pages.status === "ok" ? pages.data.map((r) => ({ page: r.keys[0], clicks: r.clicks, impressions: r.impressions, position: r.position })) : U,
+      topQueries: queries.status === "ok" ? queries.data.map((r) => ({ query: r.keys[0], clicks: r.clicks, impressions: r.impressions, position: r.position })) : U,
+    };
+  } else out.search = { status: "unavailable", requirement: totals.requirement };
+  if (analytics.status === "measured") {
+    const sessions = (analytics.sessionsByCountry ?? []).filter((r) => r.country === mk.ga4Country).reduce((a, r) => a + r.sessions, 0);
+    const leadRows = (analytics.leadsByLandingPage ?? []).filter((r) => r.country === mk.ga4Country);
+    const leads = leadRows.reduce((a, r) => a + r.leads, 0);
+    out.analytics = { status: "measured", organicSessions: sessions, formSubmissions: leads, leadsByLandingPage: leadRows, conversionRate: sessions ? leads / sessions : null };
+  }
+  out.paidEnrolments = "unknown (count from the CRM; not available to this agent)";
+  return out;
+}
+
+function marketSection(name, mk, prevMk) {
+  const s = mk.search, a = mk.analytics;
+  const lines = [`## ${name} (organic, last 7 days)`];
+  if (s.status === "measured") {
+    lines.push(`- Clicks: ${s.clicks} (last week ${f(prevMk?.search?.clicks)}, ${pct(s.clicks, prevMk?.search?.clicks)})`,
+      `- Impressions: ${s.impressions} (last week ${f(prevMk?.search?.impressions)}, ${pct(s.impressions, prevMk?.search?.impressions)})`,
+      `- Average position: ${f(s.avgPosition, 1)}`);
+    if (Array.isArray(s.topPages) && s.topPages.length) lines.push("", "| Top landing page | Clicks | Impressions | Position |", "|---|---|---|---|", ...s.topPages.slice(0, 5).map((r) => `| ${r.page} | ${r.clicks} | ${r.impressions} | ${f(r.position, 1)} |`));
+    if (Array.isArray(s.topQueries) && s.topQueries.length) lines.push("", "| Top query | Clicks | Impressions | Position |", "|---|---|---|---|", ...s.topQueries.slice(0, 10).map((r) => `| ${r.query} | ${r.clicks} | ${r.impressions} | ${f(r.position, 1)} |`));
+  } else lines.push(`- Search Console: unavailable. ${s.requirement ?? ""}`);
+  lines.push("", a.status === "measured"
+    ? `- Organic sessions: ${a.organicSessions}; enquiries (generate_lead): ${a.formSubmissions}; conversion rate: ${a.conversionRate != null ? (a.conversionRate * 100).toFixed(2) + "%" : U}`
+    : "- GA4: unavailable (see the GA4 section above).");
+  lines.push(`- Paid enrolments from organic: ${mk.paidEnrolments}`, `- Landing page: ${mk.page}`);
+  return lines.join("\n");
 }
 
 function weekStart(date) {
@@ -88,6 +136,7 @@ export function weeklyReport(cur, prev) {
     "", "## Organic traffic and leads (GA4, last 7 days)",
     a.status === "measured" ? [`- Organic sessions: ${a.organicSessions} (last week ${f(pa?.organicSessions)})`, `- Form submissions (generate_lead): ${a.formSubmissions}`, `- WhatsApp clicks: ${a.whatsappClicks}`, `- Demo bookings: ${a.demoBookings}`,
       `- Conversion rate (leads/sessions): ${typeof a.formSubmissions === "number" && a.organicSessions ? ((a.formSubmissions / a.organicSessions) * 100).toFixed(2) + "%" : U}`].join("\n") : `Unavailable. ${a.requirement}`,
+    ...Object.entries(cur.markets ?? {}).flatMap(([name, mk]) => ["", marketSection(name, mk, prev?.markets?.[name])]),
     "", "## Backlinks / referring domains", cur.backlinks.status === "unavailable" ? `unknown. ${cur.backlinks.requirement}` : cur.backlinks.note,
     "", "## Content and keywords (counted from the repo)",
     `- Published articles: ${cur.content.published}; pending drafts awaiting review: ${cur.content.pendingDrafts}`,

@@ -23,7 +23,7 @@ export const CATEGORIES = {
 const LOCATIONS = {
   USA: ["usa", "in the us", "eastern time", "pacific time", "new york", "california", "texas", "new jersey", "florida"],
   UK: ["uk", "london", "england", "manchester", "birmingham"],
-  Australia: ["australia", "sydney", "melbourne", "brisbane", "perth"],
+  Australia: ["australia", "sydney", "melbourne", "brisbane", "perth", "adelaide", "canberra", "gold coast", "newcastle"],
   India: ["india", "chennai", "bangalore", "hyderabad", "tamil nadu"],
   Canada: ["canada", "ontario", "toronto"],
   Coimbatore: ["coimbatore", "near me coimbatore", "peelamedu coimbatore", "rs puram coimbatore", "saibaba colony coimbatore", "tamil nadu coimbatore"],
@@ -65,7 +65,7 @@ export function classifyIntent(k) {
   return "informational";
 }
 
-const MARKET_WEIGHT = { USA: 3, Coimbatore: 3, UK: 2, Canada: 2, India: 2, Australia: 1 };
+const MARKET_WEIGHT = { USA: 3, Coimbatore: 3, Australia: 3, UK: 2, Canada: 2, India: 2 };
 const INTENT_WEIGHT = { transactional: 3, commercial: 3, informational: 1 };
 
 export function priorityOf(market, intent, category) {
@@ -207,8 +207,15 @@ export async function runKeywords() {
 
   // 2) template-generated ideas
   const picked = pickNew(generateCandidates(site, blogByKey), known, Math.max(0, cfg.limits.newKeywordsPerWeek - added.length));
-  const metrics = await keywordMetrics(picked.map((p) => p.keyword));
+  // Volumes are requested per market, with that market's Google Ads location
+  // code from config.json, so Australian keywords get Australian volumes (not US).
+  const metricsByMarket = new Map();
+  for (const country of new Set(picked.map((p) => p.country))) {
+    const words = picked.filter((p) => p.country === country).map((p) => p.keyword);
+    metricsByMarket.set(country, await keywordMetrics(words, cfg.markets[country]?.locationCode));
+  }
   for (const p of picked) {
+    const metrics = metricsByMarket.get(p.country);
     const vol = metrics.status === "ok" ? metrics.data[p.keyword] ?? "unknown" : "unknown";
     added.push({
       keyword: p.keyword, country: p.country, category: p.category, search_intent: p.search_intent,

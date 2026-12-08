@@ -319,6 +319,14 @@
     // The CRM API only accepts international-format phone numbers (+1…, +91…),
     // but parents usually type local numbers — normalize using the chosen country.
     // US and Canada share +1 and 10-digit local numbers, so they must not get +91.
+    // Other countries use their dial code, with the local trunk "0" removed
+    // (e.g. Australian mobile 0412 345 678 → +61412345678).
+    const DIAL_CODES = {
+      "Australia": "61", "New Zealand": "64", "United Kingdom": "44", "Ireland": "353",
+      "Germany": "49", "Netherlands": "31", "Switzerland": "41", "Belgium": "32", "Norway": "47",
+      "United Arab Emirates": "971", "Qatar": "974", "Saudi Arabia": "966", "Kuwait": "965",
+      "Bahrain": "973", "Oman": "968", "Singapore": "65",
+    };
     function normalizePhone(raw, country) {
       let p = String(raw).replace(/[\s().-]/g, "");
       if (p.startsWith("+")) return p;
@@ -327,6 +335,11 @@
       if (northAmerica) {
         if (/^1\d{10}$/.test(p)) return "+" + p;
         if (/^\d{10}$/.test(p)) return "+1" + p;
+      }
+      const dial = DIAL_CODES[country];
+      if (dial) {
+        if (p.startsWith(dial) && !p.startsWith("0")) return "+" + p;
+        return "+" + dial + p.replace(/^0+/, "");
       }
       p = p.replace(/^0+/, "");
       if (/^91\d{10}$/.test(p)) return "+" + p;
@@ -340,15 +353,18 @@
         email: data.email,
         phone: normalizePhone(data.phone, data.country),
         source: "website",
-        // The webhook requires availability to run coach-matching; this form
-        // doesn't collect it, so send a wide-open placeholder.
-        available_days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-        available_time: "Flexible",
+        // The webhook requires availability to run coach-matching. Days and time
+        // are optional on the form, so fall back to a wide-open placeholder.
+        available_days: data.days ? data.days.split(", ") : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        available_time: data.preferred_time || "Flexible",
         notes: [
           `Course: ${data.course}`,
           `Mode: ${data.mode}`,
           `Age group: ${data.age}`,
           data.country ? `Country: ${data.country}` : "",
+          data.city ? `City: ${data.city}` : "",
+          data.preferred_time ? `Preferred time: ${data.preferred_time}` : "",
+          data.days ? `Preferred days: ${data.days}` : "",
           data.timezone ? `Time zone: ${data.timezone}` : "",
           data.experience ? `Experience: ${data.experience}` : "",
           data.heard ? `Heard via: ${data.heard}` : "",
@@ -421,7 +437,12 @@
         return;
       }
 
-      const data = Object.fromEntries(new FormData(form).entries());
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      // Checkbox group: entries() keeps only one value, so collect all of them.
+      const days = formData.getAll("days");
+      if (days.length) data.days = days.join(", ");
+      else delete data.days;
       // Honeypot filled in → almost certainly a bot. Pretend success, send nothing.
       const isBot = !!data._honey;
       delete data._honey;
@@ -445,38 +466,41 @@
       statusBox.className = "form-status";
       statusBox.textContent = "";
 
-      // Push the lead into the CRM (fire-and-forget — failures are logged, not surfaced to the user)
-      try {
-        sendToCrm(data).catch((err) => console.error("[CRM] lead push errored", err));
-      } catch (_) { /* network unavailable — email still goes out */ }
-
-      let delivered = false;
-      try {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: `New enquiry: ${data.course} — ${data.name}`,
-            _template: "table",
-            ...data,
-          }),
+      // Send to the CRM and the email inbox in parallel. The enquiry counts as
+      // delivered if either one accepts it.
+      const crmPush = sendToCrm(data)
+        .then((res) => res.ok)
+        .catch((err) => {
+          console.error("[CRM] lead push errored", err);
+          return false;
         });
-        delivered = res.ok;
-      } catch (_) {
-        delivered = false;
-      }
+      const emailPush = fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `New enquiry: ${data.course} — ${data.name}`,
+          _template: "table",
+          ...data,
+        }),
+      })
+        .then((res) => res.ok)
+        .catch(() => false);
+      const [crmOk, emailOk] = await Promise.all([crmPush, emailPush]);
+      const delivered = crmOk || emailOk;
 
       const waText = encodeURIComponent(
         `Hi Darklight Chess Academy! I'm ${data.name}${data.country ? ` from ${data.country}` : ""}. I'd like to enquire about "${data.course}" (${data.mode}, age group ${data.age}). ${data.message || ""}`
       );
       const waLink = `https://wa.me/${WHATSAPP}?text=${waText}`;
 
-      // GA4 conversion (key event). gtag only exists when PUBLIC_GA4_ID is set at build time.
-      if (typeof window.gtag === "function") {
+      // GA4 conversion (key event), only for enquiries that actually reached us.
+      // gtag only exists when PUBLIC_GA4_ID is set at build time.
+      if (delivered && typeof window.gtag === "function") {
         window.gtag("event", "generate_lead", {
           lead_course: data.course,
           lead_mode: data.mode,
           lead_country: data.country || "",
+          lead_city: data.city || "",
           lead_timezone: data.timezone || "",
           lead_age: data.age,
           lead_heard: data.heard || "",
@@ -493,13 +517,13 @@
         form.reset();
         prefillTimezone();
       } else {
-        statusBox.className = "form-status ok";
+        // Neither the email nor the CRM accepted it: say so, and keep the form
+        // filled in so the parent can retry or send the same details on WhatsApp.
+        statusBox.className = "form-status fail";
         statusBox.innerHTML =
-          `✅ Thank you, <strong>${escapeHtml(data.name)}</strong>! Your enquiry has been recorded.<br/>` +
-          `To reach us instantly, <a href="${waLink}" target="_blank" rel="noopener"><strong>send it on WhatsApp →</strong></a> ` +
-          `or call <a href="tel:+918300155259">+91 83001 55259</a>.`;
-        form.reset();
-        prefillTimezone();
+          `Sorry, <strong>${escapeHtml(data.name)}</strong>, we couldn't send your enquiry just now. ` +
+          `Please <a href="${waLink}" target="_blank" rel="noopener"><strong>send it on WhatsApp →</strong></a>, ` +
+          `call <a href="tel:+918300155259">+91 83001 55259</a>, or try again in a moment.`;
       }
       submitBtn.disabled = false;
       submitBtn.textContent = "Submit Enquiry ♞";

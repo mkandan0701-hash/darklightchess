@@ -50,11 +50,21 @@ const timeZoneSuggestions = [
   ["America/Vancouver", "Canada Pacific (Vancouver)"],
   ["America/Halifax", "Atlantic (Halifax)"],
   ["America/St_Johns", "Newfoundland and Labrador"],
+  ["Australia/Sydney", "Australia Eastern (Sydney, Melbourne, Canberra, Hobart)"],
+  ["Australia/Brisbane", "Queensland (Brisbane, Gold Coast; no daylight time)"],
+  ["Australia/Adelaide", "South Australia (Adelaide)"],
+  ["Australia/Darwin", "Northern Territory (Darwin)"],
+  ["Australia/Perth", "Western Australia (Perth)"],
+  ["Pacific/Auckland", "New Zealand"],
   ["Europe/London", "UK"],
   ["Asia/Dubai", "UAE"],
   ["Asia/Kolkata", "India"],
 ];
-const heardOptions = ["Google search", "ChatGPT or another AI assistant", "Friend or family", "Outschool or a class directory", "Social media", "Other"];
+// Optional scheduling preferences. Sent to the CRM as available_days /
+// available_time so coaches can match a slot (see public/assets/js/main.js).
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const timeOptions = ["Weekday after school", "Weekday evening", "Weekend morning", "Weekend afternoon", "Flexible"];
+const heardOptions =["Google search", "ChatGPT or another AI assistant", "Friend or family", "Outschool or a class directory", "Social media", "Other"];
 const pagePath = Astro.url.pathname;
 ---
 
@@ -68,7 +78,7 @@ const pagePath = Astro.url.pathname;
     </div>
     <div class="form-group">
       <label for="fPhone">Phone / WhatsApp *</label>
-      <input type="tel" id="fPhone" name="phone" placeholder="Include country code, e.g. +1, +44, +91" autocomplete="tel" required />
+      <input type="tel" id="fPhone" name="phone" placeholder="Include country code, e.g. +1, +44, +61, +91" autocomplete="tel" required />
       <small class="err"></small>
     </div>
   </div>
@@ -108,6 +118,27 @@ const pagePath = Astro.url.pathname;
       <small class="err"></small>
     </div>
   </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="fCity">City (optional)</label>
+      <input type="text" id="fCity" name="city" placeholder="e.g. Sydney, Toronto, London" autocomplete="address-level2" maxlength="80" />
+    </div>
+    <div class="form-group">
+      <label for="fTime">Preferred Class Time (optional)</label>
+      <select id="fTime" name="preferred_time">
+        <option value="">Choose a time</option>
+        {timeOptions.map((t) => <option>{t}</option>)}
+      </select>
+    </div>
+  </div>
+  <fieldset class="form-group form-days">
+    <legend>Preferred Days (optional)</legend>
+    <div class="day-options">
+      {days.map((d) => (
+        <label><input type="checkbox" name="days" value={d} /> {d}</label>
+      ))}
+    </div>
+  </fieldset>
   <div class="form-row">
     <div class="form-group">
       <label for="fMode">Preferred Mode *</label>
@@ -154,7 +185,7 @@ const pagePath = Astro.url.pathname;
   </div>
   <div class="form-group">
     <label for="fMsg">Message (optional)</label>
-    <textarea id="fMsg" name="message" rows="3" placeholder="Preferred days and times, or anything about the student's chess so far…"></textarea>
+    <textarea id="fMsg" name="message" rows="3" placeholder="Anything about the student's chess so far…"></textarea>
   </div>
   <div class="form-group form-consent">
     <label for="fConsent">

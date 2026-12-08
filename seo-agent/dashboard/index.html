@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>SEO dashboard · Darklight Chess Academy</title>
+<style>
+  :root { --ink: #16181d; --muted: #5b6270; --line: #e3e6eb; --bg: #f7f8fa; --card: #fff; --accent: #5b3fd1; --up: #1a7f4b; --down: #b42318; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eceef2; --muted: #a3a9b5; --line: #2c313a; --bg: #14161a; --card: #1c1f25; --accent: #a796ff; --up: #4cc38a; --down: #ff7a6e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 28px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: 0.9rem; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; }
+  .tabs button { font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .tile .label { color: var(--muted); font-size: 0.8rem; }
+  .tile .value { font-size: 1.5rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tile .delta { font-size: 0.8rem; color: var(--muted); }
+  .tile .delta.up { color: var(--up); } .tile .delta.down { color: var(--down); }
+  .unknown { color: var(--muted); font-size: 1rem; font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; }
+  .note { color: var(--muted); font-size: 0.85rem; }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SEO dashboard</h1>
+  <p class="sub" id="generated"></p>
+  <div class="tabs" role="group" aria-label="Market" id="tabs"></div>
+  <section aria-live="polite">
+    <h2 id="scopeTitle"></h2>
+    <div class="tiles" id="tiles"></div>
+    <h2>Week by week</h2>
+    <div class="wrap"><table id="history"></table></div>
+    <div id="detail"></div>
+    <p class="note">Every figure comes from Google Search Console or GA4 via the SEO agent (<code>node seo-agent/cli.mjs report</code>). "unknown" means the data source isn't connected yet; nothing is estimated. Paid enrolments come from the CRM and are not tracked here.</p>
+  </section>
+</main>
+<script src="data.js"></script>
+<script>
+(function () {
+  const data = window.SEO_DATA || { history: [] };
+  const hist = data.history || [];
+  const markets = [...new Set(hist.flatMap((h) => Object.keys(h.markets || {})))];
+  const scopes = ["All markets", ...markets];
+  let scope = markets.includes("Australia") ? "Australia" : "All markets";
+
+  const el = (id) => document.getElementById(id);
+  const fmt = (v, d = 0) => (typeof v === "number" ? v.toLocaleString("en-AU", { maximumFractionDigits: d, minimumFractionDigits: d }) : "unknown");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // Normalise a week's metrics to one shape for the chosen scope.
+  function view(h) {
+    if (!h) return null;
+    if (scope === "All markets") {
+      const s = h.search || {}, a = h.analytics || {};
+      return {
+        clicks: s.status === "measured" ? s.clicks : null, impressions: s.status === "measured" ? s.impressions : null,
+        position: s.status === "measured" ? s.avgPosition : null,
+        sessions: a.status === "measured" ? a.organicSessions : null, leads: a.status === "measured" ? a.formSubmissions : null,
+        whatsapp: a.status === "measured" ? a.whatsappClicks : null, topPages: null, topQueries: s.topQueries,
+      };
+    }
+    const m = (h.markets || {})[scope];
+    if (!m) return { clicks: null, impressions: null, position: null, sessions: null, leads: null, whatsapp: null };
+    const s = m.search || {}, a = m.analytics || {};
+    return {
+      clicks: s.status === "measured" ? s.clicks : null, impressions: s.status === "measured" ? s.impressions : null,
+      position: s.status === "measured" ? s.avgPosition : null,
+      sessions: a.status === "measured" ? a.organicSessions : null, leads: a.status === "measured" ? a.formSubmissions : null,
+      whatsapp: null, topPages: s.topPages, topQueries: s.topQueries,
+    };
+  }
+
+  function tile(label, cur, prev, d = 0, lowerIsBetter = false) {
+    let delta = "";
+    if (typeof cur === "number" && typeof prev === "number") {
+      const diff = cur - prev;
+      const good = lowerIsBetter ? diff < 0 : diff > 0;
+      delta = `<div class="delta ${diff === 0 ? "" : good ? "up" : "down"}">${diff > 0 ? "+" : ""}${fmt(diff, d)} vs last week</div>`;
+    }
+    const value = typeof cur === "number" ? fmt(cur, d) : '<span class="unknown">unknown</span>';
+    return `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div>${delta}</div>`;
+  }
+
+  function render() {
+    el("generated").textContent = `Data generated ${data.generated || "never"} · ${hist.length} week(s) of history`;
+    el("tabs").innerHTML = scopes.map((s) => `<button type="button" aria-pressed="${s === scope}" data-scope="${esc(s)}">${esc(s)}</button>`).join("");
+    el("scopeTitle").textContent = `${scope}: latest week (${hist.length ? hist[hist.length - 1].week : "no data"})`;
+    const cur = view(hist[hist.length - 1]), prev = view(hist[hist.length - 2]);
+    const rate = (v) => (v && typeof v.leads === "number" && v.sessions ? (v.leads / v.sessions) * 100 : null);
+    el("tiles").innerHTML = cur ? [
+      tile("Organic clicks", cur.clicks, prev && prev.clicks),
+      tile("Impressions", cur.impressions, prev && prev.impressions),
+      tile("Avg position", cur.position, prev && prev.position, 1, true),
+      tile("Organic sessions", cur.sessions, prev && prev.sessions),
+      tile("Enquiries (form)", cur.leads, prev && prev.leads),
+      tile("Lead conversion %", rate(cur), rate(prev), 2),
+    ].join("") : '<p class="note">No history yet.</p>';
+
+    const rows = hist.map((h) => ({ week: h.week, v: view(h) })).reverse();
+    el("history").innerHTML = `<thead><tr><th>Week</th><th class="num">Clicks</th><th class="num">Impressions</th><th class="num">Avg position</th><th class="num">Sessions</th><th class="num">Enquiries</th></tr></thead><tbody>` +
+      rows.map((r) => `<tr><td>${esc(r.week)}</td><td class="num">${fmt(r.v.clicks)}</td><td class="num">${fmt(r.v.impressions)}</td><td class="num">${fmt(r.v.position, 1)}</td><td class="num">${fmt(r.v.sessions)}</td><td class="num">${fmt(r.v.leads)}</td></tr>`).join("") + "</tbody>";
+
+    const list = (title, items, key) => Array.isArray(items) && items.length
+      ? `<h2>${title}</h2><div class="wrap"><table><thead><tr><th>${key === "page" ? "Page" : "Query"}</th><th class="num">Clicks</th><th class="num">Impressions</th><th class="num">Position</th></tr></thead><tbody>` +
+        items.slice(0, 10).map((r) => `<tr><td>${esc(r[key])}</td><td class="num">${fmt(r.clicks)}</td><td class="num">${fmt(r.impressions)}</td><td class="num">${fmt(r.position, 1)}</td></tr>`).join("") + "</tbody></table></div>"
+      : "";
+    el("detail").innerHTML = cur ? list("Top landing pages", cur.topPages, "page") + list("Top queries", cur.topQueries, "query") : "";
+  }
+
+  el("tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-scope]");
+    if (!b) return;
+    scope = b.dataset.scope;
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

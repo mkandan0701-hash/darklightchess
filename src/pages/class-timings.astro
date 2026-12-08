@@ -13,6 +13,10 @@ const zones = [
   { zone: "Qatar, Saudi Arabia, Kuwait, Bahrain (AST)", standard: 3, link: "/online-chess-classes-qatar/" },
   { zone: "US Eastern (ET)", standard: -5, daylight: -4, link: "/online-chess-classes-usa/" },
   { zone: "Canada Eastern (ET)", standard: -5, daylight: -4, link: "/online-chess-classes-canada/" },
+  { zone: "Australia Eastern: NSW, VIC, ACT, TAS (AEST / AEDT)", standard: 10, daylight: 11, link: "/online-chess-classes-australia/" },
+  { zone: "Queensland (AEST)", standard: 10, link: "/online-chess-classes-australia/" },
+  { zone: "South Australia (ACST / ACDT)", standard: 9.5, daylight: 10.5, link: "/online-chess-classes-australia/" },
+  { zone: "Western Australia (AWST)", standard: 8, link: "/online-chess-classes-australia/" },
 ];
 const faqs = [
   {
@@ -25,14 +29,14 @@ const faqs = [
   },
   {
     question: "Do class times change when clocks change?",
-    answer: "India does not change its clocks, so for countries that do (UK, Europe, US, Canada) the gap to India shifts by one hour. We agree the slot in your local time and keep it there.",
+    answer: "India does not change its clocks, so for countries that do (UK, Europe, US, Canada and parts of Australia) the gap to India shifts by one hour. We agree the slot in your local time and keep it there.",
   },
 ];
 ---
 
 <BaseLayout
   title="Chess Class Timings by Time Zone | Darklight Chess Academy"
-  description="Online chess class timings for the UK, Gulf, Europe, US and India. Flexible slots with a time-zone table showing the gap to India."
+  description="Online chess class timings for the UK, Gulf, Europe, US, Australia and India. Flexible slots with a time-zone table showing the gap to India."
   path="/class-timings/"
 >
   <PageHero

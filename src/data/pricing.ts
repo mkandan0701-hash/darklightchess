@@ -23,6 +23,8 @@ export const currencies: Record<string, CurrencyApprox> = {
   EUR: { code: "EUR", label: "euros", symbol: "€", approx: 10 },
   CHF: { code: "CHF", label: "Swiss francs", symbol: "CHF ", approx: 9.5 },
   NOK: { code: "NOK", label: "Norwegian kroner", symbol: "NOK ", approx: 115 },
+  // Added 2026-12-08 as an indicative conversion only; no AUD price is confirmed.
+  AUD: { code: "AUD", label: "Australian dollars", symbol: "A$", approx: 17 },
   USD: { code: "USD", label: "US dollars", symbol: "$", approx: 11 },
   CAD: { code: "CAD", label: "Canadian dollars", symbol: "CA$", approx: 15 },
 };

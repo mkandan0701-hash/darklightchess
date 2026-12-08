@@ -551,24 +551,76 @@ export const baseMarkets: Market[] = [
     formMode: "Online (India)",
   },
   {
-    // Not published: the site has no Australia-specific evidence yet (no
-    // results, testimonials or confirmed AU slots). Owner to supply before
-    // flipping `published` to true.
+    // Published 2026-12-08. Owner confirmed the academy currently teaches
+    // students in Australia. No Australian testimonials, results, AUD price or
+    // fixed AU timetable are confirmed yet, so `proof` stays empty and fees are
+    // shown only as an indicative conversion. Add real AU evidence here when the
+    // owner supplies it (testimonials need the parent's written permission).
+    // Organisation links below were checked on 2026-12-08.
     slug: "australia",
     path: "/online-chess-classes-australia/",
-    published: false,
+    published: true,
     countryName: "Australia",
     hreflang: "en-AU",
     ogLocale: "en_AU",
-    title: "Online Chess Classes in Australia | Darklight Chess Academy",
+    title: "Online Kids Chess Coaching in Australia | Darklight Chess Academy",
     description:
-      "Live online chess classes for students in Australia, scheduled around AEST/AEDT, ACST and AWST. Group or one-to-one coaching, beginner to tournament level.",
-    eyebrow: "Online Chess Classes · Australia",
-    heroTitle: "Online Chess Classes in <span class='gold'>Australia</span>",
-    heroSubtitle: "Live coaching from our team in India, scheduled around Australian time zones.",
+      "Live online chess coaching for Australian kids aged 4+, timed for AEST/AEDT, ACST and AWST. Group or 1-to-1, beginner to ACF tournament level. Free assessment.",
+    eyebrow: "Online Chess Coaching · Australia",
+    heroTitle: "Online Chess Coaching for Kids in <span class='gold'>Australia</span>",
+    heroSubtitle:
+      "Live lessons with a coach, booked in your local time, from first moves to ACF-rated junior tournaments.",
+    answer:
+      "Darklight Chess Academy teaches live online chess lessons to children in Australia. A coach teaches on a shared digital board, in a small group or one-to-one, from age 4 to tournament level. Lessons are booked in your local time, whether you are on AEST, ACST or AWST, and the first session, a chess assessment, is free.",
+    quickFacts: [
+      "<strong>Format:</strong> live online with a coach on a shared digital board, as a small group, one-to-one or a sibling class",
+      "<strong>Who we teach:</strong> we already coach students in Australia, alongside families in more than 30 countries",
+      "<strong>Ages:</strong> from age 4 to teenagers, plus adults",
+      "<strong>Levels:</strong> five levels, from complete beginner to tournament players",
+      "<strong>Time zones:</strong> AEST/AEDT, ACST/ACDT and AWST, with daylight saving handled for you",
+      "<strong>Location:</strong> fully online; we have no branches or coaches based in Australia",
+      "<strong>First step:</strong> a free chess assessment with a coach",
+    ],
+    sections: [
+      {
+        eyebrow: "How it works",
+        heading: "How do online chess lessons work for Australian children?",
+        paragraphs: [
+          "Each lesson is live. The coach and student share a digital chessboard and talk on video, so the coach can set a position, ask the child to find a move and explain the idea straight away. Between lessons, the coach sets puzzles and short practice games and reviews the student's own games, so mistakes are fixed rather than repeated.",
+          'Lessons follow a five-level curriculum, from <a href="/courses/beginner/">beginner</a> to <a href="/courses/advanced/">advanced</a>, and the free assessment decides where your child starts. Read more <a href="/about/">about the academy and how we teach</a>, or our guide to whether <a href="/blog/are-online-chess-classes-effective/">online chess classes are effective</a>.',
+        ],
+      },
+      {
+        eyebrow: "Ages and levels",
+        heading: "Which ages and levels do you teach?",
+        paragraphs: [
+          'Our beginner level starts at age 4, with short, game-based lessons for <a href="/chess-classes-for-young-kids/">young children</a>. Primary-school children usually join a small group, and older or more experienced students often move to <a href="/one-to-one-chess-coaching/">one-to-one lessons</a> or <a href="/tournament-chess-coaching/">tournament coaching</a>. Complete beginners are welcome, and adults can join too.',
+        ],
+      },
+      {
+        eyebrow: "Across Australia",
+        heading: "Coaching families in Sydney, Melbourne, Brisbane, Perth, Adelaide and Canberra",
+        paragraphs: [
+          "All our lessons are online, so where you live in Australia only changes your time zone. We have no Australian branch or locally based coach. For face-to-face games, your child can also join a local club or junior league, and many families combine the two.",
+          'Sydney and NSW (AEST/AEDT): junior events run through the <a href="https://www.nswjcl.org.au/" rel="noopener">NSW Junior Chess League</a> and the <a href="https://nswca.org.au/" rel="noopener">NSW Chess Association</a>.',
+          'Melbourne and Victoria (AEST/AEDT): <a href="https://www.chessvictoria.org.au/" rel="noopener">Chess Victoria</a> is the state association.',
+          'Brisbane, the Gold Coast and Queensland (AEST, no daylight saving): the <a href="https://caq.org.au/" rel="noopener">Chess Association of Queensland</a> is the state body for organised chess.',
+          'Canberra (AEST/AEDT): the <a href="https://actjcl.org.au/" rel="noopener">ACT Junior Chess League</a> runs junior and interschool events, most of them ACF-rated.',
+          'Adelaide and South Australia (ACST/ACDT): the <a href="https://sachess.org.au/" rel="noopener">South Australian Chess Association</a> manages state events.',
+          "Perth and Western Australia (AWST, no daylight saving): the Chess Association of Western Australia runs state events. Perth is the closest Australian city to India's time zone, just 2½ hours ahead.",
+        ],
+      },
+      {
+        eyebrow: "Coaches",
+        heading: "Who will teach my child?",
+        paragraphs: [
+          'The academy was founded by Karuppasamy (FIDE ID 45033021), and the co-founder and head coach is Manikandan (FIDE ID 45033064). Our coaches include Marimuthu K, who represented India at the Chess Olympiad in Greece in 2021, and Mega Chakraborty, an Asian silver medalist who represented India at the World Women Championship in 2024. Every coach teaches in English. Meet <a href="/coaches/">all of our coaches</a>.',
+        ],
+      },
+    ],
     intro: [
-      "Australia is among the countries our online students join from. Classes are live with a coach on a shared digital board, as a group batch or one-to-one.",
-      "Australia is ahead of India — by 4½ to 5½ hours on the east coast and 2½ hours in Perth — so Australian after-school hours fall around midday in India. Tell us your time zone when you book the free chess assessment and we'll confirm the slots that are open.",
+      "Darklight Chess Academy is based in Coimbatore, India, and coaches students in Australia entirely online. Every lesson is live with a coach, not a pre-recorded video, and runs as a small group, a one-to-one session or a sibling class.",
+      "Australia is ahead of India, by 4½ to 5½ hours on the east coast and 2½ hours in Perth, so Australian after-school hours fall in the Indian daytime. Tell us your time zone and preferred days when you book the free chess assessment, and we'll confirm the slots that are open in your local time.",
     ],
     timeZones: [
       { zone: "Eastern — NSW, VIC, ACT, TAS", standard: 10, daylight: 11 },
@@ -579,25 +631,70 @@ export const baseMarkets: Market[] = [
     ],
     exampleZone: "Eastern — NSW, VIC, ACT, TAS",
     examples: [
-      { day: "Saturday", hour: 10 },
+      { day: "Monday", hour: 16 },
       { day: "Wednesday", hour: 17 },
+      { day: "Thursday", hour: 18.5 },
+      { day: "Saturday", hour: 10 },
     ],
     dstNote:
       "Daylight time in NSW, Victoria, the ACT, Tasmania and South Australia runs from the first Sunday in October to the first Sunday in April. Queensland, the NT and WA don't change their clocks, and neither does India.",
     chessContext: {
-      heading: "Chess Ratings in Australia",
+      heading: "Chess Ratings and Junior Tournaments in Australia",
       paragraphs: [
-        "Australian tournaments are generally rated by the Australian Chess Federation (ACF), with state associations running junior and open events.",
-        `Our ${TOURNAMENT_LINK} can be built around an event your child has entered.`,
+        'Over-the-board tournaments in Australia are generally rated by the <a href="https://auschess.org.au/" rel="noopener">Australian Chess Federation (ACF)</a>, whose members are the state and territory chess associations. ACF ratings come in two kinds, Classic and Quick, and the rating lists are updated four times a year. Some states also keep their own junior ratings.',
+        "For children, the usual path is a local junior event or an interschool competition, then state championships, and later national events such as the Australian Junior Chess Championships, usually held in January in a different city each year.",
+        `Online coaching doesn't limit where your child competes. Our ${TOURNAMENT_LINK} can be built around an event your child has entered, and coaches review their tournament games afterwards.`,
       ],
     },
     proof: { heading: "", items: [] },
     faqs: [
       {
-        question: "What time are online chess classes for students in Australia?",
+        question: "What time are online chess lessons for students in Australia?",
         answer:
-          "Classes are booked in your local time. A 5:00 pm weekday class in Sydney is 12:30 pm in India during Australian winter (11:30 am during daylight time). Share your time zone and preferred days when you book the free chess assessment.",
+          "Lessons are booked in your local time. A 5:00 pm weekday lesson in Sydney is 12:30 pm in India during Australian standard time and 11:30 am during daylight time. Share your time zone and preferred days when you book the free chess assessment, and we confirm the open slots.",
       },
+      {
+        question: "Do you handle daylight saving in Australia?",
+        answer:
+          "Yes. NSW, Victoria, the ACT, Tasmania and South Australia move their clocks forward from the first Sunday in October to the first Sunday in April, while Queensland, the Northern Territory and Western Australia do not. India never changes its clocks, so we adjust your lesson so it stays at the same local time for you.",
+      },
+      {
+        question: "Do you have a chess centre or coach in my Australian city?",
+        answer:
+          "No. All our Australian lessons are online, taught live by coaches based in India. Families in Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra and elsewhere join the same live classes, and your child can still play at a local club or junior league.",
+      },
+      {
+        question: "What age can my child start online chess lessons?",
+        answer:
+          "Our beginner level starts at age 4, with short, game-based lessons. There is no upper age limit, and the free chess assessment tells us which level your child should start at.",
+      },
+      {
+        question: "Is online chess coaching effective for kids?",
+        answer:
+          "It can be, when lessons are live and interactive. The coach sees every move on the shared board, corrects mistakes as they happen and reviews the child's own games between lessons. Children also save travel time, so it is easier to keep a regular weekly routine.",
+      },
+      {
+        question: "Can online lessons help my child get an ACF rating?",
+        answer:
+          "Lessons don't issue a rating. A child gets an ACF rating by playing in ACF-rated tournaments, often run by a state association or junior league. Our tournament coaching prepares your child for those events and reviews their games afterwards.",
+      },
+      {
+        question: "How much do online chess lessons cost for Australian families?",
+        answer:
+          "Lessons start from ₹1,000 per hour, set in Indian rupees, which is about A$17 at recent exchange rates. Siblings learning together get a discount, and the first session, a chess assessment, is free. Ask us for the exact amount for your preferred format when you enquire.",
+      },
+      {
+        question: "How do we start?",
+        answer:
+          "Book the free chess assessment with the form on this page or message us on WhatsApp. A coach plays with your child, assesses their level, and we suggest a group or one-to-one slot that fits your time zone.",
+      },
+    ],
+    currencies: ["AUD"],
+    lastUpdated: "2026-12-08",
+    relatedPosts: [
+      "what-age-should-a-child-start-chess-lessons",
+      "are-online-chess-classes-effective",
+      "how-to-choose-an-online-chess-coach",
     ],
     formMode: "Online (International batch)",
   },

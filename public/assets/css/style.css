@@ -733,6 +733,12 @@ ul { list-style: none; }
 .form-consent input[type="checkbox"] { width: 18px; height: 18px; margin-top: 0.15rem; flex-shrink: 0; accent-color: var(--purple); }
 .form-consent a { color: var(--purple); text-decoration: underline; }
 .form-group.form-consent.invalid label { color: #e03131; }
+/* Preferred days: a wrapping row of small checkbox chips */
+.form-days { border: 0; padding: 0; min-width: 0; }
+.form-days legend { font-size: 0.8rem; font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; padding: 0; }
+.day-options { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+.form-group .day-options label { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; font-weight: 500; cursor: pointer; }
+.form-group .day-options input[type="checkbox"] { width: 18px; height: 18px; padding: 0; margin: 0; accent-color: var(--purple); }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Landing pages (online hub / country pages) ---------- */

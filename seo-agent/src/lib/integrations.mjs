@@ -45,7 +45,8 @@ async function googleToken(scope) {
 
 const dateAgo = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
 
-export async function gscQuery({ days = 28, dimensions = ["query", "page"], rowLimit = 1000 } = {}) {
+// `country` (ISO 3166-1 alpha-3, lower case, e.g. "aus") limits results to searchers in that country.
+export async function gscQuery({ days = 28, dimensions = ["query", "page"], rowLimit = 1000, country } = {}) {
   const site = process.env.GSC_SITE_URL; // e.g. sc-domain:darklightchess.com
   if (!site || !process.env.GOOGLE_SERVICE_ACCOUNT_JSON)
     return requirement("Google Search Console", "set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property.");
@@ -55,7 +56,10 @@ export async function gscQuery({ days = 28, dimensions = ["query", "page"], rowL
     const res = await polite(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ startDate: dateAgo(days + 2), endDate: dateAgo(2), dimensions, rowLimit }),
+      body: JSON.stringify({
+        startDate: dateAgo(days + 2), endDate: dateAgo(2), dimensions, rowLimit,
+        ...(country ? { dimensionFilterGroups: [{ filters: [{ dimension: "country", operator: "equals", expression: country }] }] } : {}),
+      }),
     });
     if (!res.ok) throw new Error(`GSC HTTP ${res.status}`);
     return { status: "ok", source: "Google Search Console API", data: (await res.json()).rows ?? [] };

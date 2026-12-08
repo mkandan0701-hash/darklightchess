@@ -18,12 +18,18 @@ const MODULES = {
   "aeo-geo": runAeoGeo, content: runContent, "faq-social": runFaqAndSocial,
   onpage: runOnpage, report: runReport,
 };
+// Weekly plan (see seo-agent/weekly-workflow.md):
+// Mon technical audit + Search Console review, Tue keywords + competitors,
+// Wed blog drafts, Thu FAQ/AEO + schema/on-page validation, Fri GEO authority
+// and backlink opportunities, Sat performance report. "sunday" is kept as an
+// alias for the report so older schedules keep working.
 const DAYS = {
-  monday: ["keywords", "competitors", "technical"],
-  tuesday: ["aeo-geo"],
-  wednesday: ["content", "faq-social"],
-  thursday: ["onpage", "technical"],
-  friday: ["technical", "onpage"],
+  monday: ["technical"],
+  tuesday: ["keywords", "competitors"],
+  wednesday: ["content"],
+  thursday: ["faq-social", "onpage"],
+  friday: ["aeo-geo"],
+  saturday: ["report"],
   sunday: ["report"],
   all: ["keywords", "competitors", "technical", "aeo-geo", "content", "faq-social", "onpage", "report"],
 };
@@ -54,7 +60,7 @@ else if (MODULES[cmd] || DAYS[cmd]) {
   for (const m of MODULES[cmd] ? [cmd] : DAYS[cmd]) await runModule(m, state, week);
 } else {
   console.log(`Usage: node seo-agent/cli.mjs <command> [--force]
-  Weekly:  monday | tuesday | wednesday | thursday | friday | sunday | all
+  Weekly:  monday | tuesday | wednesday | thursday | friday | saturday | all
   Modules: ${Object.keys(MODULES).join(" | ")}
   Other:   doctor (integration readiness) | publish-check (list drafts a human may publish)`);
   process.exitCode = cmd ? 1 : 0;

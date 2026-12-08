@@ -42,6 +42,7 @@ const robots = noindex
     : "index, follow, max-image-preview:large";
 const alternates = noindex || heldBack ? [] : alternatesFor(path);
 const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const bingToken = import.meta.env.PUBLIC_BING_VERIFICATION;
 ---
 
 <title>{title}</title>
@@ -50,6 +51,7 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
 <meta name="robots" content={robots} />
 {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 {gscToken && <meta name="google-site-verification" content={gscToken} />}
+{bingToken && <meta name="msvalidate.01" content={bingToken} />}
 
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE_NAME} />
