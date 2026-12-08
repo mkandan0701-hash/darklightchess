@@ -353,10 +353,12 @@
         email: data.email,
         phone: normalizePhone(data.phone, data.country),
         source: "website",
-        // The webhook requires availability to run coach-matching. Days and time
-        // are optional on the form, so fall back to a wide-open placeholder.
-        available_days: data.days ? data.days.split(", ") : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-        available_time: data.preferred_time || "Flexible",
+        // The CRM's coach matcher needs an exact slot string (e.g. "3 PM - 6 PM")
+        // unless the time is "Flexible", and its coaches work set days. A
+        // non-matching lead gets no welcome email/WhatsApp, so always send the
+        // wide-open values here; the parent's real preferences go in the notes.
+        available_days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        available_time: "Flexible",
         notes: [
           `Course: ${data.course}`,
           `Mode: ${data.mode}`,

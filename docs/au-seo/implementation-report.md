@@ -48,7 +48,7 @@ Branch: `seo-australia`. Each phase was verified with `npm test` (Astro build pl
 | Consistency | "age 5+" → "age 4+" on all country pages | `src/components/CountryLandingPage.astro` |
 | FAQ | Australia added to the countries answer; Australia time-difference Q&A; ACF mentioned in the ratings answer; AU page linked | `src/pages/faq.astro` |
 | Time zones | AEST/AEDT, Queensland, ACST/ACDT and AWST rows | `src/pages/class-timings.astro` |
-| Form | Optional City, Preferred Class Time and Preferred Days fields (sent to the CRM as `available_time` and `available_days`); AU and NZ time-zone suggestions; dial-code phone normalisation for 16 countries; honest failure message that keeps the form filled; `generate_lead` fires only on real delivery and includes `lead_city` | `EnquiryForm.astro`, `public/assets/js/main.js`, `public/assets/css/style.css` |
+| Form | Optional City, Preferred Class Time and Preferred Days fields (sent to the CRM in the lead notes; matching still uses "Flexible" so welcome messages keep firing); AU and NZ time-zone suggestions; dial-code phone normalisation for 16 countries; honest failure message that keeps the form filled; `generate_lead` fires only on real delivery and includes `lead_city` | `EnquiryForm.astro`, `public/assets/js/main.js`, `public/assets/css/style.css` |
 | Privacy | "Visitors from Australia" section (APPs, overseas processing in India and the US, OAIC); optional city and timing fields listed | `src/pages/privacy-policy.astro` |
 | Verification | Optional Bing `msvalidate.01` meta tag via `PUBLIC_BING_VERIFICATION` | `src/components/Seo.astro` |
 | Internal links | AU page linked from the young-kids, tournament and FAQ pages. The footer and hub list it automatically. | `src/pages/*.astro` |
@@ -97,7 +97,7 @@ See `tracking-dashboard.md`. The code is ready. The owner needs to finish Vercel
 2. **Check the A$17 conversion** against today's rate, or set a fixed AUD price, as was done for US$15/CA$15.
 3. **Request indexing** of the AU page in Search Console; add Bing.
 4. **Collect 2–3 real Australian parent testimonials**, with written permission (first name and city or state). Add them to `markets.ts` `proof.items`.
-5. **Confirm the CRM accepts `"Sun"`** in `available_days`. The form now allows Sunday, but the old default list was Monday–Saturday.
+5. ~~Confirm the CRM accepts "Sun"~~ Resolved: the CRM coach matcher needs "Flexible" or an exact slot, so the form keeps sending Mon–Sat + "Flexible" for matching and puts city, preferred days and time in the lead notes.
 6. **Coach review** of the 4 AU drafts. Set `reviewedBy`, then `draft: false`.
 7. **Fix or confirm the flagged items:** the "Coach Vinoth" testimonial, the "FIDE-rated coaches" claim, and the Chess Association of Western Australia website.
 8. **GA4:** mark the key events and register custom dimensions. In the CRM, track paid enrolments by source.
