@@ -1,0 +1,51 @@
+---
+// Student enrolment form, for parents who have decided to join (usually after
+// the free demo). Kept separate from the short demo form on purpose.
+// Submitted by public/assets/js/main.js → initLeadForm(), through the same
+// email + CRM pipeline as the demo form, marked "Type: Enrollment".
+import TextField from "./form/TextField.astro";
+import SelectField from "./form/SelectField.astro";
+import PhoneField from "./form/PhoneField.astro";
+import CountryField from "./form/CountryField.astro";
+import ChipGroup from "./form/ChipGroup.astro";
+import LeadFormFooter from "./form/LeadFormFooter.astro";
+import { AGE_OPTIONS, LEVEL_OPTIONS, COURSE_OPTIONS, TIME_OPTIONS, DAY_OPTIONS } from "../data/lead-form";
+---
+
+<form class="lead-form" id="enrollForm" data-lead-form="enroll" novalidate aria-labelledby="enrollFormTitle">
+  <div class="lf-head">
+    <p class="lf-title" id="enrollFormTitle" role="heading" aria-level="2">Enrol Your Child</p>
+    <p class="lf-sub">A few details so we can confirm the right batch, coach and schedule.</p>
+  </div>
+
+  <div class="lf-body">
+    <p class="lf-legend"><span class="lf-req" aria-hidden="true">*</span> Required</p>
+    <div class="lf-row">
+      <TextField id="eName" name="name" label="Parent Name" placeholder="Enter your name" autocomplete="name" required msg="Please enter your name." />
+      <TextField id="eEmail" name="email" type="email" label="Email" placeholder="Enter your email" autocomplete="email" required maxlength={200} msg="Please enter your email address." />
+    </div>
+    <PhoneField prefix="e" />
+    <div class="lf-row">
+      <TextField id="eChild" name="child_name" label="Student Name" placeholder="Enter student's name" autocomplete="off" required msg="Please enter the student's name." />
+      <SelectField id="eAge" name="age" label="Student Age" options={AGE_OPTIONS} placeholder="Select age" required msg="Please select the student's age." />
+    </div>
+    <div class="lf-row">
+      <CountryField prefix="e" />
+      <SelectField id="eExperience" name="experience" label="Chess Level" options={LEVEL_OPTIONS} placeholder="Select level" required msg="Please select a chess level." />
+    </div>
+    <SelectField id="eCourse" name="course" label="Selected Course" options={COURSE_OPTIONS} placeholder="Select a course" required msg="Please choose a course." />
+    <ChipGroup id="eDays" name="days" type="checkbox" legend="Preferred Days" options={DAY_OPTIONS} />
+    <ChipGroup id="eTime" name="preferred_time" legend="Preferred Class Time" options={TIME_OPTIONS} />
+
+    <input type="hidden" name="form_type" value="enroll" />
+
+    <LeadFormFooter
+      prefix="e"
+      button="Send Enrolment Request"
+      note="We'll confirm your batch, schedule and fees on WhatsApp within 24 hours."
+      privacyText="By sending, you agree that we may contact you by WhatsApp, phone or email about this enrolment."
+    />
+  </div>
+
+  <div class="lf-success" data-success hidden tabindex="-1"></div>
+</form>

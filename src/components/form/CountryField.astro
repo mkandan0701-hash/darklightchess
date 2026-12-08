@@ -1,0 +1,26 @@
+---
+// Searchable country field. Renders a plain <select> (works without JS);
+// main.js upgrades it into an accessible type-to-filter combobox and keeps
+// the <select> as the value that gets submitted.
+import { pinnedCountries, otherCountries } from "../../data/dial-codes";
+interface Props {
+  prefix: string;
+  selected?: string; // country name, e.g. "Australia"
+}
+const { prefix, selected = "" } = Astro.props;
+const id = `${prefix}Country`;
+---
+<div class="lf-group lf-country">
+  <label for={id}>Country<span class="lf-req" aria-hidden="true"> *</span></label>
+  <select id={id} name="country" autocomplete="country-name" required aria-required="true" aria-describedby={`${id}Err`} data-msg="Please choose your country." data-combobox>
+    <option value="">Choose country</option>
+    <optgroup label="Popular">
+      {pinnedCountries.map((c) => <option value={c.name} data-iso={c.iso} data-flag={c.flag} selected={c.name === selected}>{c.name}</option>)}
+    </optgroup>
+    <optgroup label="All countries">
+      {otherCountries.map((c) => <option value={c.name} data-iso={c.iso} data-flag={c.flag} selected={c.name === selected}>{c.name}</option>)}
+      <option value="Other">Other</option>
+    </optgroup>
+  </select>
+  <small class="lf-err" id={`${id}Err`}></small>
+</div>

@@ -1,0 +1,44 @@
+---
+// WhatsApp number with a country-code picker. The <select> is native (so it
+// works with keyboards, screen readers and mobile pickers) but sits invisibly
+// over a compact "flag +code" display. main.js picks a default from the
+// browser's time zone / language and keeps the display in sync.
+import { pinnedCountries, otherCountries } from "../../data/dial-codes";
+interface Props {
+  prefix: string; // id prefix, unique per form
+  defaultIso?: string;
+}
+const { prefix, defaultIso = "" } = Astro.props;
+const dialId = `${prefix}Dial`;
+const phoneId = `${prefix}Phone`;
+---
+<div class="lf-group">
+  <label for={phoneId}>WhatsApp Number<span class="lf-req" aria-hidden="true"> *</span></label>
+  <div class="lf-phone">
+    <div class="lf-dial">
+      <span class="lf-dial-display" aria-hidden="true">+91</span>
+      <select id={dialId} name="dial_iso" aria-label="Country code" data-default={defaultIso}>
+        <optgroup label="Popular">
+          {pinnedCountries.map((c) => <option value={c.iso} data-dial={c.dial} data-country={c.name} data-flag={c.flag} selected={c.iso === (defaultIso || "IN")}>{`${c.flag} ${c.name} (+${c.dial})`}</option>)}
+        </optgroup>
+        <optgroup label="All countries">
+          {otherCountries.map((c) => <option value={c.iso} data-dial={c.dial} data-country={c.name} data-flag={c.flag}>{`${c.flag} ${c.name} (+${c.dial})`}</option>)}
+        </optgroup>
+      </select>
+    </div>
+    <input
+      type="tel"
+      id={phoneId}
+      name="phone"
+      inputmode="tel"
+      autocomplete="tel-national"
+      placeholder="Enter your WhatsApp number"
+      maxlength="20"
+      required
+      aria-required="true"
+      aria-describedby={`${phoneId}Err`}
+      data-validate="phone"
+    />
+  </div>
+  <small class="lf-err" id={`${phoneId}Err`}></small>
+</div>

@@ -1232,3 +1232,139 @@ main { display: block; }
 .consent-actions { display: flex; gap: .6rem; }
 .consent-actions .btn { padding: .55rem 1.2rem; }
 .consent-actions .btn-outline { color: #f2f2f2; border-color: #f2f2f2; }
+
+/* =====================================================================
+   Lead forms: free demo (#enquiryForm) + enrolment (#enrollForm)
+   White card, black type, sky/ocean accents, yellow CTA. Single column by
+   default; short pairs sit side by side only when the form itself is wide
+   enough (container query), so it works in the hero, split panels and pages.
+   ===================================================================== */
+.lead-form {
+  container-type: inline-size;
+  background: var(--white); color: var(--black);
+  border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: 0 18px 44px rgba(8, 11, 18, 0.08);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  scroll-margin-top: 90px;
+  font-family: var(--font-body);
+  text-align: left;
+  max-width: 100%;
+}
+.lead-form [hidden] { display: none !important; }
+.lf-head { margin-bottom: 1.1rem; }
+.lead-form .lf-title { font-family: var(--font-head); font-size: clamp(1.3rem, 3.4vw, 1.55rem); font-weight: 800; line-height: 1.2; color: var(--black); margin: 0 0 0.35rem; }
+.lf-head .lf-title::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 4px; background: var(--yellow); margin-bottom: 0.75rem; }
+.lf-sub { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin: 0; }
+.lf-legend { font-size: 0.75rem; color: var(--muted); margin: 0 0 0.6rem; }
+.lf-req { color: var(--ocean); font-weight: 700; }
+.lf-opt { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
+
+.lf-row { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
+@container (min-width: 500px) { .lf-row { grid-template-columns: 1fr 1fr; } }
+
+.lf-group { display: flex; flex-direction: column; margin: 0 0 0.95rem; min-width: 0; border: 0; padding: 0; }
+.lf-group > label, .lf-group > legend { font-size: 0.85rem; font-weight: 600; color: var(--black); margin: 0 0 0.4rem; padding: 0; }
+.lead-form input[type="text"], .lead-form input[type="email"], .lead-form input[type="tel"], .lead-form select {
+  width: 100%; min-height: 48px;
+  font: inherit; font-size: 16px; /* 16px stops iOS zooming into the field */
+  color: var(--black); background: var(--white);
+  border: 1px solid #CFD8E3; border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none; appearance: none;
+}
+.lead-form select {
+  padding-right: 2.4rem; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23075985' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.95rem center;
+}
+.lead-form select:invalid, .lead-form select option[value=""] { color: #8A94A6; }
+.lead-form select option { color: var(--black); }
+.lead-form input::placeholder { color: #8A94A6; }
+.lead-form input:hover, .lead-form select:hover { border-color: #9FB3C8; }
+.lead-form input:focus, .lead-form select:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22); }
+.lf-group.invalid input, .lf-group.invalid select, .lf-group.invalid .lf-phone { border-color: #D92D20; }
+.lf-group.invalid input:focus, .lf-group.invalid select:focus { box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.15); }
+.lf-hint { font-size: 0.76rem; color: var(--muted); margin-top: 0.3rem; }
+.lf-err { color: #B42318; font-size: 0.8rem; margin-top: 0.3rem; line-height: 1.35; }
+.lf-err:empty { display: none; }
+
+/* WhatsApp number: [flag +code ▾][ number ] */
+.lf-phone { display: flex; align-items: stretch; border: 1px solid #CFD8E3; border-radius: 12px; background: var(--white); transition: border-color 0.15s, box-shadow 0.15s; }
+.lf-phone:hover { border-color: #9FB3C8; }
+.lf-phone:focus-within { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22); }
+.lead-form .lf-phone input[type="tel"] { border: 0; box-shadow: none; border-radius: 0 12px 12px 0; min-width: 0; flex: 1; }
+.lf-dial { position: relative; flex: 0 0 auto; display: flex; align-items: center; gap: 0.35rem; padding: 0 1.7rem 0 0.8rem; border-right: 1px solid var(--line); background: var(--sky-soft); border-radius: 12px 0 0 12px; font-size: 0.95rem; font-weight: 600; color: var(--black); white-space: nowrap; }
+.lf-dial::after { content: ""; position: absolute; right: 0.7rem; top: 50%; width: 7px; height: 7px; border-right: 1.8px solid var(--ocean); border-bottom: 1.8px solid var(--ocean); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.lead-form .lf-dial select { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.lf-dial:focus-within { background: #E0F2FE; }
+
+/* Searchable country combobox */
+.lf-combo { position: relative; }
+.lead-form .lf-combo input { padding-right: 2.4rem; }
+.lf-combo-caret { position: absolute; right: 0.95rem; top: 50%; width: 8px; height: 8px; border-right: 1.8px solid var(--ocean); border-bottom: 1.8px solid var(--ocean); transform: translateY(-70%) rotate(45deg); cursor: pointer; }
+.lf-combo-caret::before { content: ""; position: absolute; inset: -14px; } /* bigger tap target */
+.lf-combo-list { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 260px; overflow-y: auto; margin: 0; padding: 0.35rem; list-style: none; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 36px rgba(8, 11, 18, 0.14); }
+.lf-combo-list li { display: flex; align-items: center; gap: 0.55rem; min-height: 44px; padding: 0.55rem 0.7rem; border-radius: 8px; cursor: pointer; font-size: 0.95rem; color: var(--black); }
+.lf-combo-list li.active, .lf-combo-list li:hover { background: var(--sky-soft); }
+.lf-combo-list li[aria-selected="true"] { font-weight: 600; color: var(--ocean); }
+.lf-combo-list li.lf-combo-sep { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; margin-top: 0.3rem; }
+.lf-combo-list .lf-combo-empty { color: var(--muted); cursor: default; font-size: 0.88rem; }
+.lf-flag { width: 1.4em; text-align: center; }
+
+/* Chips (radio / checkbox) */
+.lf-chips .lf-chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.lf-chip { position: relative; display: inline-flex; cursor: pointer; }
+.lf-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.lf-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1rem; border: 1px solid #CFD8E3; border-radius: 999px; background: var(--white); font-size: 0.9rem; font-weight: 500; color: var(--black); line-height: 1.2; transition: background 0.15s, border-color 0.15s, color 0.15s; user-select: none; }
+.lf-chip:hover span { border-color: var(--sky); }
+.lf-chip input:checked + span { background: var(--ocean); border-color: var(--ocean); color: var(--white); }
+.lf-chip input:focus-visible + span { outline: 3px solid var(--sky); outline-offset: 2px; }
+.lf-chips.invalid .lf-chip span { border-color: #D92D20; }
+
+/* Marketing opt-in */
+.lf-check { display: flex; gap: 0.65rem; align-items: flex-start; margin: 0.2rem 0 1.1rem; font-size: 0.84rem; line-height: 1.45; color: #334155; cursor: pointer; }
+.lf-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0.05rem 0 0; accent-color: var(--ocean); cursor: pointer; }
+
+/* Submit + status */
+.lf-submit { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; min-height: 54px; padding: 0.9rem 1.4rem; border: 0; border-radius: 14px; background: var(--yellow); color: var(--black); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(250, 204, 21, 0.3); transition: background 0.15s, transform 0.15s; }
+.lf-submit:hover { background: var(--yellow-dark); }
+.lf-submit:active { transform: translateY(1px); }
+.lf-submit:focus-visible { outline: 3px solid var(--ocean); outline-offset: 3px; }
+.lf-submit:disabled { cursor: progress; opacity: 0.85; }
+.lf-spinner { display: none; width: 18px; height: 18px; border: 2.5px solid rgba(8, 11, 18, 0.25); border-top-color: var(--black); border-radius: 50%; animation: lf-spin 0.7s linear infinite; }
+.lf-submit.is-loading .lf-spinner { display: inline-block; }
+@keyframes lf-spin { to { transform: rotate(360deg); } }
+.lf-note { text-align: center; font-size: 0.85rem; color: #334155; margin: 0.75rem 0 0; }
+.lf-privacy { text-align: center; font-size: 0.74rem; color: var(--muted); line-height: 1.5; margin: 0.6rem 0 0; }
+.lf-privacy a { color: var(--ocean); text-decoration: underline; }
+.lf-status:empty { display: none; }
+.lf-status { margin: 0 0 0.9rem; padding: 0.8rem 1rem; border-radius: 12px; font-size: 0.88rem; line-height: 1.5; }
+.lf-status.fail { background: #FEF3F2; color: #912018; border: 1px solid #FECDCA; }
+.lf-status a { color: inherit; font-weight: 600; text-decoration: underline; }
+
+/* Success */
+.lf-success { text-align: center; padding: 1.5rem 0.5rem; outline: none; }
+.lf-success-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--sky-soft); color: var(--ocean); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.9rem; border: 2px solid var(--sky); }
+.lf-success p { color: #334155; line-height: 1.55; margin: 0 0 1rem; }
+.lf-success .lf-title { margin-bottom: 0.5rem; }
+.lf-wa { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.3rem; border-radius: 12px; background: #25D366; color: #fff; font-weight: 600; font-size: 0.95rem; }
+.lf-wa:hover { background: #1EBE5A; }
+.lf-success-alt { font-size: 0.88rem; margin-top: 1rem !important; }
+.lf-success-alt a { color: var(--ocean); font-weight: 600; }
+
+/* Placement */
+.booking-card .lead-form { border: 0; border-radius: 0; box-shadow: none; }
+.lf-page { max-width: 680px; }
+.lf-page-alt { text-align: center; font-size: 0.9rem; color: var(--muted); margin-top: 1.25rem; }
+.lf-page-alt a { color: var(--ocean); font-weight: 600; }
+@media (max-width: 480px) {
+  .lead-form { border-radius: 18px; }
+  .lf-chip span { padding: 0.5rem 0.85rem; font-size: 0.86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-spinner { animation-duration: 2s; }
+}
+.section-tight { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+.lf-enrol-link { text-align: center; font-size: 0.92rem; color: var(--muted); margin-top: 1rem; }
+.lf-enrol-link a { color: var(--ocean); font-weight: 600; }

@@ -1,0 +1,27 @@
+---
+// A row of tappable chips backed by real radio buttons / checkboxes, so arrow
+// keys, Space and screen readers all work natively.
+interface Props {
+  id: string;
+  name: string;
+  legend: string;
+  options: string[];
+  type?: "radio" | "checkbox";
+  required?: boolean;
+  selected?: string;
+  msg?: string;
+}
+const { id, name, legend, options, type = "radio", required = false, selected = "", msg } = Astro.props;
+---
+<fieldset class="lf-group lf-chips" id={id} data-msg={msg} data-required={required ? "true" : undefined} aria-describedby={`${id}Err`}>
+  <legend>{legend}{required ? <span class="lf-req" aria-hidden="true"> *</span> : <span class="lf-opt"> (optional)</span>}</legend>
+  <div class="lf-chip-row">
+    {options.map((o) => (
+      <label class="lf-chip">
+        <input type={type} name={name} value={o} checked={o === selected} required={required && type === "radio"} />
+        <span>{o}</span>
+      </label>
+    ))}
+  </div>
+  <small class="lf-err" id={`${id}Err`}></small>
+</fieldset>

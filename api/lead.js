@@ -58,9 +58,12 @@ export default async function handler(req, res) {
     notes: str(body.notes, 2000),
   };
 
-  if (lead.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email) || !/^\+?[0-9]{7,15}$/.test(lead.phone)) {
+  // Email is optional (the free-demo form asks only for WhatsApp); if given it must be valid.
+  const emailOk = lead.email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email);
+  if (lead.name.length < 2 || !emailOk || !/^\+?[0-9]{7,15}$/.test(lead.phone)) {
     return res.status(400).json({ ok: false, error: "Invalid lead" });
   }
+  if (!lead.email) delete lead.email;
 
   try {
     const upstream = await fetch(process.env.CRM_WEBHOOK_URL || DEFAULT_URL, {

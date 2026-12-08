@@ -265,93 +265,276 @@
     });
   }
 
-  /* ---------- "Book Now" / CTA buttons: preselect course + jump to form ---------- */
-  // These links point to /#contact by default (real, crawlable hrefs). On the
-  // homepage itself we intercept the click for a smooth in-page scroll and to
-  // preselect the course dropdown; on any other page there's no #contact
-  // section, so we skip and let the browser follow the href normally.
-  const courseSelect = document.getElementById("fCourse");
-  // Deep links such as /contact/?course=Intermediate%20Level preselect the course.
-  try {
-    const wanted = new URLSearchParams(location.search).get("course");
-    if (wanted && courseSelect && [...courseSelect.options].some((o) => o.value === wanted)) {
-      courseSelect.value = wanted;
+  /* ---------- "Book a Free Demo" / CTA buttons: preset course/mode + jump to form ---------- */
+  // These links point to /contact/?course=…#contact (real, crawlable hrefs).
+  // On pages that have a #contact section we intercept the click for an
+  // in-page jump and preset the form; elsewhere the browser follows the href
+  // and the ?course= / ?mode= parameters preset the form on arrival.
+  function presetLeadForms(course, mode) {
+    if (course) {
+      document.querySelectorAll('[data-course-field], form[data-lead-form] select[name="course"]').forEach((el) => {
+        if (el.tagName === "SELECT") {
+          if ([...el.options].some((o) => o.value === course)) el.value = course;
+        } else {
+          el.value = course.slice(0, 80);
+        }
+      });
     }
+    if (mode) {
+      const wanted = /offline/i.test(mode) ? "Offline – Coimbatore" : mode;
+      document.querySelectorAll('input[name="mode"]').forEach((r) => {
+        if (r.value === wanted) r.checked = true;
+      });
+    }
+  }
+  try {
+    const q = new URLSearchParams(location.search);
+    presetLeadForms(q.get("course"), q.get("mode"));
   } catch (_) { /* ignore */ }
+
   document.querySelectorAll(".book-btn").forEach((btn) =>
     btn.addEventListener("click", (e) => {
       const contactSection = document.getElementById("contact");
       if (!contactSection) return;
       e.preventDefault();
-      const course = btn.dataset.course;
-      if (course && courseSelect) {
-        courseSelect.value = course;
-        courseSelect.dispatchEvent(new Event("change"));
-      }
+      presetLeadForms(btn.dataset.course, btn.dataset.mode);
       // Jump straight to the form fields, not just the top of the (long,
-      // two-column-on-desktop/stacked-on-mobile) contact section — otherwise
-      // mobile visitors land above the contact-info block and have to keep
-      // scrolling to actually reach the form. Routed through the page-loader
-      // helper so the jump is instant (under the loader cover) instead of an
-      // animated scroll through the lazy-loaded gallery further up the page,
-      // which shifts layout as its images load and throws off a plain
-      // scrollIntoView({behavior:"smooth"}) mid-flight.
+      // two-column-on-desktop/stacked-on-mobile) contact section. Routed
+      // through the page-loader helper so the jump is instant (under the
+      // loader cover) instead of an animated scroll through lazy-loaded images
+      // that shift layout mid-flight.
       const scrollTarget = document.getElementById("enquiryForm") || contactSection;
       navigateWithLoader("#contact", btn.textContent.trim(), scrollTarget);
+      // Put the keyboard/screen-reader cursor on the first field once there.
+      setTimeout(() => {
+        const first = scrollTarget.querySelector("input:not([type=hidden]), select");
+        if (first) first.focus({ preventScroll: true });
+      }, reducedMotion ? 0 : 1200);
     })
   );
 
-  /* ---------- Enquiry form: validation + submission (homepage only) ---------- */
-  const form = document.getElementById("enquiryForm");
-  if (form) {
-    const statusBox = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("submitBtn");
+  /* ---------- Lead forms: demo (#enquiryForm) and enrolment (#enrollForm) ---------- */
+  // Each submission goes, in parallel, to:
+  //  1. FormSubmit, which emails it to the academy inbox (the first-ever
+  //     submission sends an activation link to that inbox), and
+  //  2. this site's server-side relay /api/lead/ (api/lead.js), which holds the
+  //     CRM webhook secret and creates the lead in the Darklight CRM.
+  // The lead counts as delivered if either one accepts it.
+  const FORM_ENDPOINT = "https://formsubmit.co/ajax/darklightchess64@gmail.com";
+  const CRM_ENDPOINT = "/api/lead/"; // trailing slash: vercel.json sets trailingSlash, so "/api/lead" would 308
+  const WHATSAPP = "918300155259";
 
-    // Submissions are emailed to the academy via FormSubmit (free service).
-    // The first-ever submission sends an activation link to this inbox.
-    const FORM_ENDPOINT = "https://formsubmit.co/ajax/darklightchess64@gmail.com";
-    // Every enquiry is also pushed into the Darklight CRM as a new lead, through
-    // this site's own server-side relay (api/lead.js). The relay holds the CRM
-    // webhook secret in a Vercel environment variable, so it never reaches the browser.
-    const CRM_ENDPOINT = "/api/lead/"; // trailing slash: vercel.json sets trailingSlash, so "/api/lead" would 308
-    const WHATSAPP = "918300155259";
+  // Best guess at the visitor's country, for the default dial code / country.
+  // The time zone is tried first: it's set by the device's location, while
+  // the browser language is often "en-US" everywhere (e.g. many Indian phones).
+  const TZ_COUNTRY = {
+    "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dubai": "AE", "Asia/Singapore": "SG",
+    "Asia/Qatar": "QA", "Asia/Riyadh": "SA", "Asia/Kuwait": "KW", "Asia/Bahrain": "BH", "Asia/Muscat": "OM",
+    "Asia/Colombo": "LK", "Asia/Kuala_Lumpur": "MY", "Asia/Karachi": "PK", "Asia/Dhaka": "BD", "Asia/Kathmandu": "NP",
+    "Europe/London": "GB", "Europe/Dublin": "IE", "Europe/Berlin": "DE", "Europe/Amsterdam": "NL",
+    "Europe/Zurich": "CH", "Europe/Brussels": "BE", "Europe/Oslo": "NO", "Europe/Paris": "FR",
+    "Pacific/Auckland": "NZ", "Africa/Lagos": "NG", "Africa/Johannesburg": "ZA",
+    "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Winnipeg": "CA",
+    "America/Halifax": "CA", "America/St_Johns": "CA", "America/Regina": "CA", "America/Montreal": "CA",
+  };
+  function guessCountryIso() {
+    let tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
+    if (TZ_COUNTRY[tz]) return TZ_COUNTRY[tz];
+    if (tz.startsWith("Australia/")) return "AU";
+    const langs = navigator.languages || [navigator.language || ""];
+    for (const l of langs) {
+      const m = /[-_]([A-Za-z]{2})$/.exec(l || "");
+      if (m) return m[1].toUpperCase();
+    }
+    if (tz.startsWith("America/")) return "US";
+    return "IN";
+  }
 
-    // The CRM API only accepts international-format phone numbers (+1…, +91…),
-    // but parents usually type local numbers — normalize using the chosen country.
-    // US and Canada share +1 and 10-digit local numbers, so they must not get +91.
-    // Other countries use their dial code, with the local trunk "0" removed
-    // (e.g. Australian mobile 0412 345 678 → +61412345678).
-    const DIAL_CODES = {
-      "Australia": "61", "New Zealand": "64", "United Kingdom": "44", "Ireland": "353",
-      "Germany": "49", "Netherlands": "31", "Switzerland": "41", "Belgium": "32", "Norway": "47",
-      "United Arab Emirates": "971", "Qatar": "974", "Saudi Arabia": "966", "Kuwait": "965",
-      "Bahrain": "973", "Oman": "968", "Singapore": "65",
+  // Turn what the parent typed into E.164 (+<code><number>), which the CRM requires.
+  function normalizePhone(raw, dial) {
+    let p = String(raw).replace(/[\s().\-]/g, "");
+    if (p.startsWith("+")) return p;
+    if (p.startsWith("00")) return "+" + p.slice(2);
+    p = p.replace(/^0+/, ""); // local trunk prefix, e.g. UK 07…, AU 04…
+    if (!dial) return "+" + p;
+    // They typed the country code themselves without "+" (e.g. 9198xxxxxxxx).
+    if (p.startsWith(dial) && p.length - dial.length >= 8 && p.length > 10) return "+" + p;
+    return "+" + dial + p;
+  }
+  // Expected national-number lengths for our main markets (after dropping a leading 0).
+  const NATIONAL_LEN = { IN: [10, 10], US: [10, 10], CA: [10, 10], GB: [10, 10], AU: [9, 9], AE: [8, 9], SG: [8, 8], NZ: [8, 10], IE: [9, 9] };
+
+  const escapeHtml = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function initLeadForm(form) {
+    const type = form.dataset.leadForm; // "demo" | "enroll"
+    const body = form.querySelector(".lf-body");
+    const statusBox = form.querySelector("[data-status]");
+    const successBox = form.querySelector("[data-success]");
+    const submitBtn = form.querySelector("[data-submit]");
+    const dialSel = form.querySelector('select[name="dial_iso"]');
+    const dialDisplay = form.querySelector(".lf-dial-display");
+    const phoneInput = form.querySelector('input[name="phone"]');
+    const countrySel = form.querySelector('select[name="country"]');
+    let countryTouched = !!(countrySel && countrySel.value);
+    let dialTouched = false;
+    let inFlight = false;
+
+    /* Time zone (hidden): helps coaches offer slots in local time. */
+    const tzField = form.querySelector("[data-timezone]");
+    const fillTimezone = () => {
+      try { if (tzField) tzField.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
     };
-    function normalizePhone(raw, country) {
-      let p = String(raw).replace(/[\s().-]/g, "");
-      if (p.startsWith("+")) return p;
-      if (p.startsWith("00")) return "+" + p.slice(2);
-      const northAmerica = country === "United States" || country === "Canada";
-      if (northAmerica) {
-        if (/^1\d{10}$/.test(p)) return "+" + p;
-        if (/^\d{10}$/.test(p)) return "+1" + p;
-      }
-      const dial = DIAL_CODES[country];
-      if (dial) {
-        if (p.startsWith(dial) && !p.startsWith("0")) return "+" + p;
-        return "+" + dial + p.replace(/^0+/, "");
-      }
-      p = p.replace(/^0+/, "");
-      if (/^91\d{10}$/.test(p)) return "+" + p;
-      if (/^\d{10}$/.test(p)) return "+91" + p;
-      return "+" + p;
+    fillTimezone();
+
+    /* Country combobox (searchable). */
+    const combo = countrySel ? enhanceCountry(countrySel, () => { countryTouched = true; syncDialFromCountry(); }) : null;
+    if (combo) combo.input.addEventListener("blur", () => { if (countrySel.closest(".invalid")) validate(countrySel); });
+
+    /* Dial code: default from the page's preset country, else the browser's. */
+    const dialOption = (iso) => dialSel && [...dialSel.options].find((o) => o.value === iso);
+    const currentDial = () => (dialSel && dialSel.selectedOptions[0] ? dialSel.selectedOptions[0].dataset.dial : "");
+    function renderDial() {
+      const o = dialSel && dialSel.selectedOptions[0];
+      if (o && dialDisplay) dialDisplay.textContent = `${o.dataset.flag} +${o.dataset.dial}`;
+    }
+    function syncCountryFromDial() {
+      if (countryTouched || !countrySel) return;
+      const o = dialSel.selectedOptions[0];
+      if (o && combo) combo.set(o.dataset.country);
+    }
+    function syncDialFromCountry() {
+      if (dialTouched || !dialSel || (phoneInput && phoneInput.value.trim())) return;
+      const iso = countrySel.selectedOptions[0] && countrySel.selectedOptions[0].dataset.iso;
+      if (iso && dialOption(iso)) { dialSel.value = iso; renderDial(); }
+    }
+    if (dialSel) {
+      const preset = dialSel.dataset.default;
+      const fromCountry = countrySel && countrySel.selectedOptions[0] && countrySel.selectedOptions[0].dataset.iso;
+      const iso = preset || fromCountry || guessCountryIso();
+      if (dialOption(iso)) dialSel.value = iso;
+      renderDial();
+      syncCountryFromDial();
+      dialSel.addEventListener("change", () => {
+        dialTouched = true;
+        renderDial();
+        syncCountryFromDial();
+        if (phoneInput.value) validate(phoneInput);
+      });
     }
 
-    function sendToCrm(data) {
+    /* ---------- Validation ---------- */
+    function fieldError(el) {
+      const v = (el.value || "").trim();
+      if (el.name === "phone") {
+        if (!v) return "Please enter your WhatsApp number.";
+        if (!/^[+()\-\s.0-9]+$/.test(v)) return "Please use digits only, e.g. 98765 43210.";
+        const digits = v.replace(/\D/g, "");
+        if (v.startsWith("+") || v.startsWith("00")) {
+          return digits.length >= 8 && digits.length <= 15 ? "" : "This number doesn't look complete. Please check it.";
+        }
+        const iso = dialSel ? dialSel.value : "";
+        const national = digits.replace(/^0+/, "");
+        const dial = currentDial();
+        const nat = dial && national.startsWith(dial) && national.length > 10 ? national.slice(dial.length) : national;
+        const [min, max] = NATIONAL_LEN[iso] || [6, 14];
+        if (nat.length < min) return "This number looks too short. Please check it.";
+        if (nat.length > max) return "This number looks too long. Please check the country code.";
+        return "";
+      }
+      if (el.type === "email") {
+        if (!v) return el.required ? el.dataset.msg || "Please enter your email address." : "";
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Please check your email address, e.g. name@example.com.";
+      }
+      if (el.required && !v) return el.dataset.msg || "This field is required.";
+      if (el.name === "name" || el.name === "child_name") {
+        if (v.length < 2) return el.dataset.msg || "Please enter a name.";
+      }
+      return "";
+    }
+    function groupError(fs) {
+      if (fs.dataset.required !== "true") return "";
+      return fs.querySelector("input:checked") ? "" : fs.dataset.msg || "Please choose an option.";
+    }
+    function show(container, msg, controls) {
+      container.classList.toggle("invalid", !!msg);
+      const err = container.querySelector(".lf-err");
+      if (err) err.textContent = msg;
+      controls.forEach((c) => c.setAttribute("aria-invalid", msg ? "true" : "false"));
+    }
+    function validate(el) {
+      if (el.tagName === "FIELDSET") {
+        const msg = groupError(el);
+        show(el, msg, [...el.querySelectorAll("input")]);
+        return !msg;
+      }
+      const group = el.closest(".lf-group");
+      if (!group) return true;
+      const msg = fieldError(el);
+      const controls = [el];
+      if (el === countrySel && combo) controls.push(combo.input);
+      show(group, msg, controls);
+      return !msg;
+    }
+    const checkables = () => [
+      ...form.querySelectorAll(".lf-body input[name]:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([name=_honey]), .lf-body select[name]:not([name=dial_iso])"),
+      ...form.querySelectorAll("fieldset.lf-chips[data-required=true]"),
+    ];
+
+    // Validate a field when the parent leaves it; after that, re-check as they
+    // type so the message disappears as soon as it's fixed (no nagging before).
+    form.querySelectorAll(".lf-body input[name], .lf-body select[name]").forEach((el) => {
+      if (el.type === "hidden" || el.name === "_honey" || el.name === "dial_iso" || el.name === "marketing_consent") return;
+      const isChip = el.type === "radio" || el.type === "checkbox";
+      const target = isChip ? el.closest("fieldset") || el : el;
+      el.addEventListener("blur", () => {
+        if ((!isChip && el.value.trim()) || el.closest(".invalid")) { target.dataset.touched = "1"; validate(target); }
+      });
+      el.addEventListener("input", () => { if (target.dataset.touched) validate(target); });
+      el.addEventListener("change", () => { target.dataset.touched = "1"; validate(target); });
+    });
+
+    /* ---------- Collect ---------- */
+    function collect() {
+      const fd = new FormData(form);
+      const data = {};
+      for (const [k, v] of fd.entries()) if (k !== "days") data[k] = typeof v === "string" ? v.trim() : v;
+      const days = fd.getAll("days");
+      if (days.length) data.days = days.join(", ");
+      data.dial = currentDial();
+      data.phone_e164 = normalizePhone(data.phone, data.dial);
+      data.marketing_consent = data.marketing_consent === "yes" ? "yes" : "no";
+      return data;
+    }
+
+    function crmNotes(d) {
+      return [
+        `Type: ${type === "enroll" ? "Enrollment" : "Free demo request"}`,
+        d.child_name ? `Child: ${d.child_name}` : "",
+        `Course: ${d.course || "Free Demo"}`,
+        d.mode ? `Class type: ${d.mode}` : "",
+        d.age ? `Age: ${d.age}` : "",
+        d.experience ? `Level: ${d.experience}` : "",
+        d.country ? `Country: ${d.country}` : "",
+        d.preferred_time ? `Preferred time: ${d.preferred_time}` : "",
+        d.days ? `Preferred days: ${d.days}` : "",
+        d.timezone ? `Time zone: ${d.timezone}` : "",
+        d.email ? "" : "Email: not given",
+        `Marketing consent: ${d.marketing_consent}`,
+        d.page ? `Page: ${d.page}` : "",
+        d.landing_url ? `Landing: ${d.landing_url}` : "",
+        d.utm_source ? `UTM: ${[d.utm_source, d.utm_medium, d.utm_campaign, d.utm_term, d.utm_content].filter(Boolean).join("/")}` : "",
+        d.gclid ? `gclid: ${d.gclid}` : "",
+      ].filter(Boolean).join(" | ");
+    }
+
+    function sendToCrm(d) {
       const lead = {
-        name: data.name,
-        email: data.email,
-        phone: normalizePhone(data.phone, data.country),
+        name: d.name,
+        email: d.email || "",
+        phone: d.phone_e164,
         source: "website",
         // The CRM's coach matcher needs an exact slot string (e.g. "3 PM - 6 PM")
         // unless the time is "Flexible", and its coaches work set days. A
@@ -359,23 +542,7 @@
         // wide-open values here; the parent's real preferences go in the notes.
         available_days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
         available_time: "Flexible",
-        notes: [
-          `Course: ${data.course}`,
-          `Mode: ${data.mode}`,
-          `Age group: ${data.age}`,
-          data.country ? `Country: ${data.country}` : "",
-          data.city ? `City: ${data.city}` : "",
-          data.preferred_time ? `Preferred time: ${data.preferred_time}` : "",
-          data.days ? `Preferred days: ${data.days}` : "",
-          data.timezone ? `Time zone: ${data.timezone}` : "",
-          data.experience ? `Experience: ${data.experience}` : "",
-          data.heard ? `Heard via: ${data.heard}` : "",
-          data.page ? `Page: ${data.page}` : "",
-          data.landing_url ? `Landing: ${data.landing_url}` : "",
-          data.utm_source ? `UTM: ${[data.utm_source, data.utm_medium, data.utm_campaign, data.utm_term, data.utm_content].filter(Boolean).join("/")}` : "",
-          data.gclid ? `gclid: ${data.gclid}` : "",
-          data.message ? `Message: ${data.message}` : "",
-        ].filter(Boolean).join(" | "),
+        notes: crmNotes(d),
       };
       return fetch(CRM_ENDPOINT, {
         method: "POST",
@@ -383,159 +550,286 @@
         body: JSON.stringify(lead),
       }).then((res) => {
         if (!res.ok) {
-          res.json().then((body) => console.error("[CRM] lead push failed", res.status, body)).catch(() => {
-            console.error("[CRM] lead push failed", res.status);
-          });
+          res.json().then((b) => console.error("[CRM] lead push failed", res.status, b)).catch(() => console.error("[CRM] lead push failed", res.status));
         }
-        return res;
+        return res.ok;
       });
     }
 
-    const validators = {
-      name: (v) => (v.trim().length >= 2 ? "" : "Please enter your name."),
-      phone: (v) => (/^[+()\-\s0-9]{7,16}$/.test(v.trim()) ? "" : "Enter a valid phone number."),
-      email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Enter a valid email address."),
-      age: (v) => (v ? "" : "Please choose an age group."),
-      mode: (v) => (v ? "" : "Please choose a mode."),
-      course: (v) => (v ? "" : "Please choose a level."),
-      country: (v) => (v ? "" : "Please choose a country."),
-      experience: (v) => (v ? "" : "Please choose an experience level."),
-      consent: (v, el) => (el.checked ? "" : "Please tick to agree before submitting."),
-    };
-
-    // Prefill the visitor's time zone (editable) so coaches can offer slots.
-    const tzInput = document.getElementById("fTimezone");
-    const prefillTimezone = () => {
-      try {
-        if (tzInput && !tzInput.value) tzInput.value = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      } catch (_) { /* Intl unavailable — leave blank */ }
-    };
-    prefillTimezone();
-
-    function validateField(input) {
-      const check = validators[input.name];
-      if (!check) return true;
-      const msg = check(input.value, input);
-      const group = input.closest(".form-group");
-      group.classList.toggle("invalid", !!msg);
-      const err = group.querySelector(".err");
-      if (err) err.textContent = msg;
-      return !msg;
+    function sendEmail(d) {
+      const isEnroll = type === "enroll";
+      const payload = {
+        _subject: isEnroll ? `New enrollment: ${d.course} — ${d.child_name} (${d.name})` : `New enquiry: Free Demo — ${d.name} (child: ${d.child_name})`,
+        _template: "table",
+        "Form": isEnroll ? "Student enrollment" : "Free demo request",
+        "Parent name": d.name,
+        "WhatsApp": d.phone_e164,
+        "Email": d.email || "(not given)",
+        [isEnroll ? "Student name" : "Child's name"]: d.child_name,
+        "Age": d.age,
+        "Chess level": d.experience,
+        "Country": d.country,
+        "Course": d.course || "Free Demo",
+        "Class type": d.mode || "",
+        "Preferred days": d.days || "",
+        "Preferred time": d.preferred_time || "",
+        "Time zone": d.timezone || "",
+        "Marketing consent": d.marketing_consent,
+        "Page": d.page,
+        "Landing URL": d.landing_url || "",
+        "UTM": [d.utm_source, d.utm_medium, d.utm_campaign, d.utm_term, d.utm_content].filter(Boolean).join("/"),
+        "gclid": d.gclid || "",
+        "Submitted at": d.submittedAt,
+      };
+      if (d.email) payload._replyto = d.email;
+      Object.keys(payload).forEach((k) => { if (payload[k] === "") delete payload[k]; });
+      return fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      }).then((res) => res.ok);
     }
 
-    form.querySelectorAll("input, select").forEach((el) => {
-      el.addEventListener("blur", () => validateField(el));
-      el.addEventListener("input", () => validateField(el));
-      el.addEventListener("change", () => validateField(el));
-    });
+    function waLinkFor(d) {
+      const who = d.country ? `${d.name} from ${d.country}` : d.name;
+      const text = type === "enroll"
+        ? `Hi Darklight Chess Academy! I'm ${who}. I'd like to enrol ${d.child_name} (${d.age}) in "${d.course}".`
+        : `Hi Darklight Chess Academy! I'm ${who}. I'd like to book a free chess demo for ${d.child_name} (${d.age}, ${d.experience}${d.mode ? `, ${d.mode}` : ""}).`;
+      return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    }
 
+    function setBusy(busy) {
+      inFlight = busy;
+      submitBtn.disabled = busy;
+      submitBtn.classList.toggle("is-loading", busy);
+      form.setAttribute("aria-busy", String(busy));
+      const label = submitBtn.querySelector(".lf-submit-label");
+      if (busy) { submitBtn.dataset.label = label.textContent; label.textContent = "Sending…"; }
+      else if (submitBtn.dataset.label) label.textContent = submitBtn.dataset.label;
+    }
+
+    function showSuccess(d, waLink) {
+      const isEnroll = type === "enroll";
+      successBox.innerHTML =
+        `<span class="lf-success-icon" aria-hidden="true">✓</span>` +
+        `<p class="lf-title" role="heading" aria-level="2">Thank you, ${escapeHtml(d.name)}!</p>` +
+        `<p>${isEnroll
+          ? `We've received ${escapeHtml(d.child_name)}'s enrolment request. We'll confirm the batch, schedule and fees on WhatsApp within 24 hours.`
+          : `We've received your request for ${escapeHtml(d.child_name)}'s free demo. Our team will contact you on WhatsApp to schedule it, usually within 24 hours.`}</p>` +
+        `<a class="lf-wa" href="${waLink}" target="_blank" rel="noopener" data-whatsapp="form-success">Want a faster reply? Message us on WhatsApp</a>` +
+        (isEnroll ? "" : `<p class="lf-success-alt">Already decided? <a href="/enrol/">Go straight to enrolment →</a></p>`);
+      body.hidden = true;
+      successBox.hidden = false;
+      successBox.focus({ preventScroll: true });
+      successBox.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
+    }
+
+    /* ---------- Submit ---------- */
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const fields = [...form.querySelectorAll("input, select")];
-      const allValid = fields.map(validateField).every(Boolean);
-      if (!allValid) {
-        statusBox.className = "form-status fail";
-        statusBox.textContent = "Please fill in all fields before submitting.";
+      if (inFlight) return; // double-click / double Enter
+
+      const fields = checkables();
+      fields.forEach((f) => { f.dataset.touched = "1"; });
+      const results = fields.map((f) => [f, validate(f)]);
+      const firstBad = results.find(([, ok]) => !ok);
+      if (firstBad) {
+        const count = results.filter(([, ok]) => !ok).length;
+        statusBox.className = "lf-status fail";
+        statusBox.textContent = count === 1 ? "Please check the highlighted field." : `Please check the ${count} highlighted fields.`;
+        const el = firstBad[0];
+        const focusEl = el.tagName === "FIELDSET" ? el.querySelector("input") : el === countrySel && combo ? combo.input : el;
+        focusEl.focus();
         return;
       }
+      statusBox.className = "lf-status";
+      statusBox.textContent = "";
 
-      const formData = new FormData(form);
-      const data = Object.fromEntries(formData.entries());
-      // Checkbox group: entries() keeps only one value, so collect all of them.
-      const days = formData.getAll("days");
-      if (days.length) data.days = days.join(", ");
-      else delete data.days;
+      const data = collect();
       // Honeypot filled in → almost certainly a bot. Pretend success, send nothing.
       const isBot = !!data._honey;
       delete data._honey;
-      if (isBot) {
-        statusBox.className = "form-status ok";
-        statusBox.textContent = "✅ Thank you! Your enquiry has been sent.";
-        form.reset();
-        return;
-      }
-      data.submittedAt = new Date().toISOString();
+      if (isBot) { showSuccess(data, waLinkFor(data)); return; }
 
-      // Keep a local copy of every enquiry (viewable in DevTools > Application > Local Storage)
+      // Same details already sent from this browser in the last 10 minutes
+      // (e.g. Back button + resubmit): don't create a duplicate lead.
+      const sig = [type, data.name, data.phone_e164, data.child_name, data.course].join("|").toLowerCase();
+      try {
+        const last = JSON.parse(localStorage.getItem("dlca_last_lead") || "null");
+        if (last && last.sig === sig && Date.now() - last.at < 10 * 60 * 1000) {
+          showSuccess(data, waLinkFor(data));
+          return;
+        }
+      } catch (_) {}
+
+      data.submittedAt = new Date().toISOString();
+      // Keep a local copy of every enquiry (DevTools > Application > Local Storage).
       try {
         const log = JSON.parse(localStorage.getItem("dlca_enquiries") || "[]");
-        log.push(data);
-        localStorage.setItem("dlca_enquiries", JSON.stringify(log));
-      } catch (_) { /* storage unavailable — ignore */ }
+        log.push({ ...data, form: type });
+        localStorage.setItem("dlca_enquiries", JSON.stringify(log.slice(-20)));
+      } catch (_) {}
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting…";
-      statusBox.className = "form-status";
-      statusBox.textContent = "";
-
-      // Send to the CRM and the email inbox in parallel. The enquiry counts as
-      // delivered if either one accepts it.
-      const crmPush = sendToCrm(data)
-        .then((res) => res.ok)
-        .catch((err) => {
-          console.error("[CRM] lead push errored", err);
-          return false;
-        });
-      const emailPush = fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `New enquiry: ${data.course} — ${data.name}`,
-          _template: "table",
-          ...data,
-        }),
-      })
-        .then((res) => res.ok)
-        .catch(() => false);
-      const [crmOk, emailOk] = await Promise.all([crmPush, emailPush]);
+      setBusy(true);
+      const [crmOk, emailOk] = await Promise.all([
+        sendToCrm(data).catch((err) => { console.error("[CRM] lead push errored", err); return false; }),
+        sendEmail(data).catch(() => false),
+      ]);
       const delivered = crmOk || emailOk;
-
-      const waText = encodeURIComponent(
-        `Hi Darklight Chess Academy! I'm ${data.name}${data.country ? ` from ${data.country}` : ""}. I'd like to enquire about "${data.course}" (${data.mode}, age group ${data.age}). ${data.message || ""}`
-      );
-      const waLink = `https://wa.me/${WHATSAPP}?text=${waText}`;
-
-      // GA4 conversion (key event), only for enquiries that actually reached us.
-      // gtag only exists when PUBLIC_GA4_ID is set at build time.
-      if (delivered && typeof window.gtag === "function") {
-        window.gtag("event", "generate_lead", {
-          lead_course: data.course,
-          lead_mode: data.mode,
-          lead_country: data.country || "",
-          lead_city: data.city || "",
-          lead_timezone: data.timezone || "",
-          lead_age: data.age,
-          lead_heard: data.heard || "",
-          lead_page: data.page,
-        });
-      }
+      const waLink = waLinkFor(data);
+      setBusy(false);
 
       if (delivered) {
-        statusBox.className = "form-status ok";
-        statusBox.innerHTML =
-          `✅ Thank you, <strong>${escapeHtml(data.name)}</strong>! Your enquiry has been sent. ` +
-          `We'll get back to you within 24 hours.<br/>` +
-          `Want a faster reply? <a href="${waLink}" target="_blank" rel="noopener"><strong>Message us on WhatsApp →</strong></a>`;
-        form.reset();
-        prefillTimezone();
+        try { localStorage.setItem("dlca_last_lead", JSON.stringify({ sig, at: Date.now() })); } catch (_) {}
+        // GA4 conversion (key event), only for enquiries that actually reached us.
+        // gtag only exists when PUBLIC_GA4_ID is set at build time.
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            lead_type: type,
+            lead_course: data.course || "Free Demo",
+            lead_mode: data.mode || "",
+            lead_country: data.country || "",
+            lead_timezone: data.timezone || "",
+            lead_age: data.age,
+            lead_level: data.experience || "",
+            lead_marketing_consent: data.marketing_consent,
+            lead_page: data.page,
+          });
+        }
+        showSuccess(data, waLink);
       } else {
         // Neither the email nor the CRM accepted it: say so, and keep the form
         // filled in so the parent can retry or send the same details on WhatsApp.
-        statusBox.className = "form-status fail";
+        statusBox.className = "lf-status fail";
         statusBox.innerHTML =
-          `Sorry, <strong>${escapeHtml(data.name)}</strong>, we couldn't send your enquiry just now. ` +
-          `Please <a href="${waLink}" target="_blank" rel="noopener"><strong>send it on WhatsApp →</strong></a>, ` +
-          `call <a href="tel:+918300155259">+91 83001 55259</a>, or try again in a moment.`;
+          `Sorry, we couldn't send your request just now. Your details are still here. Please try again, ` +
+          `<a href="${waLink}" target="_blank" rel="noopener" data-whatsapp="form-error">send them on WhatsApp</a>, ` +
+          `or call <a href="tel:+918300155259">+91 83001 55259</a>.`;
       }
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit Enquiry ♞";
-      statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
-
-    function escapeHtml(s) {
-      return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
   }
+
+  /* ---------- Searchable country combobox (ARIA 1.2 combobox + listbox) ---------- */
+  // Upgrades the native <select data-combobox>. The select stays in the form
+  // (hidden) and remains the submitted value.
+  let comboSeq = 0;
+  function enhanceCountry(select, onPick) {
+    const id = select.id;
+    const listId = `${id}List`;
+    const opts = [...select.options].filter((o) => o.value).map((o) => ({ value: o.value, flag: o.dataset.flag || "", pinned: o.parentElement.label === "Popular" }));
+    const wrap = document.createElement("div");
+    wrap.className = "lf-combo";
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = id; // the <label for> now points at the text box
+    select.id = `${id}Native`;
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-expanded", "false");
+    input.setAttribute("aria-controls", listId);
+    input.setAttribute("aria-required", "true");
+    input.setAttribute("aria-describedby", select.getAttribute("aria-describedby") || "");
+    input.autocomplete = "off";
+    input.placeholder = "Search country";
+    const list = document.createElement("ul");
+    list.id = listId;
+    list.className = "lf-combo-list";
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "Countries");
+    list.hidden = true;
+    const caret = document.createElement("span");
+    caret.className = "lf-combo-caret";
+    caret.setAttribute("aria-hidden", "true");
+    wrap.append(input, caret, list);
+    select.after(wrap);
+    select.hidden = true;
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+
+    const seq = ++comboSeq;
+    let shown = [];
+    let active = -1;
+
+    function render(filter) {
+      const q = (filter || "").trim().toLowerCase();
+      shown = q
+        ? opts.filter((o) => o.value.toLowerCase().startsWith(q)).concat(opts.filter((o) => !o.value.toLowerCase().startsWith(q) && o.value.toLowerCase().includes(q)))
+        : opts;
+      list.innerHTML = "";
+      shown.forEach((o, i) => {
+        const li = document.createElement("li");
+        li.id = `lfc${seq}-${i}`;
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", String(o.value === select.value));
+        if (!q && i > 0 && opts[i - 1].pinned && !o.pinned) li.className = "lf-combo-sep";
+        li.innerHTML = `<span class="lf-flag" aria-hidden="true">${o.flag}</span>${escapeHtml(o.value)}`;
+        li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(o.value); close(); });
+        list.appendChild(li);
+      });
+      if (!shown.length) {
+        const li = document.createElement("li");
+        li.className = "lf-combo-empty";
+        li.textContent = "No match. Try another spelling or choose “Other”.";
+        list.appendChild(li);
+      }
+      setActive(q && shown.length ? 0 : shown.findIndex((o) => o.value === select.value));
+    }
+    function setActive(i) {
+      active = i;
+      [...list.children].forEach((li, j) => li.classList.toggle("active", j === i));
+      if (i >= 0 && list.children[i]) {
+        input.setAttribute("aria-activedescendant", list.children[i].id);
+        list.children[i].scrollIntoView({ block: "nearest" });
+      } else input.removeAttribute("aria-activedescendant");
+    }
+    function open() {
+      if (!list.hidden) return;
+      render(input.value === select.value ? "" : input.value);
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+    }
+    function close() {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    }
+    function set(value) {
+      select.value = value || "";
+      input.value = select.value;
+    }
+    function pick(value) {
+      set(value);
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      onPick();
+    }
+    // Leaving the field: accept an exact (case-insensitive) match, else restore.
+    function commit() {
+      const typed = input.value.trim().toLowerCase();
+      if (!typed) { if (select.value) pick(""); return; }
+      const exact = opts.find((o) => o.value.toLowerCase() === typed);
+      if (exact) { if (exact.value !== select.value) pick(exact.value); else input.value = exact.value; }
+      else input.value = select.value;
+    }
+
+    input.addEventListener("focus", () => { if (!select.value) open(); });
+    input.addEventListener("click", open);
+    input.addEventListener("input", () => { list.hidden = false; input.setAttribute("aria-expanded", "true"); render(input.value); });
+    input.addEventListener("keydown", (e) => {
+      const isOpen = !list.hidden;
+      if (e.key === "ArrowDown") { e.preventDefault(); if (!isOpen) open(); else setActive(Math.min(active + 1, shown.length - 1)); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (isOpen) setActive(Math.max(active - 1, 0)); }
+      else if (e.key === "Enter") { if (isOpen && active >= 0 && shown[active]) { e.preventDefault(); pick(shown[active].value); close(); } }
+      else if (e.key === "Escape") { if (isOpen) { e.preventDefault(); close(); input.value = select.value; } }
+      else if (e.key === "Tab") { if (isOpen && active >= 0 && shown[active] && input.value && input.value !== select.value) pick(shown[active].value); close(); }
+    });
+    input.addEventListener("blur", () => { close(); commit(); });
+    caret.addEventListener("mousedown", (e) => { e.preventDefault(); input.focus(); list.hidden ? open() : close(); });
+
+    input.value = select.value;
+    return { input, set };
+  }
+
+  document.querySelectorAll("form[data-lead-form]").forEach(initLeadForm);
 
   /* ---------- Analytics: WhatsApp clicks (GA4 key event when gtag is loaded) ---------- */
   document.addEventListener("click", (e) => {

@@ -13,8 +13,8 @@ const { slug } = Astro.params;
 const l = getLevel(slug as string)!;
 const next = l.nextSlug ? getLevel(l.nextSlug) : undefined;
 const path = `/courses/${l.slug}/`;
-const enquire = `/contact/?course=${encodeURIComponent(l.course)}#contact`;
-const demo = `/contact/?course=${encodeURIComponent("Free Chess Assessment")}#contact`;
+const enrol = `/enrol/?course=${encodeURIComponent(l.course)}`;
+const demo = `/contact/?course=${encodeURIComponent("Free Demo")}#contact`;
 const title = `${l.name} Chess Course | Darklight Chess Academy`;
 const description = `${l.name} chess course (Level ${l.step}): age ${l.age}, rating ${l.rating}, ${l.duration.toLowerCase()}, ${l.sessions.toLowerCase()}. Book a free chess assessment.`;
 const facts = [
@@ -46,8 +46,8 @@ const facts = [
         <h1>{l.name} <span class="gold">Chess Course</span></h1>
         <p class="page-hero-sub">{l.description}</p>
         <div class="hero-actions">
-          <a href={demo} class="btn btn-gold btn-lg book-btn" data-course="Free Chess Assessment">Book Free Assessment</a>
-          <a href={enquire} class="btn btn-outline btn-lg book-btn" data-course={l.course}>Enrol Now</a>
+          <a href={demo} class="btn btn-gold btn-lg book-btn" data-course="Free Demo">Book a Free Demo</a>
+          <a href={enrol} class="btn btn-outline btn-lg">Enrol Now</a>
         </div>
       </div>
       <span class="level-hero-piece" aria-hidden="true">{l.icon}</span>
@@ -104,6 +104,6 @@ const facts = [
 
   <BookingSplit
     heading={`Start ${l.name} With a Free Class`}
-    text="Book a free chess assessment. A coach will assess the student's level and confirm the right starting point, with no commitment."
+    text="Book a free demo class. A coach will assess the student's level and confirm the right starting point, with no commitment."
   />
 </BaseLayout>

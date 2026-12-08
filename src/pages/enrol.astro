@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import EnrollForm from "../components/EnrollForm.astro";
+import { WHATSAPP_NUMBER } from "../consts";
+
+const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Darklight Chess Academy! I'd like to enrol my child.")}`;
+---
+
+<BaseLayout
+  title="Enrol | Darklight Chess Academy"
+  description="Enrol your child at Darklight Chess Academy. Share a few details and we'll confirm the right course, coach and class schedule."
+  path="/enrol/"
+>
+  <PageHero
+    eyebrow="Enrolment"
+    title="Ready to <span class='gold'>Start Classes?</span>"
+    subtitle="Tell us who's joining and when suits you. We'll confirm the batch and schedule on WhatsApp."
+    breadcrumbItems={[
+      { name: "Home", path: "/" },
+      { name: "Enrol", path: "/enrol/" },
+    ]}
+  />
+
+  <section class="section" id="enrol">
+    <div class="container lf-page">
+      <EnrollForm />
+      <p class="lf-page-alt">
+        Not ready to enrol yet? <a href="/contact/?course=Free%20Demo#contact">Book a free demo first</a>, or <a href={waLink} target="_blank" rel="noopener" data-whatsapp="enrol-page">ask us on WhatsApp</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
