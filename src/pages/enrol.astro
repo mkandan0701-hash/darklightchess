@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
-import EnrollForm from "../components/EnrollForm.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
 import { WHATSAPP_NUMBER } from "../consts";
 
 const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Darklight Chess Academy! I'd like to enrol my child.")}`;
@@ -24,7 +24,7 @@ const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi D
 
   <section class="section" id="enrol">
     <div class="container lf-page">
-      <EnrollForm />
+      <EnquiryForm initial="enroll" />
       <p class="lf-page-alt">
         Not ready to enrol yet? <a href="/contact/?course=Free%20Demo#contact">Book a free demo first</a>, or <a href={waLink} target="_blank" rel="noopener" data-whatsapp="enrol-page">ask us on WhatsApp</a>.
       </p>

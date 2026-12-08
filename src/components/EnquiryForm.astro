@@ -1,65 +1,149 @@
 ---
-// "Book Your Free Chess Demo": the short demo-enquiry form. It's used on the
-// homepage hero, BookingSplit, landing pages and /contact/, always inside an
-// element with id="contact" so "Book a Free Demo" buttons scroll to it.
+// The one lead form: "Book a free demo or enrol". A toggle switches between
+// the free-demo request and an enrolment request; both go through the same
+// pipeline in public/assets/js/main.js → initLeadForm() (FormSubmit email +
+// CRM lead via /api/lead/).
 //
-// Submission (email via FormSubmit + CRM lead via /api/lead/) lives in
-// public/assets/js/main.js → initLeadForm(). Keep the id "enquiryForm" and the
-// hidden "course" field (id fCourse): CTA buttons with data-course and
-// ?course= / ?mode= deep links fill them in.
+// Used on the homepage hero, BookingSplit, landing pages and /contact/
+// (always inside id="contact", so "Book a Free Demo" buttons scroll here),
+// and on /enrol/ with initial="enroll".
 //
-// Full enrolment details are collected separately on /enrol/ (EnrollForm.astro).
-import TextField from "./form/TextField.astro";
-import SelectField from "./form/SelectField.astro";
-import PhoneField from "./form/PhoneField.astro";
-import CountryField from "./form/CountryField.astro";
-import ChipGroup from "./form/ChipGroup.astro";
-import LeadFormFooter from "./form/LeadFormFooter.astro";
+// Keep: id "enquiryForm", the hidden course field (data-course-field) and the
+// course select — CTA buttons (data-course / data-mode) and ?course= / ?mode= /
+// ?type=enroll deep links preset them.
 import { dialCountries } from "../data/dial-codes";
-import { AGE_OPTIONS, LEVEL_OPTIONS, CLASS_TYPES, TIME_OPTIONS, OFFLINE_MODE } from "../data/lead-form";
+import { levels } from "../data/levels";
 
 interface Props {
-  country?: string; // preselect, a country name from src/data/dial-codes.ts
-  mode?: string; // legacy market value; only "Offline – Coimbatore" preselects a class type
-  heading?: string;
+  initial?: "demo" | "enroll";
+  country?: string; // landing-page country name; used to read local phone numbers
+  mode?: string; // legacy market value; anything "offline" preselects Offline
 }
 
-const { country = "", mode = "", heading = "Book Your Free Chess Demo" } = Astro.props;
-const presetMode = /offline/i.test(mode) ? OFFLINE_MODE : "";
+const { initial = "demo", country = "", mode = "" } = Astro.props;
+const offline = /offline/i.test(mode);
 const presetIso = dialCountries.find((c) => c.name === country)?.iso ?? "";
+const dials = JSON.stringify(Object.fromEntries(dialCountries.map((c) => [c.iso, [c.dial, c.name]])));
+
+const ages = ["4–6 years", "7–9 years", "10–12 years", "13–17 years", "Adult (18+)"];
+const experience = ["Never played", "Knows the basics", "Plays casually", "Plays tournaments"];
+const times = ["Weekday after school", "Weekday evening", "Weekend morning", "Weekend afternoon", "Flexible"];
+const courses = ["Not sure — please recommend", ...levels.map((l) => l.course), "Private 1-to-1 Lessons", "Sibling Class"];
+const pagePath = Astro.url.pathname;
 ---
 
-<form class="lead-form" id="enquiryForm" data-lead-form="demo" novalidate aria-labelledby="enquiryFormTitle">
-  <div class="lf-head">
-    <p class="lf-title" id="enquiryFormTitle" role="heading" aria-level="2">{heading}</p>
-    <p class="lf-sub">Help your child take the first step towards becoming a better chess player.</p>
-  </div>
-
+<form
+  class="lead-form"
+  id="enquiryForm"
+  data-lead-form
+  data-dials={dials}
+  data-country-iso={presetIso}
+  novalidate
+  aria-labelledby="enquiryFormTitle"
+>
   <div class="lf-body">
-    <p class="lf-legend"><span class="lf-req" aria-hidden="true">*</span> Required</p>
-    <TextField id="fName" name="name" label="Parent Name" placeholder="Enter your name" autocomplete="name" required msg="Please enter your name." />
-    <PhoneField prefix="f" defaultIso={presetIso} />
-    <TextField id="fEmail" name="email" type="email" label="Email" placeholder="Enter your email" autocomplete="email" hint="We'll send your demo link here." maxlength={200} />
-    <div class="lf-row">
-      <TextField id="fChild" name="child_name" label="Child's Name" placeholder="Enter child's name" autocomplete="off" required msg="Please enter your child's name." />
-      <SelectField id="fAge" name="age" label="Child's Age" options={AGE_OPTIONS} placeholder="Select age" required msg="Please select your child's age." />
+    <div class="lf-head">
+      <p class="lf-title" id="enquiryFormTitle" role="heading" aria-level="2">Book a free demo or enrol</p>
+      <p class="lf-sub">Takes under a minute. We reply on WhatsApp.</p>
     </div>
-    <div class="lf-row">
-      <SelectField id="fExperience" name="experience" label="Chess Level" options={LEVEL_OPTIONS} placeholder="Select level" required msg="Please select a chess level. Not sure? Pick “Not Sure”." />
-      <CountryField prefix="f" selected={country} />
+
+    <fieldset class="lf-switch">
+      <legend class="lf-label">What would you like to do?</legend>
+      <div class="lf-switch-row">
+        <label class="lf-option">
+          <input type="radio" name="form_type" value="demo" checked={initial === "demo"} />
+          <span class="lf-option-card">
+            <svg class="lf-option-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4M9 15l2 2 4-4" /></svg>
+            <span class="lf-option-text"><strong>Book a Free Demo</strong><small>30-min live session</small></span>
+          </span>
+        </label>
+        <label class="lf-option">
+          <input type="radio" name="form_type" value="enroll" checked={initial === "enroll"} />
+          <span class="lf-option-card">
+            <svg class="lf-option-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z" /><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5v5" /></svg>
+            <span class="lf-option-text"><strong>Enrol Now</strong><small>Join a course</small></span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="lf-grid">
+      <div class="lf-group">
+        <label class="lf-label" for="fName">Parent's name</label>
+        <input type="text" id="fName" name="name" placeholder="Your name" autocomplete="name" maxlength="100" required aria-required="true" aria-describedby="fNameErr" data-msg="Please enter your name." />
+        <small class="lf-err" id="fNameErr"></small>
+      </div>
+      <div class="lf-group">
+        <label class="lf-label" for="fPhone">WhatsApp number</label>
+        <input type="tel" id="fPhone" name="phone" placeholder="+91 98765 43210" inputmode="tel" autocomplete="tel" maxlength="20" required aria-required="true" aria-describedby="fPhoneErr" />
+        <small class="lf-err" id="fPhoneErr"></small>
+      </div>
+      <div class="lf-group">
+        <label class="lf-label" for="fChild">Child's name</label>
+        <input type="text" id="fChild" name="child_name" placeholder="Child's first name" autocomplete="off" maxlength="100" required aria-required="true" aria-describedby="fChildErr" data-msg="Please enter your child's name." />
+        <small class="lf-err" id="fChildErr"></small>
+      </div>
+      <div class="lf-group">
+        <label class="lf-label" for="fAge">Child's age group</label>
+        <select id="fAge" name="age" required aria-required="true" aria-describedby="fAgeErr" data-msg="Please select an age group.">
+          <option value="">Select age group</option>
+          {ages.map((a) => <option>{a}</option>)}
+        </select>
+        <small class="lf-err" id="fAgeErr"></small>
+      </div>
+      <div class="lf-group">
+        <label class="lf-label" for="fExperience">Chess experience</label>
+        <select id="fExperience" name="experience">
+          {experience.map((e) => <option>{e}</option>)}
+        </select>
+      </div>
+      <div class="lf-group" data-show="demo">
+        <label class="lf-label" for="fTime">Preferred time slot</label>
+        <select id="fTime" name="preferred_time">
+          <option value="">Select a time</option>
+          {times.map((t) => <option>{t}</option>)}
+        </select>
+        <input type="hidden" id="fCourse" name="course" value="Free Demo" data-course-field />
+      </div>
+      <div class="lf-group" data-show="enroll">
+        <label class="lf-label" for="fCourseSelect">Preferred course</label>
+        <select id="fCourseSelect" name="course">
+          {courses.map((c) => <option>{c}</option>)}
+        </select>
+      </div>
     </div>
-    <ChipGroup id="fMode" name="mode" legend="Preferred Class Type" options={CLASS_TYPES} required selected={presetMode} msg="Please choose a class type. Not sure? Pick “Not Sure”." />
-    <ChipGroup id="fTime" name="preferred_time" legend="Preferred Time" options={TIME_OPTIONS} />
 
-    <input type="hidden" id="fCourse" name="course" value="Free Demo" data-course-field />
-    <input type="hidden" name="form_type" value="demo" />
+    <fieldset class="lf-mode">
+      <legend class="lf-label">Preferred learning mode</legend>
+      <div class="lf-mode-row">
+        <label class="lf-mode-opt"><input type="radio" name="mode" value="Online" checked={!offline} /><span>Online</span></label>
+        <label class="lf-mode-opt"><input type="radio" name="mode" value="Offline" checked={offline} /><span>Offline</span></label>
+      </div>
+    </fieldset>
 
-    <LeadFormFooter
-      prefix="f"
-      button="Book My Free Demo"
-      note="Our team will contact you to schedule your free demo session."
-      privacyText="By booking, you agree that we may contact you by WhatsApp, phone or email about this demo."
-    />
+    <div class="lf-group">
+      <label class="lf-label" for="fEmail">Email <span class="lf-opt">(optional)</span></label>
+      <input type="email" id="fEmail" name="email" placeholder="you@example.com" autocomplete="email" maxlength="200" aria-describedby="fEmailErr" />
+      <small class="lf-err" id="fEmailErr"></small>
+    </div>
+
+    <!-- Honeypot: hidden from people, filled in by bots. Submissions with a value are dropped. -->
+    <div class="hp-field" aria-hidden="true">
+      <label for="fHoney">Leave this field empty</label>
+      <input type="text" id="fHoney" name="_honey" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="page" value={pagePath} />
+    <input type="hidden" name="timezone" value="" data-timezone />
+    <!-- Attribution: filled by main.js from the first landing URL + UTM/gclid of the visit -->
+    {["landing_url", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"].map((n) => <input type="hidden" name={n} value="" data-attrib={n} />)}
+
+    <div class="lf-status" role="alert" aria-live="assertive" data-status></div>
+
+    <button type="submit" class="lf-submit" data-submit>
+      <span class="lf-spinner" aria-hidden="true"></span>
+      <span class="lf-submit-label">{initial === "enroll" ? "Submit Enrolment Request" : "Book My Free Demo"}</span>
+    </button>
+    <p class="lf-foot">Free · No commitment · We reply within 24 hours · <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy</a></p>
   </div>
 
   <div class="lf-success" data-success hidden tabindex="-1"></div>

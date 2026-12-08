@@ -269,8 +269,13 @@
   // These links point to /contact/?course=…#contact (real, crawlable hrefs).
   // On pages that have a #contact section we intercept the click for an
   // in-page jump and preset the form; elsewhere the browser follows the href
-  // and the ?course= / ?mode= parameters preset the form on arrival.
-  function presetLeadForms(course, mode) {
+  // and the ?course= / ?mode= / ?type=enroll parameters preset the form on arrival.
+  const checkRadio = (name, value) => {
+    const r = document.querySelector(`form[data-lead-form] input[name="${name}"][value="${value}"]`);
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+  };
+  function presetLeadForms(course, mode, type) {
+    if (type) checkRadio("form_type", /enrol/i.test(type) ? "enroll" : "demo");
     if (course) {
       document.querySelectorAll('[data-course-field], form[data-lead-form] select[name="course"]').forEach((el) => {
         if (el.tagName === "SELECT") {
@@ -281,15 +286,12 @@
       });
     }
     if (mode) {
-      const wanted = /offline/i.test(mode) ? "Offline – Coimbatore" : mode;
-      document.querySelectorAll('input[name="mode"]').forEach((r) => {
-        if (r.value === wanted) r.checked = true;
-      });
+      checkRadio("mode", /offline/i.test(mode) ? "Offline" : "Online");
     }
   }
   try {
     const q = new URLSearchParams(location.search);
-    presetLeadForms(q.get("course"), q.get("mode"));
+    presetLeadForms(q.get("course"), q.get("mode"), q.get("type"));
   } catch (_) { /* ignore */ }
 
   document.querySelectorAll(".book-btn").forEach((btn) =>
@@ -297,7 +299,7 @@
       const contactSection = document.getElementById("contact");
       if (!contactSection) return;
       e.preventDefault();
-      presetLeadForms(btn.dataset.course, btn.dataset.mode);
+      presetLeadForms(btn.dataset.course, btn.dataset.mode, btn.dataset.type);
       // Jump straight to the form fields, not just the top of the (long,
       // two-column-on-desktop/stacked-on-mobile) contact section. Routed
       // through the page-loader helper so the jump is instant (under the
@@ -307,14 +309,15 @@
       navigateWithLoader("#contact", btn.textContent.trim(), scrollTarget);
       // Put the keyboard/screen-reader cursor on the first field once there.
       setTimeout(() => {
-        const first = scrollTarget.querySelector("input:not([type=hidden]), select");
+        const first = scrollTarget.querySelector('input[name="name"]') || scrollTarget.querySelector("input:not([type=hidden]), select");
         if (first) first.focus({ preventScroll: true });
       }, reducedMotion ? 0 : 1200);
     })
   );
 
-  /* ---------- Lead forms: demo (#enquiryForm) and enrolment (#enrollForm) ---------- */
-  // Each submission goes, in parallel, to:
+  /* ---------- Lead form: free demo / enrolment (#enquiryForm) ---------- */
+  // One form with a "Book a Free Demo" / "Enrol Now" toggle. Each submission
+  // goes, in parallel, to:
   //  1. FormSubmit, which emails it to the academy inbox (the first-ever
   //     submission sends an activation link to that inbox), and
   //  2. this site's server-side relay /api/lead/ (api/lead.js), which holds the
@@ -324,9 +327,10 @@
   const CRM_ENDPOINT = "/api/lead/"; // trailing slash: vercel.json sets trailingSlash, so "/api/lead" would 308
   const WHATSAPP = "918300155259";
 
-  // Best guess at the visitor's country, for the default dial code / country.
-  // The time zone is tried first: it's set by the device's location, while
-  // the browser language is often "en-US" everywhere (e.g. many Indian phones).
+  // Best guess at the visitor's country, used to read phone numbers typed
+  // without a country code. The time zone is tried first: it follows the
+  // device's location, while the browser language is often "en-US" everywhere
+  // (e.g. many Indian phones).
   const TZ_COUNTRY = {
     "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dubai": "AE", "Asia/Singapore": "SG",
     "Asia/Qatar": "QA", "Asia/Riyadh": "SA", "Asia/Kuwait": "KW", "Asia/Bahrain": "BH", "Asia/Muscat": "OM",
@@ -369,60 +373,53 @@
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function initLeadForm(form) {
-    const type = form.dataset.leadForm; // "demo" | "enroll"
+    let dials = {};
+    try { dials = JSON.parse(form.dataset.dials || "{}"); } catch (_) {}
+    const pageIso = form.dataset.countryIso || "";
+    const homeIso = pageIso || guessCountryIso(); // country assumed for numbers without "+"
+    const homeDial = dials[homeIso] ? dials[homeIso][0] : "";
     const body = form.querySelector(".lf-body");
     const statusBox = form.querySelector("[data-status]");
     const successBox = form.querySelector("[data-success]");
     const submitBtn = form.querySelector("[data-submit]");
-    const dialSel = form.querySelector('select[name="dial_iso"]');
-    const dialDisplay = form.querySelector(".lf-dial-display");
-    const phoneInput = form.querySelector('input[name="phone"]');
-    const countrySel = form.querySelector('select[name="country"]');
-    let countryTouched = !!(countrySel && countrySel.value);
-    let dialTouched = false;
+    const submitLabel = submitBtn.querySelector(".lf-submit-label");
     let inFlight = false;
+
+    /* Demo / Enrol toggle */
+    const LABELS = { demo: "Book My Free Demo", enroll: "Submit Enrolment Request" };
+    const currentType = () => {
+      const r = form.querySelector('input[name="form_type"]:checked');
+      return r && r.value === "enroll" ? "enroll" : "demo";
+    };
+    function applyType() {
+      const t = currentType();
+      form.dataset.type = t;
+      // Hide the other mode's fields and disable them so they aren't submitted.
+      form.querySelectorAll("[data-show]").forEach((el) => {
+        const on = el.dataset.show === t;
+        el.hidden = !on;
+        el.querySelectorAll("input, select").forEach((c) => { c.disabled = !on; });
+      });
+      if (!inFlight) submitLabel.textContent = LABELS[t];
+    }
+    form.querySelectorAll('input[name="form_type"]').forEach((r) => r.addEventListener("change", applyType));
+    applyType();
 
     /* Time zone (hidden): helps coaches offer slots in local time. */
     const tzField = form.querySelector("[data-timezone]");
-    const fillTimezone = () => {
-      try { if (tzField) tzField.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
-    };
-    fillTimezone();
+    try { if (tzField) tzField.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
 
-    /* Country combobox (searchable). */
-    const combo = countrySel ? enhanceCountry(countrySel, () => { countryTouched = true; syncDialFromCountry(); }) : null;
-    if (combo) combo.input.addEventListener("blur", () => { if (countrySel.closest(".invalid")) validate(countrySel); });
-
-    /* Dial code: default from the page's preset country, else the browser's. */
-    const dialOption = (iso) => dialSel && [...dialSel.options].find((o) => o.value === iso);
-    const currentDial = () => (dialSel && dialSel.selectedOptions[0] ? dialSel.selectedOptions[0].dataset.dial : "");
-    function renderDial() {
-      const o = dialSel && dialSel.selectedOptions[0];
-      if (o && dialDisplay) dialDisplay.textContent = `${o.dataset.flag} +${o.dataset.dial}`;
-    }
-    function syncCountryFromDial() {
-      if (countryTouched || !countrySel) return;
-      const o = dialSel.selectedOptions[0];
-      if (o && combo) combo.set(o.dataset.country);
-    }
-    function syncDialFromCountry() {
-      if (dialTouched || !dialSel || (phoneInput && phoneInput.value.trim())) return;
-      const iso = countrySel.selectedOptions[0] && countrySel.selectedOptions[0].dataset.iso;
-      if (iso && dialOption(iso)) { dialSel.value = iso; renderDial(); }
-    }
-    if (dialSel) {
-      const preset = dialSel.dataset.default;
-      const fromCountry = countrySel && countrySel.selectedOptions[0] && countrySel.selectedOptions[0].dataset.iso;
-      const iso = preset || fromCountry || guessCountryIso();
-      if (dialOption(iso)) dialSel.value = iso;
-      renderDial();
-      syncCountryFromDial();
-      dialSel.addEventListener("change", () => {
-        dialTouched = true;
-        renderDial();
-        syncCountryFromDial();
-        if (phoneInput.value) validate(phoneInput);
-      });
+    // Country of an E.164 number: longest matching dial code; ties (e.g. +1
+    // US/Canada) go to the visitor's own country when it shares the code.
+    function countryOf(e164) {
+      const digits = e164.replace(/\D/g, "");
+      let best = null;
+      for (const iso in dials) {
+        const [dial, name] = dials[iso];
+        if (!digits.startsWith(dial)) continue;
+        if (!best || dial.length > best.dial.length || (dial.length === best.dial.length && iso === homeIso)) best = { dial, name };
+      }
+      return best ? best.name : "";
     }
 
     /* ---------- Validation ---------- */
@@ -430,99 +427,69 @@
       const v = (el.value || "").trim();
       if (el.name === "phone") {
         if (!v) return "Please enter your WhatsApp number.";
-        if (!/^[+()\-\s.0-9]+$/.test(v)) return "Please use digits only, e.g. 98765 43210.";
+        if (!/^[+()\-\s.0-9]+$/.test(v)) return "Please use digits only, e.g. +91 98765 43210.";
         const digits = v.replace(/\D/g, "");
         if (v.startsWith("+") || v.startsWith("00")) {
           return digits.length >= 8 && digits.length <= 15 ? "" : "This number doesn't look complete. Please check it.";
         }
-        const iso = dialSel ? dialSel.value : "";
         const national = digits.replace(/^0+/, "");
-        const dial = currentDial();
-        const nat = dial && national.startsWith(dial) && national.length > 10 ? national.slice(dial.length) : national;
-        const [min, max] = NATIONAL_LEN[iso] || [6, 14];
-        if (nat.length < min) return "This number looks too short. Please check it.";
-        if (nat.length > max) return "This number looks too long. Please check the country code.";
+        const nat = homeDial && national.startsWith(homeDial) && national.length > 10 ? national.slice(homeDial.length) : national;
+        const [min, max] = NATIONAL_LEN[homeIso] || [6, 14];
+        if (nat.length < min || nat.length > max) return "Please check the number, and add your country code if you're outside " + (dials[homeIso] ? dials[homeIso][1] : "India") + " (e.g. +44 7700 900123).";
         return "";
       }
       if (el.type === "email") {
-        if (!v) return el.required ? el.dataset.msg || "Please enter your email address." : "";
+        if (!v) return "";
         return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Please check your email address, e.g. name@example.com.";
       }
       if (el.required && !v) return el.dataset.msg || "This field is required.";
-      if (el.name === "name" || el.name === "child_name") {
-        if (v.length < 2) return el.dataset.msg || "Please enter a name.";
-      }
+      if ((el.name === "name" || el.name === "child_name") && v.length < 2) return el.dataset.msg || "Please enter a name.";
       return "";
     }
-    function groupError(fs) {
-      if (fs.dataset.required !== "true") return "";
-      return fs.querySelector("input:checked") ? "" : fs.dataset.msg || "Please choose an option.";
-    }
-    function show(container, msg, controls) {
-      container.classList.toggle("invalid", !!msg);
-      const err = container.querySelector(".lf-err");
-      if (err) err.textContent = msg;
-      controls.forEach((c) => c.setAttribute("aria-invalid", msg ? "true" : "false"));
-    }
     function validate(el) {
-      if (el.tagName === "FIELDSET") {
-        const msg = groupError(el);
-        show(el, msg, [...el.querySelectorAll("input")]);
-        return !msg;
-      }
       const group = el.closest(".lf-group");
       if (!group) return true;
       const msg = fieldError(el);
-      const controls = [el];
-      if (el === countrySel && combo) controls.push(combo.input);
-      show(group, msg, controls);
+      group.classList.toggle("invalid", !!msg);
+      const err = group.querySelector(".lf-err");
+      if (err) err.textContent = msg;
+      el.setAttribute("aria-invalid", msg ? "true" : "false");
       return !msg;
     }
-    const checkables = () => [
-      ...form.querySelectorAll(".lf-body input[name]:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([name=_honey]), .lf-body select[name]:not([name=dial_iso])"),
-      ...form.querySelectorAll("fieldset.lf-chips[data-required=true]"),
-    ];
+    const checkables = () => [...form.querySelectorAll('.lf-grid input[name]:not([type=hidden]), .lf-grid select[required], input[name="email"]')].filter((el) => !el.disabled);
 
     // Validate a field when the parent leaves it; after that, re-check as they
     // type so the message disappears as soon as it's fixed (no nagging before).
-    form.querySelectorAll(".lf-body input[name], .lf-body select[name]").forEach((el) => {
-      if (el.type === "hidden" || el.name === "_honey" || el.name === "dial_iso" || el.name === "marketing_consent") return;
-      const isChip = el.type === "radio" || el.type === "checkbox";
-      const target = isChip ? el.closest("fieldset") || el : el;
-      el.addEventListener("blur", () => {
-        if ((!isChip && el.value.trim()) || el.closest(".invalid")) { target.dataset.touched = "1"; validate(target); }
-      });
-      el.addEventListener("input", () => { if (target.dataset.touched) validate(target); });
-      el.addEventListener("change", () => { target.dataset.touched = "1"; validate(target); });
+    checkables().forEach((el) => {
+      el.addEventListener("blur", () => { if (el.value.trim() || el.closest(".invalid")) { el.dataset.touched = "1"; validate(el); } });
+      el.addEventListener("input", () => { if (el.dataset.touched) validate(el); });
+      el.addEventListener("change", () => { el.dataset.touched = "1"; validate(el); });
     });
 
-    /* ---------- Collect ---------- */
+    /* ---------- Collect + send ---------- */
     function collect() {
-      const fd = new FormData(form);
       const data = {};
-      for (const [k, v] of fd.entries()) if (k !== "days") data[k] = typeof v === "string" ? v.trim() : v;
-      const days = fd.getAll("days");
-      if (days.length) data.days = days.join(", ");
-      data.dial = currentDial();
-      data.phone_e164 = normalizePhone(data.phone, data.dial);
-      data.marketing_consent = data.marketing_consent === "yes" ? "yes" : "no";
+      for (const [k, v] of new FormData(form).entries()) data[k] = typeof v === "string" ? v.trim() : v;
+      data.form_type = currentType();
+      data.phone_e164 = normalizePhone(data.phone, homeDial);
+      data.country = form.dataset.countryIso && dials[pageIso] ? dials[pageIso][1] : countryOf(data.phone_e164);
+      data.country_source = pageIso ? "page" : "phone number";
       return data;
     }
 
     function crmNotes(d) {
+      const enroll = d.form_type === "enroll";
       return [
-        `Type: ${type === "enroll" ? "Enrollment" : "Free demo request"}`,
+        `Type: ${enroll ? "Enrollment" : "Free demo request"}`,
         d.child_name ? `Child: ${d.child_name}` : "",
         `Course: ${d.course || "Free Demo"}`,
-        d.mode ? `Class type: ${d.mode}` : "",
         d.age ? `Age: ${d.age}` : "",
-        d.experience ? `Level: ${d.experience}` : "",
-        d.country ? `Country: ${d.country}` : "",
+        d.experience ? `Experience: ${d.experience}` : "",
+        d.mode ? `Mode: ${d.mode === "Offline" ? "Offline (Coimbatore)" : "Online"}` : "",
         d.preferred_time ? `Preferred time: ${d.preferred_time}` : "",
-        d.days ? `Preferred days: ${d.days}` : "",
+        d.country ? `Country: ${d.country} (from ${d.country_source})` : "",
         d.timezone ? `Time zone: ${d.timezone}` : "",
         d.email ? "" : "Email: not given",
-        `Marketing consent: ${d.marketing_consent}`,
         d.page ? `Page: ${d.page}` : "",
         d.landing_url ? `Landing: ${d.landing_url}` : "",
         d.utm_source ? `UTM: ${[d.utm_source, d.utm_medium, d.utm_campaign, d.utm_term, d.utm_content].filter(Boolean).join("/")}` : "",
@@ -557,24 +524,22 @@
     }
 
     function sendEmail(d) {
-      const isEnroll = type === "enroll";
+      const enroll = d.form_type === "enroll";
       const payload = {
-        _subject: isEnroll ? `New enrollment: ${d.course} — ${d.child_name} (${d.name})` : `New enquiry: Free Demo — ${d.name} (child: ${d.child_name})`,
+        _subject: enroll ? `New enrollment: ${d.course} — ${d.child_name} (${d.name})` : `New enquiry: Free Demo — ${d.name} (child: ${d.child_name})`,
         _template: "table",
-        "Form": isEnroll ? "Student enrollment" : "Free demo request",
+        "Form": enroll ? "Enrolment request" : "Free demo request",
         "Parent name": d.name,
         "WhatsApp": d.phone_e164,
         "Email": d.email || "(not given)",
-        [isEnroll ? "Student name" : "Child's name"]: d.child_name,
-        "Age": d.age,
-        "Chess level": d.experience,
-        "Country": d.country,
+        "Child's name": d.child_name,
+        "Age group": d.age,
+        "Chess experience": d.experience,
         "Course": d.course || "Free Demo",
-        "Class type": d.mode || "",
-        "Preferred days": d.days || "",
+        "Learning mode": d.mode === "Offline" ? "Offline (Coimbatore)" : d.mode,
         "Preferred time": d.preferred_time || "",
+        "Country": d.country ? `${d.country} (from ${d.country_source})` : "",
         "Time zone": d.timezone || "",
-        "Marketing consent": d.marketing_consent,
         "Page": d.page,
         "Landing URL": d.landing_url || "",
         "UTM": [d.utm_source, d.utm_medium, d.utm_campaign, d.utm_term, d.utm_content].filter(Boolean).join("/"),
@@ -592,9 +557,9 @@
 
     function waLinkFor(d) {
       const who = d.country ? `${d.name} from ${d.country}` : d.name;
-      const text = type === "enroll"
-        ? `Hi Darklight Chess Academy! I'm ${who}. I'd like to enrol ${d.child_name} (${d.age}) in "${d.course}".`
-        : `Hi Darklight Chess Academy! I'm ${who}. I'd like to book a free chess demo for ${d.child_name} (${d.age}, ${d.experience}${d.mode ? `, ${d.mode}` : ""}).`;
+      const text = d.form_type === "enroll"
+        ? `Hi Darklight Chess Academy! I'm ${who}. I'd like to enrol ${d.child_name} (${d.age}) in "${d.course}" (${d.mode}).`
+        : `Hi Darklight Chess Academy! I'm ${who}. I'd like to book a free chess demo for ${d.child_name} (${d.age}, ${d.experience}, ${d.mode}).`;
       return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
     }
 
@@ -603,21 +568,18 @@
       submitBtn.disabled = busy;
       submitBtn.classList.toggle("is-loading", busy);
       form.setAttribute("aria-busy", String(busy));
-      const label = submitBtn.querySelector(".lf-submit-label");
-      if (busy) { submitBtn.dataset.label = label.textContent; label.textContent = "Sending…"; }
-      else if (submitBtn.dataset.label) label.textContent = submitBtn.dataset.label;
+      submitLabel.textContent = busy ? "Sending…" : LABELS[currentType()];
     }
 
     function showSuccess(d, waLink) {
-      const isEnroll = type === "enroll";
+      const enroll = d.form_type === "enroll";
       successBox.innerHTML =
         `<span class="lf-success-icon" aria-hidden="true">✓</span>` +
         `<p class="lf-title" role="heading" aria-level="2">Thank you, ${escapeHtml(d.name)}!</p>` +
-        `<p>${isEnroll
+        `<p>${enroll
           ? `We've received ${escapeHtml(d.child_name)}'s enrolment request. We'll confirm the batch, schedule and fees on WhatsApp within 24 hours.`
-          : `We've received your request for ${escapeHtml(d.child_name)}'s free demo. Our team will contact you on WhatsApp to schedule it, usually within 24 hours.`}</p>` +
-        `<a class="lf-wa" href="${waLink}" target="_blank" rel="noopener" data-whatsapp="form-success">Want a faster reply? Message us on WhatsApp</a>` +
-        (isEnroll ? "" : `<p class="lf-success-alt">Already decided? <a href="/enrol/">Go straight to enrolment →</a></p>`);
+          : `We've received your request for ${escapeHtml(d.child_name)}'s free demo. We'll message you on WhatsApp to schedule it, usually within 24 hours.`}</p>` +
+        `<a class="lf-wa" href="${waLink}" target="_blank" rel="noopener" data-whatsapp="form-success">Want a faster reply? Message us on WhatsApp</a>`;
       body.hidden = true;
       successBox.hidden = false;
       successBox.focus({ preventScroll: true });
@@ -629,17 +591,12 @@
       e.preventDefault();
       if (inFlight) return; // double-click / double Enter
 
-      const fields = checkables();
-      fields.forEach((f) => { f.dataset.touched = "1"; });
-      const results = fields.map((f) => [f, validate(f)]);
-      const firstBad = results.find(([, ok]) => !ok);
-      if (firstBad) {
-        const count = results.filter(([, ok]) => !ok).length;
+      const results = checkables().map((f) => { f.dataset.touched = "1"; return [f, validate(f)]; });
+      const bad = results.filter(([, ok]) => !ok);
+      if (bad.length) {
         statusBox.className = "lf-status fail";
-        statusBox.textContent = count === 1 ? "Please check the highlighted field." : `Please check the ${count} highlighted fields.`;
-        const el = firstBad[0];
-        const focusEl = el.tagName === "FIELDSET" ? el.querySelector("input") : el === countrySel && combo ? combo.input : el;
-        focusEl.focus();
+        statusBox.textContent = bad.length === 1 ? "Please check the highlighted field." : `Please check the ${bad.length} highlighted fields.`;
+        bad[0][0].focus();
         return;
       }
       statusBox.className = "lf-status";
@@ -653,7 +610,7 @@
 
       // Same details already sent from this browser in the last 10 minutes
       // (e.g. Back button + resubmit): don't create a duplicate lead.
-      const sig = [type, data.name, data.phone_e164, data.child_name, data.course].join("|").toLowerCase();
+      const sig = [data.form_type, data.name, data.phone_e164, data.child_name, data.course].join("|").toLowerCase();
       try {
         const last = JSON.parse(localStorage.getItem("dlca_last_lead") || "null");
         if (last && last.sig === sig && Date.now() - last.at < 10 * 60 * 1000) {
@@ -666,7 +623,7 @@
       // Keep a local copy of every enquiry (DevTools > Application > Local Storage).
       try {
         const log = JSON.parse(localStorage.getItem("dlca_enquiries") || "[]");
-        log.push({ ...data, form: type });
+        log.push(data);
         localStorage.setItem("dlca_enquiries", JSON.stringify(log.slice(-20)));
       } catch (_) {}
 
@@ -685,14 +642,13 @@
         // gtag only exists when PUBLIC_GA4_ID is set at build time.
         if (typeof window.gtag === "function") {
           window.gtag("event", "generate_lead", {
-            lead_type: type,
+            lead_type: data.form_type,
             lead_course: data.course || "Free Demo",
             lead_mode: data.mode || "",
             lead_country: data.country || "",
             lead_timezone: data.timezone || "",
             lead_age: data.age,
             lead_level: data.experience || "",
-            lead_marketing_consent: data.marketing_consent,
             lead_page: data.page,
           });
         }
@@ -707,126 +663,6 @@
           `or call <a href="tel:+918300155259">+91 83001 55259</a>.`;
       }
     });
-  }
-
-  /* ---------- Searchable country combobox (ARIA 1.2 combobox + listbox) ---------- */
-  // Upgrades the native <select data-combobox>. The select stays in the form
-  // (hidden) and remains the submitted value.
-  let comboSeq = 0;
-  function enhanceCountry(select, onPick) {
-    const id = select.id;
-    const listId = `${id}List`;
-    const opts = [...select.options].filter((o) => o.value).map((o) => ({ value: o.value, flag: o.dataset.flag || "", pinned: o.parentElement.label === "Popular" }));
-    const wrap = document.createElement("div");
-    wrap.className = "lf-combo";
-    const input = document.createElement("input");
-    input.type = "text";
-    input.id = id; // the <label for> now points at the text box
-    select.id = `${id}Native`;
-    input.setAttribute("role", "combobox");
-    input.setAttribute("aria-autocomplete", "list");
-    input.setAttribute("aria-expanded", "false");
-    input.setAttribute("aria-controls", listId);
-    input.setAttribute("aria-required", "true");
-    input.setAttribute("aria-describedby", select.getAttribute("aria-describedby") || "");
-    input.autocomplete = "off";
-    input.placeholder = "Search country";
-    const list = document.createElement("ul");
-    list.id = listId;
-    list.className = "lf-combo-list";
-    list.setAttribute("role", "listbox");
-    list.setAttribute("aria-label", "Countries");
-    list.hidden = true;
-    const caret = document.createElement("span");
-    caret.className = "lf-combo-caret";
-    caret.setAttribute("aria-hidden", "true");
-    wrap.append(input, caret, list);
-    select.after(wrap);
-    select.hidden = true;
-    select.tabIndex = -1;
-    select.setAttribute("aria-hidden", "true");
-
-    const seq = ++comboSeq;
-    let shown = [];
-    let active = -1;
-
-    function render(filter) {
-      const q = (filter || "").trim().toLowerCase();
-      shown = q
-        ? opts.filter((o) => o.value.toLowerCase().startsWith(q)).concat(opts.filter((o) => !o.value.toLowerCase().startsWith(q) && o.value.toLowerCase().includes(q)))
-        : opts;
-      list.innerHTML = "";
-      shown.forEach((o, i) => {
-        const li = document.createElement("li");
-        li.id = `lfc${seq}-${i}`;
-        li.setAttribute("role", "option");
-        li.setAttribute("aria-selected", String(o.value === select.value));
-        if (!q && i > 0 && opts[i - 1].pinned && !o.pinned) li.className = "lf-combo-sep";
-        li.innerHTML = `<span class="lf-flag" aria-hidden="true">${o.flag}</span>${escapeHtml(o.value)}`;
-        li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(o.value); close(); });
-        list.appendChild(li);
-      });
-      if (!shown.length) {
-        const li = document.createElement("li");
-        li.className = "lf-combo-empty";
-        li.textContent = "No match. Try another spelling or choose “Other”.";
-        list.appendChild(li);
-      }
-      setActive(q && shown.length ? 0 : shown.findIndex((o) => o.value === select.value));
-    }
-    function setActive(i) {
-      active = i;
-      [...list.children].forEach((li, j) => li.classList.toggle("active", j === i));
-      if (i >= 0 && list.children[i]) {
-        input.setAttribute("aria-activedescendant", list.children[i].id);
-        list.children[i].scrollIntoView({ block: "nearest" });
-      } else input.removeAttribute("aria-activedescendant");
-    }
-    function open() {
-      if (!list.hidden) return;
-      render(input.value === select.value ? "" : input.value);
-      list.hidden = false;
-      input.setAttribute("aria-expanded", "true");
-    }
-    function close() {
-      list.hidden = true;
-      input.setAttribute("aria-expanded", "false");
-      input.removeAttribute("aria-activedescendant");
-    }
-    function set(value) {
-      select.value = value || "";
-      input.value = select.value;
-    }
-    function pick(value) {
-      set(value);
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-      onPick();
-    }
-    // Leaving the field: accept an exact (case-insensitive) match, else restore.
-    function commit() {
-      const typed = input.value.trim().toLowerCase();
-      if (!typed) { if (select.value) pick(""); return; }
-      const exact = opts.find((o) => o.value.toLowerCase() === typed);
-      if (exact) { if (exact.value !== select.value) pick(exact.value); else input.value = exact.value; }
-      else input.value = select.value;
-    }
-
-    input.addEventListener("focus", () => { if (!select.value) open(); });
-    input.addEventListener("click", open);
-    input.addEventListener("input", () => { list.hidden = false; input.setAttribute("aria-expanded", "true"); render(input.value); });
-    input.addEventListener("keydown", (e) => {
-      const isOpen = !list.hidden;
-      if (e.key === "ArrowDown") { e.preventDefault(); if (!isOpen) open(); else setActive(Math.min(active + 1, shown.length - 1)); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); if (isOpen) setActive(Math.max(active - 1, 0)); }
-      else if (e.key === "Enter") { if (isOpen && active >= 0 && shown[active]) { e.preventDefault(); pick(shown[active].value); close(); } }
-      else if (e.key === "Escape") { if (isOpen) { e.preventDefault(); close(); input.value = select.value; } }
-      else if (e.key === "Tab") { if (isOpen && active >= 0 && shown[active] && input.value && input.value !== select.value) pick(shown[active].value); close(); }
-    });
-    input.addEventListener("blur", () => { close(); commit(); });
-    caret.addEventListener("mousedown", (e) => { e.preventDefault(); input.focus(); list.hidden ? open() : close(); });
-
-    input.value = select.value;
-    return { input, set };
   }
 
   document.querySelectorAll("form[data-lead-form]").forEach(initLeadForm);
