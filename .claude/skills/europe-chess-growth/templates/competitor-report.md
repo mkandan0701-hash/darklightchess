@@ -1,0 +1,13 @@
+# Competitor report: {{competitor}} · {{date}}
+- URL / market / type: __
+- Pages reviewed (list, not copied): __
+- Positioning and audience: __
+- Country pages and local content: __
+- Pricing presentation (only if public): __
+- Demo/booking flow and CTAs: __
+- Blog/content strategy and cadence: __
+- Trust signals (credentials, reviews, partnerships): __
+- AEO/GEO visibility observed (which queries, which engine, date): __
+- Ranking keywords / traffic / backlinks: unavailable | from tool (name, date)
+- Weaknesses and gaps for Darklight: __
+- Actions (ethical, original): __

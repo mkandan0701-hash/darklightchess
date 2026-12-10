@@ -14,7 +14,7 @@ export const COLUMNS = ["keyword", "country", "category", "search_intent", "diff
 const FILE = join(DATA, "keywords.csv");
 
 export const CATEGORIES = {
-  A: "USA", B: "UK", C: "Australia", D: "India", E: "Coimbatore local SEO",
+  A: "USA", B: "UK", C: "Australia", D: "India", E: "Coimbatore local SEO", J: "Europe",
   F: "Online chess coaching", G: "Beginner chess courses", H: "Chess classes for kids", I: "Chess tournament training",
 };
 
@@ -26,9 +26,15 @@ const LOCATIONS = {
   Australia: ["australia", "sydney", "melbourne", "brisbane", "perth", "adelaide", "canberra", "gold coast", "newcastle"],
   India: ["india", "chennai", "bangalore", "hyderabad", "tamil nadu"],
   Canada: ["canada", "ontario", "toronto"],
+  // Europe: English-language phrasings only. Local-language terms stay in research/europe until validated.
+  Ireland: ["ireland", "dublin", "cork"],
+  Germany: ["germany", "berlin", "munich", "frankfurt", "stuttgart"],
+  Netherlands: ["netherlands", "amsterdam", "the hague", "eindhoven"],
+  Switzerland: ["switzerland", "zurich", "geneva", "basel"],
+  France: ["france", "paris", "lyon"],
   Coimbatore: ["coimbatore", "near me coimbatore", "peelamedu coimbatore", "rs puram coimbatore", "saibaba colony coimbatore", "tamil nadu coimbatore"],
 };
-const CAT_FOR_MARKET = { USA: "A", UK: "B", Australia: "C", India: "D", Coimbatore: "E", Canada: "A" };
+const CAT_FOR_MARKET = { USA: "A", UK: "B", Australia: "C", India: "D", Coimbatore: "E", Canada: "A", Ireland: "J", Germany: "J", Netherlands: "J", Switzerland: "J", France: "J" };
 
 // [template, topical category, base intent weight]. {loc} is replaced by a location.
 const TEMPLATES = [
@@ -65,7 +71,7 @@ export function classifyIntent(k) {
   return "informational";
 }
 
-const MARKET_WEIGHT = { USA: 3, Coimbatore: 3, Australia: 3, UK: 2, Canada: 2, India: 2 };
+const MARKET_WEIGHT = { USA: 3, Coimbatore: 3, Australia: 3, UK: 2, Canada: 2, India: 2, Germany: 3, Netherlands: 3, Ireland: 3, Switzerland: 2, France: 2 };
 const INTENT_WEIGHT = { transactional: 3, commercial: 3, informational: 1 };
 
 export function priorityOf(market, intent, category) {

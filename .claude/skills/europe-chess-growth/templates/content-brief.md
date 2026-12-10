@@ -1,0 +1,15 @@
+# Content brief: {{working title}}
+- Status: draft · Owner reviewer: __ · Coach reviewer: __ · Due: __
+- Target keyword: __ (volume: unavailable|n) · Secondary: __
+- Search intent: informational | commercial | transactional · Country: __ · Language: en
+- Suggested URL: /blog/__/ (check no duplicate: __)
+- SEO title (≤60): __ · Meta description (≤155): __ · H1: __
+- Direct answer (40-60 words): __
+- Outline (H2s as questions): 1. __ 2. __ 3. __
+- FAQs (visible, 4-6): __
+- Internal links (descriptive anchors): __
+- CTA: free assessment → /enrol/ (or WhatsApp)
+- Schema: Article + BreadcrumbList (+ FAQPage if visible FAQ) + Person (reviewedBy)
+- Fact-check list (claim → source URL → date checked): __
+- Originality note (what this adds beyond existing SERP): __
+- Risks/claims needing owner approval: __

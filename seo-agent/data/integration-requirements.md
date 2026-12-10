@@ -1,3 +1,8 @@
 - **Google Search Console**: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property.
 - **Keyword volume provider**: set DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD (DataForSEO), or wire Ahrefs/Semrush, to fill volume. Until then volume and difficulty stay 'unknown'.
 - **Backlinks / referring domains**: set AHREFS_API_TOKEN (or Semrush key). Without it backlink counts and referring domains are 'unknown'. Google Search Console 'Links' report can be checked manually meanwhile.
+- **Google Search Console**: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property.
+- **Keyword volume provider**: set DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD (DataForSEO), or wire Ahrefs/Semrush, to fill volume. Until then volume and difficulty stay 'unknown'.
+- **Google Search Console**: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property.
+- **Google Analytics 4**: set GOOGLE_SERVICE_ACCOUNT_JSON and GA4_PROPERTY_ID and grant the service account Viewer on the GA4 property. Also confirm PUBLIC_GA4_ID is set in Vercel (docs/seo-tracking.md still lists GA4 as pending).
+- **Backlinks / referring domains**: set AHREFS_API_TOKEN (or Semrush key). Without it backlink counts and referring domains are 'unknown'. Google Search Console 'Links' report can be checked manually meanwhile.

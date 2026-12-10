@@ -1,0 +1,114 @@
+{
+  "week": "2026-W50",
+  "date": "2026-12-10",
+  "search": {
+    "status": "unavailable",
+    "requirement": "Google Search Console: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property."
+  },
+  "analytics": {
+    "status": "unavailable",
+    "requirement": "Google Analytics 4: set GOOGLE_SERVICE_ACCOUNT_JSON and GA4_PROPERTY_ID and grant the service account Viewer on the GA4 property. Also confirm PUBLIC_GA4_ID is set in Vercel (docs/seo-tracking.md still lists GA4 as pending)."
+  },
+  "backlinks": {
+    "status": "unavailable",
+    "requirement": "Backlinks / referring domains: set AHREFS_API_TOKEN (or Semrush key). Without it backlink counts and referring domains are 'unknown'. Google Search Console 'Links' report can be checked manually meanwhile.",
+    "referringDomains": "unknown"
+  },
+  "content": {
+    "published": 14,
+    "pendingDrafts": 31
+  },
+  "technical": {
+    "status": "measured (static build audit)",
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 26
+    },
+    "auditedOn": "2026-11-29"
+  },
+  "keywords": {
+    "tracked": 100,
+    "discoveredThisWeek": 50,
+    "withKnownVolume": 0
+  },
+  "markets": {
+    "UK": {
+      "page": "/online-chess-classes-uk/",
+      "search": {
+        "status": "unavailable",
+        "requirement": "Google Search Console: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property."
+      },
+      "analytics": {
+        "status": "unavailable"
+      },
+      "paidEnrolments": "unknown (count from the CRM; not available to this agent)"
+    },
+    "Australia": {
+      "page": "/online-chess-classes-australia/",
+      "search": {
+        "status": "unavailable",
+        "requirement": "Google Search Console: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property."
+      },
+      "analytics": {
+        "status": "unavailable"
+      },
+      "paidEnrolments": "unknown (count from the CRM; not available to this agent)"
+    },
+    "Ireland": {
+      "page": "/online-chess-classes-ireland/",
+      "search": {
+        "status": "unavailable",
+        "requirement": "Google Search Console: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property."
+      },
+      "analytics": {
+        "status": "unavailable"
+      },
+      "paidEnrolments": "unknown (count from the CRM; not available to this agent)"
+    },
+    "Germany": {
+      "page": "/online-chess-classes-germany/",
+      "search": {
+        "status": "unavailable",
+        "requirement": "Google Search Console: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property."
+      },
+      "analytics": {
+        "status": "unavailable"
+      },
+      "paidEnrolments": "unknown (count from the CRM; not available to this agent)"
+    },
+    "Netherlands": {
+      "page": "/online-chess-classes-netherlands/",
+      "search": {
+        "status": "unavailable",
+        "requirement": "Google Search Console: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property."
+      },
+      "analytics": {
+        "status": "unavailable"
+      },
+      "paidEnrolments": "unknown (count from the CRM; not available to this agent)"
+    },
+    "Switzerland": {
+      "page": "/online-chess-classes-europe/",
+      "search": {
+        "status": "unavailable",
+        "requirement": "Google Search Console: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property."
+      },
+      "analytics": {
+        "status": "unavailable"
+      },
+      "paidEnrolments": "unknown (count from the CRM; not available to this agent)"
+    },
+    "France": {
+      "page": "/online-chess-classes-europe/",
+      "search": {
+        "status": "unavailable",
+        "requirement": "Google Search Console: set GOOGLE_SERVICE_ACCOUNT_JSON and GSC_SITE_URL (e.g. sc-domain:darklightchess.com) and add the service-account email as a user on the property."
+      },
+      "analytics": {
+        "status": "unavailable"
+      },
+      "paidEnrolments": "unknown (count from the CRM; not available to this agent)"
+    }
+  }
+}

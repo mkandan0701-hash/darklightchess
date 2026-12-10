@@ -25,6 +25,9 @@
     "UK": {
       "page": "/online-chess-classes-uk/",
       "code": "gb",
+      "gscCountry": "gbr",
+      "ga4Country": "United Kingdom",
+      "region": "Europe",
       "locationCode": 2826
     },
     "Australia": {
@@ -49,6 +52,48 @@
       "page": "/chess-classes-coimbatore/",
       "code": "in",
       "locationCode": 2356
+    },
+    "Ireland": {
+      "page": "/online-chess-classes-ireland/",
+      "code": "ie",
+      "gscCountry": "irl",
+      "ga4Country": "Ireland",
+      "locationCode": 2372,
+      "region": "Europe"
+    },
+    "Germany": {
+      "page": "/online-chess-classes-germany/",
+      "code": "de",
+      "gscCountry": "deu",
+      "ga4Country": "Germany",
+      "locationCode": 2276,
+      "region": "Europe"
+    },
+    "Netherlands": {
+      "page": "/online-chess-classes-netherlands/",
+      "code": "nl",
+      "gscCountry": "nld",
+      "ga4Country": "Netherlands",
+      "locationCode": 2528,
+      "region": "Europe"
+    },
+    "Switzerland": {
+      "page": "/online-chess-classes-europe/",
+      "code": "ch",
+      "gscCountry": "che",
+      "ga4Country": "Switzerland",
+      "locationCode": 2756,
+      "region": "Europe",
+      "note": "no dedicated page yet; served by the Europe hub. A Switzerland page is a recommendation only (see research/europe)."
+    },
+    "France": {
+      "page": "/online-chess-classes-europe/",
+      "code": "fr",
+      "gscCountry": "fra",
+      "ga4Country": "France",
+      "locationCode": 2250,
+      "region": "Europe",
+      "note": "no dedicated page; research only until the owner approves a France page."
     }
   },
   "competitors": [
@@ -91,6 +136,26 @@
     {
       "name": "Kaabil Kids",
       "url": "https://www.kaabilkids.com"
+    },
+    {
+      "name": "UK Junior Chess Academy (Delancey)",
+      "url": "https://www.delanceyukschoolschesschallenge.com",
+      "market": "UK"
+    },
+    {
+      "name": "Chess Rising Stars London Academy",
+      "url": "https://chessacademy.uk",
+      "market": "UK"
+    },
+    {
+      "name": "Chesscul",
+      "url": "https://chesscul.com",
+      "market": "Ireland"
+    },
+    {
+      "name": "Apprentus (marketplace)",
+      "url": "https://www.apprentus.com",
+      "market": "Europe"
     },
     {
       "name": "Sydney Academy of Chess",
