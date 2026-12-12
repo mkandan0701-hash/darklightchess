@@ -513,6 +513,11 @@ export const intlMarkets: Market[] = [
         question: "Can my child play in a German club as well?",
         answer: "Yes. Club play and online coaching complement each other.",
       },
+      {
+        question: "Can chess lessons help my child spend less time on the phone?",
+        answer:
+          "Chess can give a child something absorbing to do instead of scrolling, but it works alongside clear screen rules at home, not instead of them. We do not promise better focus or lower screen time.",
+      },
     ],
     formMode: INTL,
   },
@@ -594,7 +599,7 @@ export const intlMarkets: Market[] = [
     slug: "europe",
     path: "/online-chess-classes-europe/",
     published: true,
-    countryName: "Switzerland",
+    countryName: "Europe",
     hreflang: "",
     ogLocale: "en_CH",
     title: "Online Chess Classes for Kids in Europe | Darklight Chess Academy",

@@ -1,0 +1,172 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+import FaqSchema from "../components/schema/FaqSchema.astro";
+import CourseSchema from "../components/schema/CourseSchema.astro";
+import { WHATSAPP_LINK } from "../consts";
+
+const path = "/chess-instead-of-screen-time/";
+
+const faqs = [
+  {
+    question: "Can chess replace my child's phone time?",
+    answer:
+      "Chess can give a child something absorbing to do instead of scrolling, but it will not replace phone use on its own. Families get the best results when chess sits alongside clear household rules about screens. We do not claim that chess reduces screen time or improves focus; what we offer is a structured, coach-led activity that many children enjoy.",
+  },
+  {
+    question: "Aren't online chess lessons also screen time?",
+    answer:
+      "Yes, the live lesson happens on a screen. A lesson is a different kind of screen use from scrolling or gaming: a coach teaches, the child thinks and answers, and sessions have a clear start and end. We encourage practice on a physical board at home, and we suggest a plan for how much online play fits your family.",
+  },
+  {
+    question: "Does chess improve concentration?",
+    answer:
+      "The research is mixed. Studies of school chess programmes show small or no measurable effect on exam results when compared with other activities, and we cannot promise better concentration. Many parents and coaches do see children learning to sit with a problem, think before moving and accept the result. Treat those as possible benefits, not guarantees.",
+  },
+  {
+    question: "What age is best to start?",
+    answer:
+      "Most children can learn the rules from about age 5 or 6. Our beginner classes accept children from age 4, and the free assessment helps the coach choose a level and format that fits your child's attention span.",
+  },
+  {
+    question: "Is chess a good choice for a child with ADHD?",
+    answer:
+      "We are chess coaches, not clinicians, and we do not claim that chess treats ADHD. Some children with attention difficulties enjoy chess and do well with short, structured lessons. Tell the coach about your child's needs at the free assessment so the lesson can be paced accordingly, and speak to your child's doctor about any medical question.",
+  },
+  {
+    question: "How much does it cost?",
+    answer:
+      "Lessons start from ₹1,000 per hour. The euro, pound and dollar amounts vary with exchange rates and are shown on our country pages. Siblings get a discount, and the first session, a chess assessment, is free.",
+  },
+];
+
+const waHref = `${WHATSAPP_LINK}?text=${encodeURIComponent("Hi Darklight Chess Academy! I'd like to book a free chess assessment for my child.")}`;
+---
+
+<BaseLayout
+  title="Chess Instead of Screen Time for Kids | Darklight"
+  description="Looking for something for your child to do other than scrolling or gaming? Live online chess lessons with a coach, a structured plan and a free assessment."
+  path={path}
+  locale="en"
+>
+  <CourseSchema
+    name="Live online chess lessons for children (a structured alternative to phone time)"
+    description="Live, coach-led online chess lessons for children, in small groups or one-to-one, with a five-level curriculum from beginner to tournament play."
+    path={path}
+    modes={["online"]}
+  />
+  <PageHero
+    eyebrow="For Parents"
+    title="A Coach-led Activity <span class='gold'>Instead of the Phone</span>"
+    subtitle="Live online chess lessons for children, with a coach, a plan and a clear start and end."
+    breadcrumbItems={[
+      { name: "Home", path: "/" },
+      { name: "Online Chess Classes", path: "/online-chess-classes/" },
+      { name: "Chess Instead of Screen Time", path },
+    ]}
+  >
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-gold btn-lg book-btn" data-course="Free Demo">🗓️ Book a Free Demo</a>
+      <a href="/coaches/" class="btn btn-outline btn-lg">Meet the Coaches</a>
+    </div>
+  </PageHero>
+
+  <section class="section answer-block">
+    <div class="container narrow">
+      <p class="answer-lead"><strong>Darklight Chess Academy gives children a coach-led alternative to scrolling and gaming: live online chess lessons in small groups or one-to-one, with a five-level curriculum from first moves to tournament play. Chess will not replace screen rules at home, and we do not promise better focus, but many children find it more absorbing than another hour on a phone. The first session, a chess assessment, is free.</strong></p>
+      <aside class="quick-facts" aria-label="Quick facts">
+        <h2>Quick facts</h2>
+        <ul class="check-list">
+          <li><strong>Format:</strong> live online with a coach; small group or one-to-one</li>
+          <li><strong>Ages:</strong> from 4, with a level assessment first</li>
+          <li><strong>Lesson length:</strong> a clear start and end, agreed with you</li>
+          <li><strong>Practice:</strong> we encourage a physical board at home</li>
+          <li><strong>Fees:</strong> from ₹1,000 per hour; siblings get a discount</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">The honest version</p>
+        <h2>What chess can and cannot do about screen time</h2>
+      </div>
+      <p>Many parents tell us they want their child to have something to look forward to that is not a phone or a game. Chess can be that: it is a game with real depth, a child can see themselves improve, and a coach and classmates give it a social side.</p>
+      <p>We want to be straightforward about the limits:</p>
+      <ul class="check-list">
+        <li><strong>Lessons are online.</strong> The lesson itself is on a screen, but it is a taught session with a coach, not passive scrolling.</li>
+        <li><strong>No guaranteed results.</strong> Research on chess and concentration or school results is mixed, so we do not promise a change in focus or marks.</li>
+        <li><strong>It works alongside rules at home.</strong> Chess is a good thing to do with spare time; the family's screen rules still matter.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-soft">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">How we run it</p>
+        <h2>Structure that fits a family with screen limits</h2>
+      </div>
+      <ul class="check-list">
+        <li><strong>Short, defined lessons.</strong> Each session has a plan and an end, so it does not stretch into open-ended screen time.</li>
+        <li><strong>Board practice off-screen.</strong> We suggest puzzles and games on a physical board between lessons.</li>
+        <li><strong>A coach who knows your child.</strong> The free assessment sets the level, and the coach can adjust pacing for shorter attention spans.</li>
+        <li><strong>Progress you can see.</strong> A short note when your child completes a level, so you can see what they have learned.</li>
+      </ul>
+      <p>Our coaches include Marimuthu K, who represented India at the Chess Olympiad in Greece in 2021, and Mega Chakraborty, an Asian silver medalist who represented India at the World Women Championship in 2024. Meet <a href="/coaches/">all of our coaches</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">By country</p>
+        <h2>Lessons timed for your school day</h2>
+        <p class="section-sub">Our coaches teach live from India, and we agree a time in your local time zone.</p>
+      </div>
+      <div class="market-links">
+        <a href="/online-chess-classes-germany/">Germany<small>Lessons in English for families in Germany, CET timings.</small></a>
+        <a href="/online-chess-classes-ireland/">Ireland<small>Afternoon and weekend slots for Irish school days.</small></a>
+        <a href="/online-chess-classes-uk/">United Kingdom<small>After-school and weekend lessons.</small></a>
+        <a href="/online-chess-classes-netherlands/">Netherlands<small>Lessons in English for expat families.</small></a>
+        <a href="/online-chess-classes-europe/">Elsewhere in Europe<small>Switzerland, Belgium, Norway and more.</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-soft">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions Parents Ask About Chess and Screen Time</h2>
+      </div>
+      <div class="accordion">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+      <FaqSchema items={faqs} />
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="lead-grid">
+        <div class="lead-copy">
+          <p class="eyebrow">Free Chess Assessment</p>
+          <h2>Book a Free Chess Assessment</h2>
+          <p>A coach plays with your child, finds their level and suggests a class and lesson length that suit your family. There is no commitment.</p>
+          <p>In the message box, tell us your country, your child's age and any screen-time rules you would like us to work around.</p>
+          <p>Prefer to talk first? <a href={waHref} target="_blank" rel="noopener" data-whatsapp="screen-time">Message us on WhatsApp</a>.</p>
+        </div>
+        <EnquiryForm mode="Online (International batch)" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
