@@ -1295,7 +1295,8 @@ main { display: block; }
 
 /* Fields */
 .lf-grid { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
-@container (min-width: 480px) { .lf-grid { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 420px) { .lf-grid { grid-template-columns: 1fr 1fr; } }
+.lf-grid select { text-overflow: ellipsis; }
 .lf-group { display: flex; flex-direction: column; min-width: 0; margin-bottom: 1.1rem; }
 .lead-form input[type="text"], .lead-form input[type="tel"], .lead-form input[type="email"], .lead-form select {
   width: 100%; min-height: 50px;
