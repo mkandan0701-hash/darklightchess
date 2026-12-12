@@ -1239,12 +1239,12 @@ main { display: block; }
    fields (one column when the form is narrow), lime submit button.
    ===================================================================== */
 .lead-form {
-  --lf-olive: #3F6212;
-  --lf-lime: #A3E635;
-  --lf-lime-dark: #84CC16;
-  --lf-mint: #F3FAEA;
+  --lf-olive: var(--ocean);
+  --lf-lime: var(--yellow);
+  --lf-lime-dark: var(--yellow-dark);
+  --lf-mint: var(--sky-soft);
   --lf-border: #E5E7EB;
-  --lf-ink: #0A0A0A;
+  --lf-ink: var(--black);
   --lf-muted: #6B7280;
   container-type: inline-size;
   position: relative;
@@ -1314,7 +1314,7 @@ main { display: block; }
 }
 .lead-form input::placeholder { color: #9CA3AF; }
 .lead-form input:hover, .lead-form select:hover { border-color: #D1D5DB; }
-.lead-form input:focus, .lead-form select:focus { outline: none; border-color: var(--lf-olive); box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.3); }
+.lead-form input:focus, .lead-form select:focus { outline: none; border-color: var(--lf-olive); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3); }
 .lf-group.invalid input, .lf-group.invalid select { border-color: #DC2626; }
 .lf-err { color: #B91C1C; font-size: 0.8rem; margin-top: 0.35rem; line-height: 1.35; }
 .lf-err:empty { display: none; }
@@ -1340,7 +1340,7 @@ main { display: block; }
   width: 100%; min-height: 56px; margin-top: 0.4rem; padding: 0.9rem 1.4rem;
   border: 0; border-radius: 999px; background: var(--lf-lime); color: var(--lf-ink);
   font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer;
-  box-shadow: 0 10px 24px rgba(163, 230, 53, 0.35);
+  box-shadow: 0 10px 24px rgba(250, 204, 21, 0.4);
   transition: background 0.15s, transform 0.15s;
 }
 .lf-submit:hover { background: var(--lf-lime-dark); }
