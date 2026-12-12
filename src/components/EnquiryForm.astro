@@ -75,7 +75,14 @@ const pagePath = Astro.url.pathname;
       </div>
       <div class="lf-group">
         <label class="lf-label" for="fPhone">WhatsApp number</label>
-        <input type="tel" id="fPhone" name="phone" placeholder="+91 98765 43210" inputmode="tel" autocomplete="tel" maxlength="20" required aria-required="true" aria-describedby="fPhoneErr" />
+        <div class="lf-phone">
+          <select id="fPhoneCc" class="lf-cc" aria-label="Country code" data-cc>
+            {dialCountries.map((c) => (
+              <option value={c.iso} data-short={`${c.flag} +${c.dial}`} data-full={`${c.flag} ${c.name} (+${c.dial})`} selected={c.iso === presetIso}>{c.flag} +{c.dial}</option>
+            ))}
+          </select>
+          <input type="tel" id="fPhone" name="phone" placeholder="98765 43210" inputmode="tel" autocomplete="tel-national" maxlength="20" required aria-required="true" aria-describedby="fPhoneErr" />
+        </div>
         <small class="lf-err" id="fPhoneErr"></small>
       </div>
       <div class="lf-group">

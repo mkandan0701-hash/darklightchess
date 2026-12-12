@@ -1312,6 +1312,9 @@ main { display: block; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230A0A0A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 1rem center;
 }
+.lf-phone { display: flex; gap: 0.5rem; }
+.lead-form .lf-phone select.lf-cc { flex: 0 0 auto; width: 6.4rem; padding-left: 0.7rem; padding-right: 1.9rem; background-position: right 0.7rem center; }
+.lf-phone input { flex: 1 1 auto; min-width: 0; }
 .lead-form input::placeholder { color: #9CA3AF; }
 .lead-form input:hover, .lead-form select:hover { border-color: #D1D5DB; }
 .lead-form input:focus, .lead-form select:focus { outline: none; border-color: var(--lf-olive); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3); }

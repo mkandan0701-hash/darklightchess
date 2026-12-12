@@ -376,8 +376,24 @@
     let dials = {};
     try { dials = JSON.parse(form.dataset.dials || "{}"); } catch (_) {}
     const pageIso = form.dataset.countryIso || "";
-    const homeIso = pageIso || guessCountryIso(); // country assumed for numbers without "+"
-    const homeDial = dials[homeIso] ? dials[homeIso][0] : "";
+    let homeIso = pageIso || guessCountryIso(); // country assumed for numbers without "+"
+    let homeDial = dials[homeIso] ? dials[homeIso][0] : "";
+    // Country-code picker: shows "🇮🇳 +91" when closed, full names when open.
+    const ccSel = form.querySelector("[data-cc]");
+    if (ccSel) {
+      if (!dials[homeIso]) homeIso = "IN";
+      ccSel.value = homeIso;
+      const labels = (full) => [...ccSel.options].forEach((o) => { o.textContent = full ? o.dataset.full : o.dataset.short; });
+      const sync = () => { homeIso = ccSel.value; homeDial = dials[homeIso] ? dials[homeIso][0] : ""; };
+      ccSel.addEventListener("focus", () => labels(true));
+      ccSel.addEventListener("blur", () => labels(false));
+      ccSel.addEventListener("change", () => {
+        sync(); labels(false);
+        const ph = form.querySelector("#fPhone");
+        if (ph && (ph.dataset.touched || ph.value.trim())) validate(ph);
+      });
+      sync();
+    }
     const body = form.querySelector(".lf-body");
     const statusBox = form.querySelector("[data-status]");
     const successBox = form.querySelector("[data-success]");
@@ -435,7 +451,7 @@
         const national = digits.replace(/^0+/, "");
         const nat = homeDial && national.startsWith(homeDial) && national.length > 10 ? national.slice(homeDial.length) : national;
         const [min, max] = NATIONAL_LEN[homeIso] || [6, 14];
-        if (nat.length < min || nat.length > max) return "Please check the number, and add your country code if you're outside " + (dials[homeIso] ? dials[homeIso][1] : "India") + " (e.g. +44 7700 900123).";
+        if (nat.length < min || nat.length > max) return "Please check the number, or pick the right country code (" + (dials[homeIso] ? dials[homeIso][1] + " +" + homeDial : "India") + ").";
         return "";
       }
       if (el.type === "email") {
@@ -472,8 +488,9 @@
       for (const [k, v] of new FormData(form).entries()) data[k] = typeof v === "string" ? v.trim() : v;
       data.form_type = currentType();
       data.phone_e164 = normalizePhone(data.phone, homeDial);
-      data.country = form.dataset.countryIso && dials[pageIso] ? dials[pageIso][1] : countryOf(data.phone_e164);
-      data.country_source = pageIso ? "page" : "phone number";
+      const typedIntl = /^(\+|00)/.test(data.phone || "");
+      data.country = !typedIntl && dials[homeIso] ? dials[homeIso][1] : countryOf(data.phone_e164);
+      data.country_source = typedIntl ? "phone number" : "country code";
       return data;
     }
 
