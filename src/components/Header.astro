@@ -1,5 +1,5 @@
 ---
-import { LOGO_PATH } from "../consts";
+import { LOGO_PATH, STUDENT_PORTAL_URL } from "../consts";
 import { imageSize } from "../lib/image-size";
 import { levels } from "../data/levels";
 
@@ -38,6 +38,7 @@ const after = [
         </div>
       </div>
       {after.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+      <a href={STUDENT_PORTAL_URL}>Student Login</a>
       <a href="/contact/?course=Free%20Demo#contact" class="btn btn-gold nav-cta book-btn" data-course="Free Demo">Book a Free Demo</a>
     </nav>
     <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">

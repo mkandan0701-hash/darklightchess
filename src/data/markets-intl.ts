@@ -101,6 +101,11 @@ export const intlMarkets: Market[] = [
           "Yes. Our tournament coaching can be tailored to an event your child has entered, with coaches reviewing the games played afterwards.",
       },
       {
+        question: "Can chess lessons give my child something to do instead of phone time?",
+        answer:
+          "Chess can give a child something absorbing to do instead of scrolling or gaming, with a coach, a plan and a clear start and end to each lesson. It works alongside screen rules at home, not instead of them, and we do not promise better focus or lower screen time. Lessons are online, so they are still screen time.",
+      },
+      {
         question: "Do you teach adults too?",
         answer: "Yes. Adults can join as a beginner or improving player in a group batch or one-to-one.",
       },
@@ -596,6 +601,92 @@ export const intlMarkets: Market[] = [
     formMode: INTL,
   },
   {
+    slug: "switzerland",
+    path: "/online-chess-classes-switzerland/",
+    published: true,
+    countryName: "Switzerland",
+    hreflang: "en-CH",
+    ogLocale: "en_CH",
+    title: "Online Chess Lessons in English, Switzerland | Darklight",
+    description:
+      "Live online chess lessons in English for children in Switzerland: Zurich, Geneva, Basel, Zug. CET timings after school, free chess assessment.",
+    eyebrow: "Online Chess Classes · Switzerland",
+    heroTitle: "Online Chess Lessons in English for Kids in <span class='gold'>Switzerland</span>",
+    heroSubtitle: "Live coaching from India, timed around Swiss school days.",
+    answer:
+      "Darklight Chess Academy teaches live online chess lessons in English to children in Switzerland, including expat and international-school families in Zurich, Geneva, Basel and Zug. Switzerland is 4½ hours behind India in winter and 3½ hours behind in summer, so after-school and weekend slots work well. Lessons start from ₹1,000 per hour, and the first session (a chess assessment) is free.",
+    quickFacts: [
+      "<strong>Format:</strong> live online, groups or 1-to-1",
+      "<strong>Time zone:</strong> CET (UTC+1) in winter, CEST (UTC+2) in summer",
+      "<strong>Fees:</strong> from ₹1,000 per hour (the Swiss franc amount varies with exchange rates)",
+      "<strong>Language:</strong> English",
+    ],
+    intro: [
+      "Switzerland has four national languages, and many international and expat families look for activities in English rather than German, French or Italian. Darklight Chess Academy teaches live online, in English, with a coach on a shared digital board, from complete beginner to tournament level.",
+    ],
+    sections: [
+      {
+        eyebrow: "Scheduling",
+        heading: "What time are online chess lessons for students in Switzerland?",
+        paragraphs: [
+          "Timings are flexible. A 4:00 pm weekday lesson in Zurich is 8:30 pm in India in winter and 7:30 pm in summer. Wednesday afternoons and weekend mornings suit many families. We confirm slots in Swiss time when you book the free assessment.",
+        ],
+      },
+      {
+        eyebrow: "Local chess",
+        heading: "Can my child join a Swiss club as well?",
+        paragraphs: [
+          `The Swiss Chess Federation (Schweizerischer Schachbund) coordinates clubs and competitions across the country. Online coaching works well alongside a local club: many families use us for structured training in English and a club for over-the-board games. See the <a href="https://www.schachbund.ch/" rel="noopener">Swiss Chess Federation</a> for current events and junior information.`,
+        ],
+      },
+      {
+        eyebrow: "Tournaments",
+        heading: "Is tournament preparation available?",
+        paragraphs: [
+          `Yes. Students preparing for club or junior events can add ${T}: openings, time management and playing on a clock. We do not promise results.`,
+        ],
+      },
+    ],
+    timeZones: [{ zone: "Switzerland (CET / CEST)", standard: 1, daylight: 2 }],
+    exampleZone: "Switzerland (CET / CEST)",
+    examples: [
+      { day: "Saturday", hour: 10 },
+      { day: "Wednesday", hour: 16 },
+    ],
+    dstNote: "Central European Summer Time runs from the last Sunday in March to the last Sunday in October. India does not change its clocks.",
+    chessContext: {
+      heading: "Our coaches",
+      paragraphs: [`Our coaches include ${COACHES}`],
+    },
+    proof: { heading: "", items: [] },
+    currencies: ["CHF"],
+    lastUpdated: UPDATED,
+    faqs: [
+      {
+        question: "Do you teach chess in English for children in Switzerland?",
+        answer: "Yes. All lessons are in English, live with a coach, as a small group or one-to-one.",
+      },
+      {
+        question: "How much do online chess lessons cost?",
+        answer:
+          "Lessons start from ₹1,000 per hour. The rupee figure is fixed, so the Swiss franc amount varies slightly with exchange rates. Siblings get a discount and the first session (a chess assessment) is free.",
+      },
+      {
+        question: "What time are classes in Swiss time?",
+        answer: "Flexible. India is 4½ hours ahead of Switzerland in winter and 3½ hours ahead in summer.",
+      },
+      {
+        question: "Can beginners join?",
+        answer: "Yes, from age 4. The free chess assessment shows where to start.",
+      },
+      {
+        question: "Can my child also play in a Swiss chess club?",
+        answer: "Yes. Club play and online coaching complement each other.",
+      },
+    ],
+    formMode: INTL,
+  },
+  {
     slug: "europe",
     path: "/online-chess-classes-europe/",
     published: true,
@@ -618,7 +709,7 @@ export const intlMarkets: Market[] = [
     ],
     intro: [
       "Students from Germany, the Netherlands, Belgium, Switzerland and Norway are among those who learn with us online. Because lessons are in English and flexible in timing, they suit expat and international families who cannot find English-language coaching locally.",
-      `Country pages: <a href="/online-chess-classes-ireland/">Ireland</a>, <a href="/online-chess-classes-germany/">Germany</a>, <a href="/online-chess-classes-netherlands/">Netherlands</a> and the <a href="/online-chess-classes-uk/">UK</a>. Short notes for the others are below.`,
+      `Country pages: <a href="/online-chess-classes-ireland/">Ireland</a>, <a href="/online-chess-classes-germany/">Germany</a>, <a href="/online-chess-classes-netherlands/">Netherlands</a>, <a href="/online-chess-classes-switzerland/">Switzerland</a> and the <a href="/online-chess-classes-uk/">UK</a>. Short notes for the others are below.`,
     ],
     sections: [
       {

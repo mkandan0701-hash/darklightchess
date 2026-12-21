@@ -7,6 +7,7 @@ import {
   PHONE_DISPLAY,
   PHONE_TEL,
   SOCIALS,
+  STUDENT_PORTAL_URL,
   WHATSAPP_LINK,
 } from "../consts";
 import { publishedMarkets } from "../data/markets";
@@ -51,6 +52,7 @@ const logo = imageSize(LOGO_PATH);
       <a href="/blog/">Blog</a>
       <a href="/faq/">FAQs</a>
       <a href="/contact/">Contact</a>
+      <a href={STUDENT_PORTAL_URL}>Student Login</a>
       <h4 style="margin-top:1.4rem;">Online by Country</h4>
       {publishedMarkets.map((m) => <a href={m.path}>{m.countryName}</a>)}
     </div>

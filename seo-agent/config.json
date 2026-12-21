@@ -78,13 +78,13 @@
       "region": "Europe"
     },
     "Switzerland": {
-      "page": "/online-chess-classes-europe/",
+      "page": "/online-chess-classes-switzerland/",
       "code": "ch",
       "gscCountry": "che",
       "ga4Country": "Switzerland",
       "locationCode": 2756,
       "region": "Europe",
-      "note": "no dedicated page yet; served by the Europe hub. A Switzerland page is a recommendation only (see research/europe)."
+      "note": "dedicated page added 2026-12-21."
     },
     "France": {
       "page": "/online-chess-classes-europe/",

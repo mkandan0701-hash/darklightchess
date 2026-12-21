@@ -1203,6 +1203,12 @@ main { display: block; }
 .module-list summary::after { content: ""; position: absolute; right: 0.3rem; top: 0.55rem; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform 0.2s ease; }
 .module-list details[open] summary::after { transform: rotate(-135deg); top: 0.75rem; }
 @media (max-width: 1180px) { .nav-links { margin-left: 0; } }
+/* Narrow desktops: eight menu items plus the demo button need tighter spacing */
+@media (min-width: 1181px) and (max-width: 1279px) {
+  .nav-links { margin-left: 0.8rem; gap: 0.6rem; }
+  .nav-links a { font-size: 0.8rem; }
+  .nav-links .nav-cta { padding: 0.55rem 0.8rem; font-size: 0.8rem; }
+}
 
 /* Phones: card sets become swipeable rows so long pages stay short */
 @media (max-width: 560px) {
