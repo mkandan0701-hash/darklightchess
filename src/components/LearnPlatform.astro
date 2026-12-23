@@ -1,0 +1,67 @@
+---
+import { STUDENT_PORTAL_URL } from "../consts";
+
+const features = [
+  { icon: "♜", title: "Structured Programmes", text: "Chess learning programmes that follow a clear path from first moves to tournament play." },
+  { icon: "♞", title: "Interactive Lessons", text: "Hands-on chess lessons students can work through at their own pace." },
+  { icon: "♛", title: "Puzzles & Tactics", text: "Chess puzzles and tactical training to sharpen calculation and pattern recognition." },
+  { icon: "♝", title: "Progress Tracking", text: "Students see how they are improving, with practice and assessment activities and resources for each skill level." },
+];
+---
+
+<section class="section learn-section" id="learn" aria-labelledby="learn-title">
+  <div class="container learn-grid">
+    <div class="learn-copy">
+      <p class="eyebrow light">Learn Chess Online</p>
+      <h2 id="learn-title">Your Chess Learning Journey Starts Here!</h2>
+      <p class="learn-sub">Learn, Practise, Compete and Improve with Darklight Chess Academy's Interactive Learning Platform.</p>
+      <ul class="learn-features">
+        {features.map((f) => (
+          <li class="reveal">
+            <span class="learn-ico" aria-hidden="true">{f.icon}</span>
+            <span><strong>{f.title}</strong><small>{f.text}</small></span>
+          </li>
+        ))}
+      </ul>
+      <div class="learn-actions">
+        <a href={STUDENT_PORTAL_URL} target="_blank" rel="noopener" class="btn btn-gold btn-lg">Explore Learning Platform ↗</a>
+        <a href="/contact/?course=Free%20Demo#contact" class="btn btn-outline btn-lg book-btn" data-course="Free Demo">Join Darklight Academy</a>
+      </div>
+      <p class="learn-note">New to Darklight? <a href="/learn/">See how our online chess learning works</a> or explore our <a href="/online-chess-classes/">online chess classes for kids</a>.</p>
+    </div>
+
+    <div class="learn-visual reveal" aria-hidden="true">
+      <div class="learn-window">
+        <div class="learn-bar"><i></i><i></i><i></i><span>learn.darklightchess.com</span></div>
+        <div class="learn-body">
+          <svg class="learn-board" viewBox="0 0 160 160" role="presentation">
+            <g>
+              <rect width="160" height="160" fill="#E0F2FE"/>
+              <path fill="#38BDF8" d="M0 0h20v20H0zM40 0h20v20H40zM80 0h20v20H80zM120 0h20v20h-20zM20 20h20v20H20zM60 20h20v20H60zM100 20h20v20h-20zM140 20h20v20h-20zM0 40h20v20H0zM40 40h20v20H40zM80 40h20v20H80zM120 40h20v20h-20zM20 60h20v20H20zM60 60h20v20H60zM100 60h20v20h-20zM140 60h20v20h-20zM0 80h20v20H0zM40 80h20v20H40zM80 80h20v20H80zM120 80h20v20h-20zM20 100h20v20h-20zM60 100h20v20H60zM100 100h20v20h-20zM140 100h20v20h-20zM0 120h20v20H0zM40 120h20v20H40zM80 120h20v20H80zM120 120h20v20h-20zM20 140h20v20H20zM60 140h20v20H60zM100 140h20v20h-20zM140 140h20v20h-20z"/>
+              <rect x="100" y="60" width="20" height="20" fill="#FACC15" opacity=".85"/>
+              <rect x="40" y="120" width="20" height="20" fill="#FACC15" opacity=".5"/>
+            </g>
+            <g font-size="17" text-anchor="middle" fill="#080B12">
+              <text x="110" y="76">♞</text>
+              <text x="50" y="136">♜</text>
+              <text x="70" y="56">♚</text>
+              <text x="130" y="36" fill="#fff" stroke="#080B12" stroke-width=".6">♛</text>
+            </g>
+            <path d="M50 126L110 66" stroke="#075985" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/>
+          </svg>
+          <div class="learn-panel">
+            <p class="learn-panel-title">Puzzle · Find the winning move</p>
+            <div class="learn-lessons">
+              <span class="done">✓ Lesson 1</span>
+              <span class="done">✓ Lesson 2</span>
+              <span class="now">▶ Lesson 3</span>
+            </div>
+            <div class="learn-progress"><span></span></div>
+            <p class="learn-panel-sub">Your progress</p>
+          </div>
+        </div>
+      </div>
+      <span class="learn-badge">♞ Practise · Improve</span>
+    </div>
+  </div>
+</section>

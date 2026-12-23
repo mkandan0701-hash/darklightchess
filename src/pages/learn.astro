@@ -1,0 +1,141 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import FaqSchema from "../components/schema/FaqSchema.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { STUDENT_PORTAL_URL } from "../consts";
+
+const path = "/learn/";
+
+const features = [
+  { icon: "♜", title: "Structured chess learning programmes", text: "Learning programmes that follow the same clear path as our five course levels, from first moves to tournament play." },
+  { icon: "♞", title: "Interactive chess lessons", text: "Hands-on lessons students can work through between live classes, at their own pace." },
+  { icon: "♛", title: "Chess puzzles and tactical training", text: "Puzzle practice that builds calculation and pattern recognition, the skills that win games." },
+  { icon: "♝", title: "Student progress tracking", text: "Students can see how they are improving as they complete lessons and activities." },
+  { icon: "♟\uFE0E", title: "Practice and assessment activities", text: "Practice tasks and assessments that show what a student has learned and what to work on next." },
+  { icon: "♚", title: "Resources for every skill level", text: "Learning resources matched to the student's level, so beginners and tournament players each get material that fits." },
+];
+
+const faqs = [
+  {
+    question: "What is the Darklight learning platform?",
+    answer:
+      "It is the online learning portal of Darklight Chess Academy, at learn.darklightchess.com. Students use it for structured chess learning programmes, interactive lessons, puzzles and tactical training, practice and assessment activities, and progress tracking, with resources for different skill levels.",
+  },
+  {
+    question: "Can I learn chess online with Darklight?",
+    answer:
+      "Yes. Darklight Chess Academy teaches live online chess classes to children and adults worldwide, in small groups or one-to-one, with FIDE-rated coaches. The learning platform supports those classes with lessons, puzzles and practice between sessions.",
+  },
+  {
+    question: "Do I need to be enrolled to use the platform?",
+    answer:
+      "The platform is a dedicated learning environment for Darklight students. Book a free chess assessment first, and the academy will help you get started with your child's level and access.",
+  },
+  {
+    question: "Are these chess classes for kids?",
+    answer:
+      "Our classes are for children and adults. Beginner classes accept children from age 4, and every student starts with a free level assessment so the coach can choose the right class and level.",
+  },
+  {
+    question: "Is the learning platform a replacement for live classes?",
+    answer:
+      "No. Live coaching from our coaches is the core of the academy, and the platform adds structured practice and progress tracking around it. Students who prefer to learn in person can also join our centres in Coimbatore.",
+  },
+  {
+    question: "How do I start?",
+    answer:
+      "Book a free chess assessment. A coach finds the student's level, recommends a class and format, and the student then continues learning through live classes and the learning platform.",
+  },
+];
+---
+
+<BaseLayout
+  title="Learn Chess Online | Online Chess Learning Platform"
+  description="Learn chess online with Darklight Chess Academy: structured programmes, interactive lessons, puzzles, progress tracking and live classes for kids and adults."
+  path={path}
+>
+  <PageHero
+    eyebrow="Learn Chess Online"
+    title="Your Chess Learning Journey <span class='gold'>Starts Here</span>"
+    subtitle="Learn, Practise, Compete and Improve with Darklight Chess Academy's Interactive Learning Platform."
+    breadcrumbItems={[
+      { name: "Home", path: "/" },
+      { name: "Learn", path },
+    ]}
+  >
+    <div class="hero-actions">
+      <a href={STUDENT_PORTAL_URL} target="_blank" rel="noopener" class="btn btn-gold btn-lg">Explore Learning Platform ↗</a>
+      <a href="/contact/?course=Free%20Demo#contact" class="btn btn-outline btn-lg book-btn" data-course="Free Demo">Join Darklight Academy</a>
+    </div>
+  </PageHero>
+
+  <section class="section answer-block">
+    <div class="container narrow">
+      <p class="answer-lead"><strong>Darklight Chess Academy is an online chess academy that combines live coaching with its own learning platform. Students learn chess online through structured programmes, interactive lessons, puzzles and tactical training, practice and assessment activities and progress tracking, with resources for every skill level. The academy website covers admissions and coaching; the platform at learn.darklightchess.com is where enrolled students learn and practise.</strong></p>
+    </div>
+  </section>
+
+  <section class="section bg-soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What's on the platform</p>
+        <h2>Online chess learning, built for students</h2>
+        <p class="section-sub">A dedicated learning environment that supports every live chess class.</p>
+      </div>
+      <div class="cards-grid three">
+        {features.map((f) => (
+          <div class="feature-card reveal">
+            <div class="icon-tile" aria-hidden="true">{f.icon}</div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">How it fits together</p>
+        <h2>One academy, two places to learn</h2>
+      </div>
+      <ul class="check-list">
+        <li><strong>The academy:</strong> live <a href="/online-chess-classes/">online chess classes for kids</a> and adults with FIDE-rated <a href="/coaches/">coaches</a>, in groups or <a href="/one-to-one-chess-coaching/">one-to-one</a>.</li>
+        <li><strong>The learning platform:</strong> lessons, puzzles, practice and progress tracking for students between classes.</li>
+        <li><strong>Every level:</strong> start with <a href="/chess-classes-for-beginners/">beginner chess classes</a> and move through our <a href="/courses/">five course levels</a> to <a href="/tournament-chess-coaching/">tournament preparation</a>.</li>
+        <li><strong>Prefer in person?</strong> Visit our <a href="/chess-academy-coimbatore/">chess academy in Coimbatore</a>.</li>
+      </ul>
+      <p class="hero-actions"><a href={STUDENT_PORTAL_URL} target="_blank" rel="noopener" class="btn btn-dark btn-lg">Explore Learning Platform ↗</a></p>
+    </div>
+  </section>
+
+  <section class="section bg-soft">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Learning chess online: common questions</h2>
+      </div>
+      <div class="accordion">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+      <FaqSchema items={faqs} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <CtaBanner
+        heading="Ready to Start Learning Chess Online?"
+        subtext="Book a free chess assessment. A coach will find the student's level and recommend where to start."
+        course="Free Demo"
+      />
+    </div>
+  </section>
+</BaseLayout>

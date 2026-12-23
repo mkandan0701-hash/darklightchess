@@ -1391,3 +1391,53 @@ main { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .lf-spinner { animation-duration: 2s; }
 }
+
+/* ---------- Learn platform section ---------- */
+.learn-section { background: radial-gradient(circle at 85% 10%, #0C4A6E 0%, var(--black) 60%); color: #E2E8F0; overflow: hidden; }
+.learn-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: center; }
+.learn-copy h2 { font-family: var(--font-head); font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; line-height: 1.15; color: var(--white); letter-spacing: -0.02em; }
+.learn-sub { color: #BAE6FD; margin: 0.9rem 0 1.8rem; font-size: 1.05rem; }
+.learn-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+.learn-features li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(56,189,248,0.25); transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease; }
+.learn-features li:hover { transform: translateY(-4px); border-color: var(--yellow); background: rgba(255,255,255,0.1); }
+.learn-ico { flex: none; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; font-size: 1.4rem; border-radius: 10px; background: var(--sky); color: var(--black); }
+.learn-features strong { display: block; color: var(--white); font-size: 0.98rem; line-height: 1.3; }
+.learn-features small { display: block; color: #A8B8CC; font-size: 0.82rem; line-height: 1.5; margin-top: 0.2rem; }
+.learn-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.learn-actions .btn-outline { color: var(--white); border-color: var(--sky); }
+.learn-actions .btn-outline:hover { background: var(--sky); color: var(--black); }
+.learn-note { margin-top: 1.4rem; font-size: 0.88rem; color: #A8B8CC; }
+.learn-note a { color: var(--sky); text-decoration: underline; text-underline-offset: 3px; }
+.learn-note a:hover { color: var(--yellow); }
+.learn-visual { position: relative; }
+.learn-window { background: var(--white); border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,0.45); overflow: hidden; animation: learn-float 6s ease-in-out infinite; transition: transform 0.4s ease; }
+.learn-visual:hover .learn-window { transform: rotate(-1deg) scale(1.02); }
+.learn-bar { display: flex; align-items: center; gap: 6px; padding: 0.65rem 0.9rem; background: var(--black-2); }
+.learn-bar i { width: 10px; height: 10px; border-radius: 50%; background: #475569; }
+.learn-bar i:first-child { background: var(--yellow); }
+.learn-bar span { margin-left: 0.6rem; font-size: 0.72rem; color: #94A3B8; }
+.learn-body { padding: 1.2rem; display: grid; gap: 1rem; color: var(--ink); }
+.learn-board { width: 100%; max-width: 280px; margin: 0 auto; border-radius: 10px; border: 3px solid var(--ocean); }
+.learn-panel-title { font-weight: 600; font-size: 0.85rem; color: var(--ocean); }
+.learn-lessons { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.learn-lessons span { font-size: 0.74rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: #E2E8F0; color: var(--muted); }
+.learn-lessons .done { background: #E0F2FE; color: var(--ocean); }
+.learn-lessons .now { background: var(--yellow); color: var(--black); font-weight: 600; }
+.learn-progress { height: 8px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
+.learn-progress span { display: block; height: 100%; width: 62%; background: linear-gradient(90deg, var(--sky), var(--ocean)); border-radius: 99px; }
+.learn-panel-sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; }
+.learn-badge { position: absolute; right: -0.6rem; bottom: -1rem; background: var(--yellow); color: var(--black); font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1.1rem; border-radius: 999px; box-shadow: 0 10px 24px rgba(250,204,21,0.35); }
+@keyframes learn-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (max-width: 960px) {
+  .learn-grid { grid-template-columns: 1fr; gap: 2.8rem; }
+  .learn-visual { max-width: 460px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 560px) {
+  .learn-features { grid-template-columns: 1fr; }
+  .learn-actions .btn { width: 100%; text-align: center; }
+  .learn-badge { right: 0.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn-window { animation: none; }
+  .learn-visual:hover .learn-window, .learn-features li:hover { transform: none; }
+}

@@ -5,9 +5,8 @@
 export const SITE_NAME = "Darklight Chess Academy";
 export const SITE_URL = "https://www.darklightchess.com";
 export const SITE_TAGLINE = "Because every move matters.";
-// Chessplay-hosted student portal. learn.darklightchess.com (CNAME in GoDaddy DNS)
-// has an expired SSL certificate on Chessplay's side; switch back once they renew it.
-export const STUDENT_PORTAL_URL = "https://darklightchessacademy.chessplay.io";
+// Chessplay-hosted student portal (CNAME in GoDaddy DNS).
+export const STUDENT_PORTAL_URL = "https://learn.darklightchess.com";
 
 // One canonical description of the business, reused by Organization schema,
 // llms.txt and About page so every surface describes the academy identically.
