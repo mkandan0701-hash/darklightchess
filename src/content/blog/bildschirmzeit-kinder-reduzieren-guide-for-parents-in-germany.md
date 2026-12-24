@@ -15,7 +15,7 @@ author: "Darklight Chess Academy"
 nextStep:
   href: "/online-chess-classes-germany/"
   label: "See online chess lessons in English for families in Germany"
-draft: true
+draft: false
 ---
 
 **Short answer:** to reduce your child's screen time (*Bildschirmzeit*), start with fixed screen-free times, keep the rules identical every day, and give your child an alternative they actually want to do. Chess can be one of those alternatives, but it works alongside household rules, not instead of them.

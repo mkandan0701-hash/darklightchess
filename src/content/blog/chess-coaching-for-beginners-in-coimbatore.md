@@ -11,7 +11,7 @@ image: "/assets/images/stock1.jpg"
 imageAlt: "Illustration of a chessboard with pieces arranged for a beginner lesson"
 publishDate: 2026-09-17
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Starting chess as a complete beginner can feel intimidating, especially if everyone else at the board already seems to know what they're doing. If you're looking into chess coaching for beginners in Coimbatore, whether for yourself or your child, here's what actually matters when you're starting from zero.

@@ -11,7 +11,7 @@ image: "/assets/images/stock4.jpg"
 imageAlt: "Illustration of two young players concentrating during a practice game"
 publishDate: 2026-10-23
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Parents often assume more chess practice automatically means faster improvement, and try to schedule long weekend sessions to make up for a busy week. In our experience, that's the wrong way round. Short, consistent practice beats long, irregular sessions almost every time — the question isn't really "how much," it's "how often."

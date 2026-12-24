@@ -10,12 +10,12 @@ category: "Tournaments"
 readTime: "7 min read"
 image: "/assets/images/gallery-b1.jpg"
 imageAlt: "Young Darklight student holding a trophy and medal"
-publishDate: 2027-01-14
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/tournament-chess-coaching/"
   label: "Chess coaching for tournament players"
-draft: true
+draft: false
 ---
 
 **Short answer:** scholastic chess tournaments are events for students in kindergarten through grade 12, usually split into sections by grade or rating so children play others at a similar level. Many are rated by US Chess, which needs a US Chess membership. A first event typically has four to six rounds in one day, with prizes for top scorers in each section.

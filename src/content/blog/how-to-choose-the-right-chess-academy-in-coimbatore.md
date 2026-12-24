@@ -12,7 +12,7 @@ image: "/assets/images/stock1.jpg"
 imageAlt: "Illustration of a chessboard set up for a coaching session"
 publishDate: 2026-09-09
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Coimbatore now has enough chess academies that the choice itself can feel overwhelming — every website promises structured coaching and experienced coaches. Knowing how to choose a chess academy in Coimbatore really comes down to a handful of practical questions you can ask before enrolling, regardless of which academy you end up considering, including ours.

@@ -15,7 +15,7 @@ author: "Darklight Chess Academy"
 nextStep:
   href: "/chess-instead-of-screen-time/"
   label: "Read how we use chess lessons as a structured activity"
-draft: true
+draft: false
 ---
 
 **Short answer:** the evidence that chess lessons improve children's concentration or school results is weak. Some studies find small benefits, but the better-designed ones find little or none once chess is compared with another activity. Chess may still be worth doing because children enjoy it, but you should not expect it to fix focus.

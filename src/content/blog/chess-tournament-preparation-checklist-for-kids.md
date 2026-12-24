@@ -11,7 +11,7 @@ image: "/assets/images/stock4.jpg"
 imageAlt: "A child's hand moving a chess piece on a board during a practice game"
 publishDate: 2026-11-24
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Most of the stress around a child's first few tournaments has nothing to do with chess. It's the missing pencil, the forgotten entry confirmation, the scramble to find the venue with ten minutes to spare. A little preparation the night before removes almost all of it, leaving your child free to focus on the actual games. Here's a practical checklist we share with parents at our academy.

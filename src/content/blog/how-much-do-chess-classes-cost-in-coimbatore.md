@@ -11,7 +11,7 @@ image: "/assets/images/stock4.jpg"
 imageAlt: "Illustration of two players at a chess board during a lesson"
 publishDate: 2026-09-25
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 One of the most common questions we get, understandably, is how much chess classes cost in Coimbatore. We're not going to give you a made-up number here — fees genuinely vary by academy, format and structure, and quoting a generic figure wouldn't be honest. What we can do is walk through exactly what affects pricing, so you know what to ask and what you're actually paying for.

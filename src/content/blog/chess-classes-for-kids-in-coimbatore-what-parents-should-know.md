@@ -12,7 +12,7 @@ image: "/assets/images/stock4.jpg"
 imageAlt: "Illustration of two players seated at a chess board"
 publishDate: 2026-09-13
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Parents researching chess classes for kids in Coimbatore usually aren't short on options — the hesitation is more often about timing and fit: is my child ready, will they actually stick with it, and how involved do I need to be? Here's what we'd tell a parent asking us these questions directly, based on teaching children across Coimbatore for several years.

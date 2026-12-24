@@ -11,7 +11,7 @@ image: "/assets/images/webinar.png"
 imageAlt: "An online chess coaching session shown on a laptop screen with a board diagram"
 publishDate: 2026-11-28
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Every player wants their rating to go up, and most players study more or less the same things: openings, tactics, maybe a few endgames. Yet ratings still plateau, often for years at a time. The gap usually isn't talent or effort — it's that the wrong things are being practiced, or the right things are being practiced without enough structure. Here's what actually moves a rating.

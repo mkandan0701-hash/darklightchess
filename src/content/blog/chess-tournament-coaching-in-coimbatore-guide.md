@@ -11,7 +11,7 @@ image: "/assets/images/webinar.png"
 imageAlt: "Illustration of an online chess class in progress on a laptop screen"
 publishDate: 2026-10-03
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Moving from regular chess classes into tournament coaching is a natural next step for students who've grasped the fundamentals and want to test themselves competitively. If you're wondering whether your child, or you, is ready for chess tournament coaching in Coimbatore, here's a practical look at what it actually involves and how to know it's the right time.

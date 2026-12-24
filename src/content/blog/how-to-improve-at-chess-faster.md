@@ -11,7 +11,7 @@ image: "/assets/images/stock1.jpg"
 imageAlt: "A young chess student concentrating over a board during a practice session"
 publishDate: 2026-11-16
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Progress in chess rarely comes from playing more games alone — plenty of players play thousands of games online and barely improve, because playing without reflection just reinforces existing habits, good and bad alike. Faster improvement comes from a handful of deliberate habits layered on top of regular play. Here's what actually moves the needle.

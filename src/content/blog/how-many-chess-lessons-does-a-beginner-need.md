@@ -10,12 +10,12 @@ category: "For Parents"
 readTime: "6 min read"
 image: "/assets/images/class-photo.jpg"
 imageAlt: "Chess class in progress at the academy"
-publishDate: 2027-01-07
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/chess-classes-for-beginners/"
   label: "See the beginner chess syllabus"
-draft: true
+draft: false
 ---
 
 **Short answer:** most complete beginners need about 20 to 25 weekly lessons, roughly three months, to play a full, legal game with basic tactics. Our Beginner level is 24 live classes for that reason. Children who practice for 15 minutes on a few days between lessons usually get there faster; children who only play in class take longer.

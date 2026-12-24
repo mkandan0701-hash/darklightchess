@@ -15,7 +15,7 @@ author: "Darklight Chess Academy"
 nextStep:
   href: "/chess-instead-of-screen-time/"
   label: "See how coach-led chess lessons can fit your family"
-draft: true
+draft: false
 ---
 
 **Short answer:** the most reliable way to cut a child's screen time is to replace it with something they want to do, not just to take the device away. Set predictable routines first, offer two or three alternatives your child chooses between, and keep the rules the same every day. Chess is one option that suits many children, but it works best alongside clear screen rules, not instead of them.

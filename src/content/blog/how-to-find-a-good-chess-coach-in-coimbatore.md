@@ -11,7 +11,7 @@ image: "/assets/images/stock1.jpg"
 imageAlt: "Illustration of a chessboard mid-game during a coaching session"
 publishDate: 2026-09-29
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 A good chess coach in Coimbatore doesn't have to be the strongest player in the city — teaching chess well is a different skill from playing it well, and some of the most effective coaches are excellent explainers first and strong players second. Here's what's actually worth checking when you're evaluating a coach or trainer, for yourself or for your child.

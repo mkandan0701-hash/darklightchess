@@ -16,7 +16,7 @@ author: "Darklight Chess Academy"
 nextStep:
   href: "/online-chess-classes-australia/"
   label: "See online chess coaching for Australian students"
-draft: true
+draft: false
 ---
 
 <!--

@@ -11,7 +11,7 @@ image: "/assets/images/stock4.jpg"
 imageAlt: "A chessboard mid-game showing pieces positioned for a tactical combination"
 publishDate: 2026-11-12
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Strategy tells you what to aim for over the whole game; tactics are the short, forcing sequences that actually win material or deliver checkmate along the way. Almost every decisive game at beginner and club level is settled by one side spotting a tactic the other missed. These are the patterns worth drilling first.

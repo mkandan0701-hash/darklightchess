@@ -11,7 +11,7 @@ image: "/assets/images/webinar.png"
 imageAlt: "Illustration of a person taking part in an online chess lesson on a laptop"
 publishDate: 2026-10-19
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 A lot of parents assume they can't help their child improve at chess unless they can play well themselves. That's not true. Some of the most useful things a parent can do have nothing to do with knowing the difference between a fork and a pin — they're about the environment and habits around practice, which any parent can build.

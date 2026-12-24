@@ -10,12 +10,12 @@ category: "For Parents"
 readTime: "7 min read"
 image: "/assets/images/gallery-a15.jpg"
 imageAlt: "Student in a live online chess class on a laptop"
-publishDate: 2027-01-14
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/online-chess-classes/"
   label: "Online chess classes for kids, beginner to advanced"
-draft: true
+draft: false
 ---
 
 **Short answer:** most children move through four stages: learning the rules, playing safe and sensible games, spotting tactics, and finally planning with strategy and openings. Each stage builds on the one before. Timing varies a lot between children, so judge progress by skills, not by months.

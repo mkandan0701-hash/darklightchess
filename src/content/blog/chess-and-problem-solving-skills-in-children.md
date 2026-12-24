@@ -11,7 +11,7 @@ image: "/assets/images/stock1.jpg"
 imageAlt: "Illustration of people thoughtfully placing chess pieces on a board"
 publishDate: 2026-10-15
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 "Problem-solving skills" gets attached to a lot of children's activities, often loosely. With chess, the connection is worth spelling out specifically, because the game genuinely does ask a child's brain to do the same kind of work that problem solving requires — repeatedly, in a low-stakes setting, move after move.

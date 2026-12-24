@@ -10,12 +10,12 @@ category: "For Parents"
 readTime: "5 min read"
 image: "/assets/images/stock1.jpg"
 imageAlt: "Illustration of children playing chess during the holidays"
-publishDate: 2027-01-11
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/chess-instead-of-screen-time/"
   label: "See how chess lessons can add structure to a holiday week"
-draft: true
+draft: false
 ---
 
 **Short answer:** screen time usually grows in the holidays because the school day's structure disappears. A simple weekly plan with one fixed activity each day, screen-free blocks and a short menu of options helps more than an all-day battle over the phone.

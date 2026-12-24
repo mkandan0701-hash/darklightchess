@@ -10,12 +10,12 @@ category: "For Parents"
 readTime: "6 min read"
 image: "/assets/images/gallery-a15.jpg"
 imageAlt: "Student in a live online chess class on a laptop"
-publishDate: 2026-12-31
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/chess-classes-for-beginners/"
   label: "Beginner chess classes for kids and adults"
-draft: true
+draft: false
 ---
 
 **Short answer:** in the first 30 days, a beginner should learn how every piece moves, what check and checkmate mean, and how to play short games, then start full games by week four. Keep practice to 10 to 20 minutes a day, a few days a week. The goal for month one is enjoying the game and playing legally, not winning.

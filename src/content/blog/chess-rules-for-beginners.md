@@ -11,7 +11,7 @@ image: "/assets/images/stock4.jpg"
 imageAlt: "A chessboard set up at the start of a game, with all pieces in their starting positions"
 publishDate: 2026-10-31
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Every chess player, no matter how strong, started at the same place: learning what the pieces do and how a game is won, lost or drawn. This guide covers the actual rules of chess in plain language, without assuming you know any of it already. Once these are second nature, you're ready to think about strategy rather than legality.

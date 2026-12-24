@@ -10,12 +10,12 @@ category: "For Parents"
 readTime: "5 min read"
 image: "/assets/images/stock1.jpg"
 imageAlt: "Illustration of children learning chess online"
-publishDate: 2026-12-28
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/online-chess-classes-germany/"
   label: "Book a free chess assessment for your child in Germany"
-draft: true
+draft: false
 ---
 
 **Short answer:** most chess clubs in Germany (*Schachvereine*) teach in German, so English-speaking families often combine a local club for games with live online lessons in English for structured teaching. The two work well together.

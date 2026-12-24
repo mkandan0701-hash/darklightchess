@@ -11,7 +11,7 @@ image: "/assets/images/stock1.jpg"
 imageAlt: "Close-up of chess pieces being moved during the opening moves of a game"
 publishDate: 2026-11-04
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Ask five different players for "the best opening" and you'll get five different answers, mostly full of moves that take years to memorise properly. That's the wrong place for a beginner to start. What actually helps is a small set of openings built on sound ideas, easy to remember, and forgiving if your opponent doesn't play the "book" reply. Here are four that fit that description — two for White, two for Black — along with why they work, not just what to play.

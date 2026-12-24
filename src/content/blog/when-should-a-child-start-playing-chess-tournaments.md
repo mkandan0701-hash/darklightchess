@@ -11,7 +11,7 @@ image: "/assets/images/stock4.jpg"
 imageAlt: "Illustration of two competitors facing off during a chess game"
 publishDate: 2026-10-27
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Few questions make a parent more anxious than this one: is my child ready for their first chess tournament, or will a bad day put them off the game entirely? The good news is that readiness is easier to judge than it feels, and starting small on purpose removes most of the risk.

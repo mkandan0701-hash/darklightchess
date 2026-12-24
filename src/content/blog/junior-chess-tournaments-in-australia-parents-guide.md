@@ -15,7 +15,7 @@ author: "Darklight Chess Academy"
 nextStep:
   href: "/tournament-chess-coaching/"
   label: "See tournament coaching"
-draft: true
+draft: false
 ---
 
 <!--

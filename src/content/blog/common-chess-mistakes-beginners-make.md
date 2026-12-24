@@ -11,7 +11,7 @@ image: "/assets/images/webinar.png"
 imageAlt: "A student and coach reviewing a chess position together on a board"
 publishDate: 2026-11-08
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Watch enough beginner games and you'll notice the same handful of mistakes appearing again and again, regardless of who's playing. None of them require talent to fix — just awareness. Here are the ones we see most often in our own classes, and what to do instead of each.

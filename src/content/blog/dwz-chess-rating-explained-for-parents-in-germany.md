@@ -10,12 +10,12 @@ category: "For Parents"
 readTime: "4 min read"
 image: "/assets/images/stock1.jpg"
 imageAlt: "Illustration of a chess rating chart"
-publishDate: 2027-01-04
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/online-chess-classes-germany/"
   label: "Learn about chess coaching for children in Germany"
-draft: true
+draft: false
 ---
 
 **Short answer:** the DWZ (*Deutsche Wertungszahl*) is the rating used by the Deutscher Schachbund (German Chess Federation) for players in German tournaments and leagues. FIDE ratings are the international system. A child who plays in German clubs will usually see a DWZ first.

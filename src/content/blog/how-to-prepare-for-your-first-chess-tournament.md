@@ -11,7 +11,7 @@ image: "/assets/images/stock1.jpg"
 imageAlt: "A chess board set up with pieces ready for a game, illustrating tournament preparation"
 publishDate: 2026-11-20
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Your first chess tournament feels different from every practice game you've played. There's a clock ticking, a stranger across the board, and a scoresheet you're expected to fill in correctly. None of that has much to do with how well you know openings — it's a different kind of readiness. Here's how to build it.

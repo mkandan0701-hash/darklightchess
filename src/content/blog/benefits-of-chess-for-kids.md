@@ -11,7 +11,7 @@ image: "/assets/images/stock4.jpg"
 imageAlt: "Illustration of two players facing each other across a chess board"
 publishDate: 2026-10-11
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Ask most parents why they enrolled their child in chess and you'll hear some version of "it's good for them." Good for them how, exactly? The benefits of chess for kids are real, but they're worth spelling out honestly rather than in vague, feel-good terms — because that's what actually helps you decide if it's worth your child's time.

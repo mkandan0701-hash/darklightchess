@@ -10,12 +10,12 @@ category: "For Parents"
 readTime: "8 min read"
 image: "/assets/images/gallery-a15.jpg"
 imageAlt: "Student in a live online chess class on a laptop"
-publishDate: 2027-01-21
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/online-chess-classes-usa/"
   label: "Online chess classes for US students"
-draft: true
+draft: false
 ---
 
 **Short answer:** the best online chess class for your child is live, follows a clear curriculum, is taught by a coach whose rating you can check, fits your time zone and offers a free or low-cost first session. US options fall into four groups: class marketplaces, apps and platforms, US academies and international online academies. Each suits different families.

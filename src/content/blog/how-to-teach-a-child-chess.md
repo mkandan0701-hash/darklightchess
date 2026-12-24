@@ -10,12 +10,12 @@ category: "For Parents"
 readTime: "6 min read"
 image: "/assets/images/stock1.jpg"
 imageAlt: "Illustration of people arranging large chess pieces on a board"
-publishDate: 2027-01-25
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/chess-classes-for-young-kids/"
   label: "Chess classes for young kids, ages 4–7"
-draft: true
+draft: false
 ---
 
 **Short answer:** teach one piece at a time, starting with the pawns and rooks, and play a mini-game with each piece before adding the next. Keep sessions to 10 to 15 minutes for young children. Save checkmate for last, once every piece is familiar. You don't need to be a strong player: you're teaching rules and habits, not strategy.

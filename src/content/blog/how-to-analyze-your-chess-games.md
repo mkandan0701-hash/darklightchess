@@ -11,7 +11,7 @@ image: "/assets/images/stock1.jpg"
 imageAlt: "A chess scoresheet and pen next to a board, used for recording and reviewing a game"
 publishDate: 2026-12-02
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Ask most improving players how they review their games, and the answer is usually the same: run it through an engine, look at the red arrows, note where the evaluation dropped, move on. It's fast, and it tells you *that* a move was a mistake — but it rarely tells you *why* you played it, which is the part that actually changes how you play next time. Before you open an engine at all, there's a more useful first pass you can do with just your own understanding.

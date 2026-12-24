@@ -11,7 +11,7 @@ image: "/assets/images/webinar.png"
 imageAlt: "Illustration of an online chess class in progress on a laptop screen"
 publishDate: 2026-09-21
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 Every parent searching for the best chess classes in Coimbatore eventually realises there's no single objective answer — the best class for a competitive ten-year-old with tournament ambitions looks very different from the best class for a shy five-year-old trying chess for the first time. This guide walks through how to match your child to the right type of class, rather than chasing a generic "best" label.

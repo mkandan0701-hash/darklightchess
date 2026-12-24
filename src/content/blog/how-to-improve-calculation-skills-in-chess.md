@@ -10,12 +10,12 @@ category: "Strategy"
 readTime: "6 min read"
 image: "/assets/images/gallery-a15.jpg"
 imageAlt: "Student in a live online chess class on a laptop"
-publishDate: 2027-01-21
+publishDate: 2026-12-24
 author: "Darklight Chess Academy"
 nextStep:
   href: "/advanced-chess-training/"
   label: "Advanced chess training"
-draft: true
+draft: false
 ---
 
 **Short answer:** calculation improves by solving puzzles slowly, without moving the pieces, and by checking every forcing move (checks, captures, threats) before choosing. Ten focused minutes a day beats an occasional long session.

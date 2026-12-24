@@ -11,7 +11,7 @@ image: "/assets/images/stock4.jpg"
 imageAlt: "Parents and children seated in a waiting area near a tournament hall"
 publishDate: 2026-12-06
 author: "Darklight Chess Academy"
-draft: true
+draft: false
 ---
 
 The first time you take your child to a chess tournament, you're navigating unfamiliar territory almost as much as they are. What is the hall actually like? How long does this take? Are you allowed to watch? Is it normal for a game to end quickly? Here's what to actually expect, so you can spend the day supporting your child instead of guessing.
