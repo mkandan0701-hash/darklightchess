@@ -1,0 +1,3 @@
+# 08 Lead-generation gap analysis
+Target: 10 qualified enquiries/day (business goal, not guaranteed). Traffic needed = 10 / (visitor-to-enquiry x enquiry-to-qualified). **No measured conversion rates exist yet**, so no traffic figure is stated. Example only: at 2% and 60% qualified, 10/day would need ~833 organic visits/day (illustrative, not a forecast).
+Gaps, largest first: (1) no measurement, (2) 37 unpublished articles, (3) no real testimonials/credentials per market, (4) no outcome feedback from CRM, (5) no Google Business Profile for Coimbatore, (6) no backlinks plan executed. Closed this pass: city + class-format capture, lead scoring (`docs/lead-scoring.md`).

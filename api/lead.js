@@ -5,6 +5,8 @@
 //   CRM_WEBHOOK_SECRET  the CRM's lead-capture secret (rotate the old one: it was public)
 // Optional:
 //   CRM_WEBHOOK_URL     defaults to the production CRM endpoint below
+import { scoreLead } from "../src/lib/lead-score.mjs";
+
 const DEFAULT_URL = "https://darklightchess-aios.vercel.app/api/webhooks/lead-capture";
 const ALLOWED_HOSTS = new Set(["www.darklightchess.com", "darklightchess.com", "localhost"]);
 
@@ -58,6 +60,15 @@ export default async function handler(req, res) {
     notes: str(body.notes, 2000),
   };
 
+  // Lead qualification: score from the structured fields the form sends, put the
+  // tier first in the CRM notes so the team sees HOT leads at a glance.
+  const m = body.meta && typeof body.meta === "object" ? body.meta : {};
+  const meta = {};
+  for (const k of ["form_type", "age", "experience", "class_format", "mode", "preferred_time", "country", "city", "child_name", "page"]) meta[k] = str(m[k], 120);
+  meta.email = lead.email;
+  const q = scoreLead(meta);
+  lead.notes = `[${q.tier} ${q.score}/100] ${lead.notes}`.slice(0, 2000);
+
   // Email is optional (the free-demo form asks only for WhatsApp); if given it must be valid.
   const emailOk = lead.email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email);
   if (lead.name.length < 2 || !emailOk || !/^\+?[0-9]{7,15}$/.test(lead.phone)) {
@@ -71,10 +82,10 @@ export default async function handler(req, res) {
       headers: { "Content-Type": "application/json", "x-lead-webhook-secret": secret },
       body: JSON.stringify(lead),
     });
-    if (!upstream.ok) console.error("[lead] CRM rejected lead", upstream.status);
+    if (!upstream.ok) console.error("[lead] CRM rejected lead; recover from this log", upstream.status, JSON.stringify({ name: lead.name, phone: lead.phone, email: lead.email, notes: lead.notes }));
     return res.status(upstream.ok ? 200 : 502).json({ ok: upstream.ok });
   } catch (err) {
-    console.error("[lead] CRM request failed", err);
+    console.error("[lead] CRM request failed; recover from this log", err, JSON.stringify({ name: lead.name, phone: lead.phone, email: lead.email, notes: lead.notes }));
     return res.status(502).json({ ok: false });
   }
 }

@@ -27,6 +27,7 @@ const dials = JSON.stringify(Object.fromEntries(dialCountries.map((c) => [c.iso,
 
 const ages = ["4–6 years", "7–9 years", "10–12 years", "13–17 years", "Adult (18+)"];
 const experience = ["Never played", "Knows the basics", "Plays casually", "Plays tournaments"];
+const formats = ["Not sure yet", "1-to-1 (private)", "Small group"];
 const times = ["Weekday after school", "Weekday evening", "Weekend morning", "Weekend afternoon", "Flexible"];
 const courses = ["Not sure — please recommend", ...levels.map((l) => l.course), "Private 1-to-1 Lessons", "Sibling Class"];
 const pagePath = Astro.url.pathname;
@@ -103,6 +104,16 @@ const pagePath = Astro.url.pathname;
         <select id="fExperience" name="experience">
           {experience.map((e) => <option>{e}</option>)}
         </select>
+      </div>
+      <div class="lf-group">
+        <label class="lf-label" for="fFormat">Class format</label>
+        <select id="fFormat" name="class_format">
+          {formats.map((x) => <option>{x}</option>)}
+        </select>
+      </div>
+      <div class="lf-group">
+        <label class="lf-label" for="fCity">City <span class="lf-opt">(optional)</span></label>
+        <input type="text" id="fCity" name="city" placeholder="e.g. Toronto" autocomplete="address-level2" maxlength="60" />
       </div>
       <div class="lf-group" data-show="demo">
         <label class="lf-label" for="fTime">Preferred time slot</label>

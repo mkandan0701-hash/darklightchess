@@ -503,6 +503,8 @@
         d.age ? `Age: ${d.age}` : "",
         d.experience ? `Experience: ${d.experience}` : "",
         d.mode ? `Mode: ${d.mode === "Offline" ? "Offline (Coimbatore)" : "Online"}` : "",
+        d.class_format ? `Format: ${d.class_format}` : "",
+        d.city ? `City: ${d.city}` : "",
         d.preferred_time ? `Preferred time: ${d.preferred_time}` : "",
         d.country ? `Country: ${d.country} (from ${d.country_source})` : "",
         d.timezone ? `Time zone: ${d.timezone}` : "",
@@ -527,6 +529,8 @@
         available_days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
         available_time: "Flexible",
         notes: crmNotes(d),
+        // Structured fields for server-side lead scoring (api/lead.js strips this before the CRM).
+        meta: { form_type: d.form_type, age: d.age, experience: d.experience, class_format: d.class_format, mode: d.mode, preferred_time: d.preferred_time, country: d.country, city: d.city, child_name: d.child_name, page: d.page },
       };
       return fetch(CRM_ENDPOINT, {
         method: "POST",
@@ -667,6 +671,7 @@
             lead_age: data.age,
             lead_level: data.experience || "",
             lead_page: data.page,
+            lead_format: data.class_format || "",
           });
         }
         showSuccess(data, waLink);
