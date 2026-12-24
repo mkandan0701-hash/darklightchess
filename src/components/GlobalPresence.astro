@@ -12,7 +12,9 @@ const firstRow = globalCountries.slice(0, half);
 const secondRow = globalCountries.slice(half);
 ---
 
-<link rel="stylesheet" href={emojiFontHref} />
+<!-- Non-blocking: the emoji subset is below the fold and must not delay first paint. -->
+<link rel="stylesheet" href={emojiFontHref} media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href={emojiFontHref} /></noscript>
 
 <section class="global-presence" id="global-presence">
   <div class="container">

@@ -1,0 +1,98 @@
+[
+ {
+  "p": "/",
+  "perf": 84,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": "3.7 s",
+  "cls": "0",
+  "tbt": "210 ms",
+  "fcp": "2.1 s",
+  "kb": 1351
+ },
+ {
+  "p": "/online-chess-classes-usa/",
+  "perf": 98,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": "2.0 s",
+  "cls": "0",
+  "tbt": "0 ms",
+  "fcp": "2.0 s",
+  "kb": 274
+ },
+ {
+  "p": "/online-chess-classes-uk/",
+  "perf": 93,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": "2.0 s",
+  "cls": "0",
+  "tbt": "240 ms",
+  "fcp": "2.0 s",
+  "kb": 368
+ },
+ {
+  "p": "/online-chess-classes-india/",
+  "perf": 98,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": "2.0 s",
+  "cls": "0",
+  "tbt": "0 ms",
+  "fcp": "2.0 s",
+  "kb": 434
+ },
+ {
+  "p": "/chess-classes-coimbatore/",
+  "perf": 95,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": "1.8 s",
+  "cls": "0",
+  "tbt": "230 ms",
+  "fcp": "1.8 s",
+  "kb": 241
+ },
+ {
+  "p": "/contact/",
+  "perf": 94,
+  "a11y": 99,
+  "bp": 100,
+  "seo": 100,
+  "lcp": "2.1 s",
+  "cls": "0",
+  "tbt": "180 ms",
+  "fcp": "2.1 s",
+  "kb": 782
+ },
+ {
+  "p": "/blog/",
+  "perf": 98,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": "1.8 s",
+  "cls": "0",
+  "tbt": "110 ms",
+  "fcp": "1.8 s",
+  "kb": 826
+ },
+ {
+  "p": "/online-chess-classes-switzerland/",
+  "perf": 98,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": "2.0 s",
+  "cls": "0",
+  "tbt": "0 ms",
+  "fcp": "2.0 s",
+  "kb": 366
+ }
+]

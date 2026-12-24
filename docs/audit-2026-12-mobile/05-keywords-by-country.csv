@@ -1,0 +1,26 @@
+country,keyword,intent,volume,difficulty,competition,commercial_intent,conversion_potential,target_page,supporting_content
+USA,online chess classes for kids,commercial,,,,high,high,/online-chess-classes-usa/,how-to-compare-online-chess-classes-for-kids-us; how-much-do-chess-lessons-cost-in-the-us
+USA,private chess lessons for children,commercial,,,,high,high,/one-to-one-chess-coaching/,private-vs-group-chess-lessons
+USA,beginner chess coaching for kids,commercial,,,,high,medium,/chess-classes-for-beginners/,how-to-teach-a-child-chess
+UK,chess classes for children online uk,commercial,,,,high,high,/online-chess-classes-uk/,how-much-do-chess-lessons-cost-in-the-uk; ecf-ratings-explained
+UK,online chess tutor for kids,commercial,,,,high,high,/online-chess-classes-uk/,how-to-choose-an-online-chess-coach
+UK,chess lessons for beginners,commercial,,,,medium,medium,/chess-classes-for-beginners/,chess-rules-for-beginners
+Australia,online chess coaching australia,commercial,,,,high,high,/online-chess-classes-australia/,online-chess-coaching-for-kids-in-australia-parents-guide
+Australia,chess classes for kids australia,commercial,,,,high,high,/online-chess-classes-australia/,how-much-do-chess-lessons-cost-in-australia; acf-chess-ratings
+Australia,private chess lessons online,commercial,,,,high,medium,/one-to-one-chess-coaching/,private-vs-group-chess-lessons
+Canada,online chess classes canada,commercial,,,,high,high,/online-chess-classes-canada/,how-much-do-chess-lessons-cost-in-canada
+Canada,chess coaching for children,commercial,,,,medium,medium,/online-chess-classes-canada/,cfc-ratings-explained-for-parents
+Canada,beginner chess lessons online,commercial,,,,medium,medium,/chess-classes-for-beginners/,first-30-days-of-learning-chess
+India,chess academy in coimbatore,local-commercial,,,,high,high,/chess-academy-coimbatore/,how-to-choose-the-right-chess-academy-in-coimbatore
+India,chess classes for kids coimbatore,local-commercial,,,,high,high,/chess-classes-for-kids-coimbatore/,how-much-do-chess-classes-cost-in-coimbatore
+India,online chess classes for kids india,commercial,,,,high,medium,/online-chess-classes-india/,are-online-chess-classes-effective
+India,chess coaching for beginners,commercial,,,,medium,medium,/chess-classes-for-beginners/,chess-coaching-for-beginners-in-coimbatore
+Netherlands,online chess lessons for children netherlands,commercial,,,,medium,medium,/online-chess-classes-netherlands/,(none yet - gap)
+Netherlands,chess coaching for kids (schaakles kinderen),commercial,,,,medium,medium,/online-chess-classes-netherlands/,(Dutch-language demand unverified)
+Germany,online chess classes for children germany,commercial,,,,medium,medium,/online-chess-classes-germany/,dwz-chess-rating-explained-for-parents-in-germany
+Germany,schach kurs kinder online,commercial,,,,medium,low,/online-chess-classes-germany/,schach-fuer-kinder-chess-lessons-in-english-in-germany
+Switzerland,chess classes for kids switzerland,commercial,,,,low-medium,medium,/online-chess-classes-switzerland/,(none yet - gap)
+Switzerland,online chess coaching switzerland,commercial,,,,low-medium,medium,/online-chess-classes-switzerland/,(none yet - gap)
+All,what is the best age to learn chess,informational,,,,low,low,/blog/what-age-should-a-child-start-chess-lessons/,AEO answer block
+All,are online chess classes effective for kids,informational,,,,medium,medium,/blog/are-online-chess-classes-effective/,AEO answer block
+All,how do i choose a chess coach,informational,,,,medium,high,/blog/how-to-choose-an-online-chess-coach/,AEO answer block
