@@ -1,6 +1,7 @@
 ---
 import { EMAIL, LOGO_PATH, ORG_ID, PHONE_TEL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIALS } from "../../consts";
 import { imageSize } from "../../lib/image-size";
+import { coaches } from "../../data/coaches";
 
 const logo = imageSize(LOGO_PATH);
 
@@ -19,10 +20,15 @@ const schema = {
   },
   email: EMAIL,
   telephone: PHONE_TEL,
-  founder: [
-    { "@type": "Person", name: "Karuppasamy", jobTitle: "Founder" },
-    { "@type": "Person", name: "Manikandan", jobTitle: "Co-Founder and Head Coach" },
-  ],
+  // FIDE profiles tie the founders to a verifiable external record (entity/GEO).
+  founder: coaches
+    .filter((c) => c.id === "karuppasamy" || c.id === "manikandan")
+    .map((c) => ({
+      "@type": "Person",
+      name: c.name,
+      jobTitle: c.id === "karuppasamy" ? "Founder" : "Co-Founder and Head Coach",
+      ...(c.fideId ? { sameAs: [`https://ratings.fide.com/profile/${c.fideId}`] } : {}),
+    })),
   knowsAbout: ["Chess", "Chess coaching", "Online chess classes", "Chess tournament preparation"],
   sameAs: Object.values(SOCIALS),
   contactPoint: {

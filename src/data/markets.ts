@@ -109,6 +109,15 @@ export const baseMarkets: Market[] = [
         ],
       },
       {
+        // Added 2026-12-31 from seo/research/parent-problems.md (problem B).
+        eyebrow: "Parents' concerns",
+        heading: "What if my child loses interest after a few weeks?",
+        paragraphs: [
+          'It is a real risk with any activity. In a <a href="https://www.ipsos.com/en-us/ap-ipsos-sports-parents-poll-august-2026" rel="noopener">2026 AP-Ipsos poll</a> of US sports parents, losing interest was by far the most common reason children gave up an organised sport, ahead of cost and pressure. Chess coaches and parents describe the same pattern: lessons that turn into lectures, homework that feels like punishment, or a batch that moves too fast or too slow.',
+          "Our classes are built to avoid that: children are placed by level after a free assessment, each class mixes a short lesson with real games, and coaches adjust homework to the child's own mistakes. If a child is stuck or racing ahead, the coach can suggest a different batch or one-to-one sessions.",
+        ],
+      },
+      {
         eyebrow: "Families",
         heading: "Can siblings learn together?",
         paragraphs: [
@@ -207,7 +216,7 @@ export const baseMarkets: Market[] = [
       },
     ],
     currencies: ["USD"],
-    lastUpdated: "2026-11-13",
+    lastUpdated: "2026-12-31",
     relatedPosts: [
       "how-much-do-chess-lessons-cost-in-the-us",
       "us-chess-ratings-explained-for-parents",
@@ -266,12 +275,26 @@ export const baseMarkets: Market[] = [
         ],
       },
       {
+        // Added 2026-12-31 from public UK parent discussions (seo/research/parent-problems.md).
+        eyebrow: "Parents' options",
+        heading: "Club, app or coach: what do UK parents weigh up?",
+        paragraphs: [
+          'When UK parents ask on forums such as <a href="https://www.mumsnet.com/talk/extra_curricular_activities/4714390-teacher-for-chess" rel="noopener">Mumsnet</a> how to get a child started, they are usually pointed to three routes: a junior club found through the English Chess Federation, a learning app, or a private tutor. Apps are cheap, but one parent noted the free tier kept pushing upgrades. Tutor marketplaces such as <a href="https://www.findtutors.co.uk/online-lessons/chess" rel="noopener">FindTutors</a> list online chess coaches at roughly £9 to £30 an hour.',
+          "A live academy class sits between the two: a coach who corrects mistakes as they happen, a structured level-by-level curriculum, and a team of coaches rather than one person. Many UK families combine it with a local club for over-the-board games.",
+        ],
+      },
+      {
         eyebrow: "Coaches",
         heading: "Who will be teaching my child?",
         paragraphs: [
           'Marimuthu K represented India at the Olympiad in Greece in 2021, and Mega Chakraborty is an Asian silver medalist who represented India at the World Women Championship in 2024. Meet all <a href="/coaches/">our coaches</a>.',
         ],
       },
+    ],
+    relatedPosts: [
+      "ecf-ratings-explained-how-your-child-gets-a-chess-rating",
+      "uk-chess-challenge-parents-guide-megafinals-gigafinals-terafinal",
+      "how-much-do-chess-lessons-cost-in-the-uk",
     ],
     timeZones: [{ zone: "UK (GMT / BST)", standard: 0, daylight: 1 }],
     exampleZone: "UK (GMT / BST)",
@@ -315,7 +338,7 @@ export const baseMarkets: Market[] = [
       },
     ],
     currencies: ["GBP", "EUR"],
-    lastUpdated: "2026-11-05",
+    lastUpdated: "2026-12-31",
     formMode: "Online (International batch)",
   },
   {
@@ -365,6 +388,15 @@ export const baseMarkets: Market[] = [
         heading: "Do you teach homeschooled children during the day?",
         paragraphs: [
           'Yes. Canadian daytime is evening in India, so daytime classes are easy to arrange. See <a href="/homeschool-chess-classes/">chess classes for homeschoolers</a>.',
+        ],
+      },
+      {
+        // Added 2026-12-31 from seo/research/parent-problems.md (cost and value).
+        eyebrow: "Parents' concerns",
+        heading: "Is chess coaching worth the cost for Canadian families?",
+        paragraphs: [
+          'Activity costs weigh on many Canadian families. In a <a href="https://www.bnnbloomberg.ca/business/economics/2026/11/13/canadian-parents-go-into-debt-reduce-expenses-to-pay-for-their-childrens-activities-nanos/" rel="noopener">Nanos survey for CTV News</a> of 475 parents (November 2026), 30 per cent said they cut other expenses to pay for their children\'s activities and 14 per cent said they go into debt.',
+          'That is why we publish our one-to-one price in Canadian dollars, offer a sibling discount and start every family with a free chess assessment, so you can see a real lesson before paying anything. Chess also needs no equipment beyond a computer or tablet and a board at home.',
         ],
       },
       {
@@ -449,7 +481,7 @@ export const baseMarkets: Market[] = [
       },
     ],
     currencies: ["CAD"],
-    lastUpdated: "2026-11-13",
+    lastUpdated: "2026-12-31",
     relatedPosts: [
       "how-much-do-chess-lessons-cost-in-canada",
       "cfc-ratings-explained-for-parents",
@@ -474,6 +506,40 @@ export const baseMarkets: Market[] = [
     intro: [
       "Darklight Chess Academy is an Indian academy based in Coimbatore, Tamil Nadu. Students elsewhere in India learn with us online in standard India-timing batches, weekday or weekend; families in Coimbatore can also attend our Saibaba Colony or Sowripalayam centres, or combine the two.",
       `Online classes are live with a coach on a shared digital board, as group batches or one-to-one, and follow exactly the same curriculum as our <a href="/chess-academy-coimbatore/">offline classes in Coimbatore</a>.`,
+    ],
+    // Answer-first upgrade added 2026-12-31 (the India page had none).
+    answer:
+      "Darklight Chess Academy is an Indian chess academy based in Coimbatore, Tamil Nadu. Children anywhere in India can learn live online in IST batches, weekday or weekend, as a group or one-to-one. Families in Coimbatore can also attend offline classes. Lessons start from ₹1,000 per hour, and the first session (a chess assessment) is free.",
+    quickFacts: [
+      "<strong>Format:</strong> live online in IST batches, group or 1-to-1; offline in Coimbatore",
+      "<strong>Timings:</strong> weekday after-school and weekend batches",
+      "<strong>Fees:</strong> from ₹1,000 per hour (INR); sibling discount",
+      "<strong>Levels:</strong> five levels, complete beginner to FIDE-rated tournament preparation",
+      "<strong>Ages:</strong> from age 4 to teenagers, plus adults",
+      "<strong>First step:</strong> a free chess assessment with a coach",
+    ],
+    sections: [
+      {
+        eyebrow: "Parents' concerns",
+        heading: "Can chess help when my child spends hours on a phone?",
+        paragraphs: [
+          'Many Indian parents worry about phone use. In a <a href="https://www.outlookbusiness.com/news/majority-of-indian-parents-say-their-kids-addicted-to-social-media-ott-survey" rel="noopener">2025 LocalCircles survey</a> of urban parents of 9 to 18 year olds, more than half said their children spend over three hours a day on mobile phones. Surveys like this rely on self-selected online respondents, so treat the numbers as indicative.',
+          'Chess is not a cure for screen habits, and our online classes also use a screen. What a live class adds is screen time that is guided by a coach, social and demanding, instead of passive scrolling. Read our honest guide to <a href="/chess-instead-of-screen-time/">chess instead of screen time</a>, or choose <a href="/chess-academy-coimbatore/">offline classes in Coimbatore</a> if you want a real board.',
+        ],
+      },
+      {
+        eyebrow: "Progress",
+        heading: "How will I know my child is improving?",
+        paragraphs: [
+          'Children move through five levels, from complete beginner to tournament preparation, and the coach decides when a child is ready for the next one. Coaches note each student\'s recurring mistakes and set homework that targets them. Parents can ask the coach for an update at any time. See the <a href="/courses/">course levels</a>.',
+        ],
+      },
+    ],
+    lastUpdated: "2026-12-31",
+    relatedPosts: [
+      "what-age-should-a-child-start-chess-lessons",
+      "how-to-prepare-for-your-first-chess-tournament",
+      "online-vs-offline-chess-classes-coimbatore",
     ],
     timeZones: [],
     examples: [],
@@ -524,9 +590,10 @@ export const baseMarkets: Market[] = [
           "Yes. Our advanced track uses FIDE-compliant training plans, coaches can tailor sessions to an upcoming event, and academy tournaments give students competitive experience before open or FIDE-rated events.",
       },
       {
-        question: "How much do online chess lessons cost in the UK?",
+        // Replaced 2026-12-31: this page previously carried a UK pricing FAQ in pounds.
+        question: "How much do online chess lessons cost in India?",
         answer:
-          "Lessons start from ₹1,000 per hour, which is about £9 at recent exchange rates. The rupee figure is fixed, so the pound amount varies slightly. Siblings get a discount and the first session (a chess assessment) is free.",
+          "Lessons start from ₹1,000 per hour (INR). Siblings get a discount, and the first session (a chess assessment) is free.",
       },
       {
         question: "What age should a child start chess lessons?",
@@ -539,9 +606,10 @@ export const baseMarkets: Market[] = [
           "They can be, when the lesson is live with a coach who corrects mistakes as they happen. Ours run on a shared digital board, as a small group or one-to-one.",
       },
       {
-        question: "What is an ECF rating?",
+        // Replaced 2026-12-31: this page previously carried a UK (ECF) rating FAQ.
+        question: "How does a child get a FIDE rating in India?",
         answer:
-          "It is the English Chess Federation's rating for over-the-board results in England. A child gets one by playing in ECF-rated events.",
+          "By playing FIDE-rated tournaments, which in India run under the All India Chess Federation (AICF) and state associations. Players usually register with the AICF before entering rated events; check the current rules on the AICF website.",
       },
       {
         question: "Can adults learn too?",
@@ -608,6 +676,15 @@ export const baseMarkets: Market[] = [
           'Canberra (AEST/AEDT): the <a href="https://actjcl.org.au/" rel="noopener">ACT Junior Chess League</a> runs junior and interschool events, most of them ACF-rated.',
           'Adelaide and South Australia (ACST/ACDT): the <a href="https://sachess.org.au/" rel="noopener">South Australian Chess Association</a> manages state events.',
           "Perth and Western Australia (AWST, no daylight saving): the Chess Association of Western Australia runs state events. Perth is the closest Australian city to India's time zone, just 2½ hours ahead.",
+        ],
+      },
+      {
+        // Added 2026-12-31 from seo/research/parent-problems.md (problem F).
+        eyebrow: "Parents' concerns",
+        heading: "How does online chess fit a busy Australian week?",
+        paragraphs: [
+          'Australian parents face both cost and time pressure. A <a href="https://good360.org.au/good-news/good360-news-corp-11-2025/" rel="noopener">Good360 survey reported by News Corp</a> (November 2025) found more than a third of Australians worried that cost-of-living pressure was keeping children indoors instead of in organised activities, and <a href="https://www.sydney.edu.au/news-opinion/news/2026/10/16/new-data-reveals-australia-after-school-care-shortage-and-3pm-pay-cut.html" rel="noopener">University of Sydney research</a> (October 2026) points to a shortage of after-school care places.',
+          "An online class removes the drive across town: your child joins from home after school or on a weekend morning, in your own time zone, and the session ends on time. It is still a live lesson with a coach and other children, not an app.",
         ],
       },
       {
@@ -690,7 +767,7 @@ export const baseMarkets: Market[] = [
       },
     ],
     currencies: ["AUD"],
-    lastUpdated: "2026-12-08",
+    lastUpdated: "2026-12-31",
     relatedPosts: [
       "what-age-should-a-child-start-chess-lessons",
       "are-online-chess-classes-effective",

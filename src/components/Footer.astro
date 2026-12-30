@@ -1,5 +1,6 @@
 ---
 import {
+  BRANCHES,
   BRANCH_SAIBABA_COLONY,
   BRANCH_SOWRIPALAYAM,
   EMAIL,
@@ -70,6 +71,7 @@ const logo = imageSize(LOGO_PATH);
       <a href="/chess-academy-coimbatore/">Chess Academy in Coimbatore</a>
       <a href="/chess-classes-coimbatore/">Chess Classes in Coimbatore</a>
       <a href="/chess-classes-for-kids-coimbatore/">Kids Chess Classes in Coimbatore</a>
+      {BRANCHES.filter((b) => b.path).map((b) => <a href={b.path}>Chess Classes in {b.name}</a>)}
     </div>
     <div class="f-col">
       <h4>Contact</h4>

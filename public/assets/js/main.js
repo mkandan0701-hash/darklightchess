@@ -134,6 +134,21 @@
       ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"].forEach((k) => {
         if (q.get(k)) attrib[k] = q.get(k).slice(0, 120);
       });
+      // Channel of the first landing, so organic and AI-assistant leads can be
+      // told apart in the CRM (GA4 alone can't: it is consent-gated).
+      let ref = "";
+      try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (_) {}
+      if (ref === location.hostname.replace(/^www\./, "")) ref = "";
+      attrib.referrer_host = ref.slice(0, 80);
+      attrib.source_channel = (() => {
+        if (attrib.gclid || /^(cpc|ppc|paid)/i.test(attrib.utm_medium || "")) return "paid search";
+        if (attrib.utm_source || attrib.utm_medium) return `campaign: ${[attrib.utm_source, attrib.utm_medium].filter(Boolean).join("/")}`.slice(0, 80);
+        if (!ref) return "direct";
+        if (/(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|you\.com|phind\.com)$/.test(ref)) return "AI assistant";
+        if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu|naver|qwant|startpage)\.[a-z.]+$/.test(ref) || /search\.brave\.com$/.test(ref)) return "organic search";
+        if (/(^|\.)(facebook|instagram|linkedin|youtube|pinterest|reddit|quora|whatsapp)\.com$|(^|\.)(t\.co|x\.com|lnkd\.in|wa\.me)$/.test(ref)) return "social";
+        return "referral";
+      })();
       sessionStorage.setItem(KEY, JSON.stringify(attrib));
     }
     document.querySelectorAll("[data-attrib]").forEach((el) => {
@@ -421,6 +436,19 @@
     form.querySelectorAll('input[name="form_type"]').forEach((r) => r.addEventListener("change", applyType));
     applyType();
 
+    /* Offline-only fields (preferred Coimbatore branch) follow the learning mode. */
+    function applyMode() {
+      const r = form.querySelector('input[name="mode"]:checked');
+      const mode = r ? r.value : "";
+      form.querySelectorAll("[data-show-mode]").forEach((el) => {
+        const on = el.dataset.showMode === mode;
+        el.hidden = !on;
+        el.querySelectorAll("input, select").forEach((c) => { c.disabled = !on; });
+      });
+    }
+    form.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener("change", applyMode));
+    applyMode();
+
     /* Time zone (hidden): helps coaches offer slots in local time. */
     const tzField = form.querySelector("[data-timezone]");
     try { if (tzField) tzField.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
@@ -503,6 +531,7 @@
         d.age ? `Age: ${d.age}` : "",
         d.experience ? `Experience: ${d.experience}` : "",
         d.mode ? `Mode: ${d.mode === "Offline" ? "Offline (Coimbatore)" : "Online"}` : "",
+        d.mode === "Offline" && d.branch ? `Branch: ${d.branch}` : "",
         d.class_format ? `Format: ${d.class_format}` : "",
         d.city ? `City: ${d.city}` : "",
         d.preferred_time ? `Preferred time: ${d.preferred_time}` : "",
@@ -511,6 +540,7 @@
         d.email ? "" : "Email: not given",
         d.page ? `Page: ${d.page}` : "",
         d.landing_url ? `Landing: ${d.landing_url}` : "",
+        d.source_channel ? `Channel: ${d.source_channel}${d.referrer_host ? ` (${d.referrer_host})` : ""}` : "",
         d.utm_source ? `UTM: ${[d.utm_source, d.utm_medium, d.utm_campaign, d.utm_term, d.utm_content].filter(Boolean).join("/")}` : "",
         d.gclid ? `gclid: ${d.gclid}` : "",
       ].filter(Boolean).join(" | ");
@@ -530,7 +560,7 @@
         available_time: "Flexible",
         notes: crmNotes(d),
         // Structured fields for server-side lead scoring (api/lead.js strips this before the CRM).
-        meta: { form_type: d.form_type, age: d.age, experience: d.experience, class_format: d.class_format, mode: d.mode, preferred_time: d.preferred_time, country: d.country, city: d.city, child_name: d.child_name, page: d.page },
+        meta: { form_type: d.form_type, age: d.age, experience: d.experience, class_format: d.class_format, mode: d.mode, preferred_time: d.preferred_time, country: d.country, city: d.city, child_name: d.child_name, page: d.page, branch: d.branch, source_channel: d.source_channel },
       };
       return fetch(CRM_ENDPOINT, {
         method: "POST",
@@ -558,6 +588,8 @@
         "Chess experience": d.experience,
         "Course": d.course || "Free Demo",
         "Learning mode": d.mode === "Offline" ? "Offline (Coimbatore)" : d.mode,
+        "Preferred branch": d.mode === "Offline" ? d.branch || "" : "",
+        "Channel": d.source_channel ? `${d.source_channel}${d.referrer_host ? ` (${d.referrer_host})` : ""}` : "",
         "Preferred time": d.preferred_time || "",
         "Country": d.country ? `${d.country} (from ${d.country_source})` : "",
         "Time zone": d.timezone || "",
@@ -672,6 +704,7 @@
             lead_level: data.experience || "",
             lead_page: data.page,
             lead_format: data.class_format || "",
+            lead_channel: data.source_channel || "",
           });
         }
         showSuccess(data, waLink);

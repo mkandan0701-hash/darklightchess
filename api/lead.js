@@ -64,10 +64,13 @@ export default async function handler(req, res) {
   // tier first in the CRM notes so the team sees HOT leads at a glance.
   const m = body.meta && typeof body.meta === "object" ? body.meta : {};
   const meta = {};
-  for (const k of ["form_type", "age", "experience", "class_format", "mode", "preferred_time", "country", "city", "child_name", "page"]) meta[k] = str(m[k], 120);
+  for (const k of ["form_type", "age", "experience", "class_format", "mode", "preferred_time", "country", "city", "child_name", "page", "branch", "source_channel"]) meta[k] = str(m[k], 120);
   meta.email = lead.email;
   const q = scoreLead(meta);
-  lead.notes = `[${q.tier} ${q.score}/100] ${lead.notes}`.slice(0, 2000);
+  // Channel tag next to the tier, so organic / AI-assistant leads can be counted
+  // straight from the CRM (attribution evidence for the weekly report).
+  const channel = meta.source_channel ? ` [${meta.source_channel.slice(0, 40)}]` : "";
+  lead.notes = `[${q.tier} ${q.score}/100]${channel} ${lead.notes}`.slice(0, 2000);
 
   // Email is optional (the free-demo form asks only for WhatsApp); if given it must be valid.
   const emailOk = lead.email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email);

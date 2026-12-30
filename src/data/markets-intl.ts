@@ -480,6 +480,20 @@ export const intlMarkets: Market[] = [
           `The Deutscher Schachbund (German Chess Federation) maintains the DWZ rating system, and FIDE ratings apply internationally. Joining a local club for league play is fully compatible with online coaching. Many families use us for structured training and the club for games. See the <a href="https://www.schachbund.de/" rel="noopener">Deutscher Schachbund</a> for current events.`,
         ],
       },
+      {
+        // Added 2026-12-31 from seo/research/parent-problems.md.
+        eyebrow: "Parents' options",
+        heading: "Schachverein, private Trainer or online academy: which suits my child?",
+        paragraphs: [
+          'Families in Germany usually choose between a local Schachverein, a private trainer and an online course. Clubs are social and affordable, but junior training depends on volunteers and is usually in German. Private trainers on <a href="https://www.superprof.de/unterrichtsangebot/schach/deutschland/kinder/" rel="noopener">Superprof</a> often charge around €20 to €40 an hour.',
+          'German coaches and parents agree on one point: a trial session shows whether the child really enjoys chess or has been talked into it. That is why our first session is a free chess assessment, in English, before you commit to anything.',
+        ],
+      },
+    ],
+    relatedPosts: [
+      "schach-fuer-kinder-chess-lessons-in-english-in-germany",
+      "dwz-chess-rating-explained-for-parents-in-germany",
+      "bildschirmzeit-kinder-reduzieren-guide-for-parents-in-germany",
     ],
     timeZones: [{ zone: "Germany (CET / CEST)", standard: 1, daylight: 2 }],
     exampleZone: "Germany (CET / CEST)",
@@ -494,7 +508,7 @@ export const intlMarkets: Market[] = [
     },
     proof: { heading: "", items: [] },
     currencies: ["EUR"],
-    lastUpdated: UPDATED,
+    lastUpdated: "2026-12-31",
     faqs: [
       {
         question: "Do you teach chess in English for children in Germany?",
@@ -565,6 +579,20 @@ export const intlMarkets: Market[] = [
           `The Royal Dutch Chess Federation (KNSB) runs the national structure of clubs and competitions, with junior events as well. Online coaching works well alongside a local club. See the <a href="https://www.schaakbond.nl/" rel="noopener">KNSB</a> for current events.`,
         ],
       },
+      {
+        // Added 2026-12-31 from seo/research/parent-problems.md.
+        eyebrow: "Chess for children",
+        heading: "Is chess popular with children in the Netherlands?",
+        paragraphs: [
+          'Yes, and growing. Dutch broadcaster <a href="https://nos.nl/l/2211659" rel="noopener">NOS</a> has reported school chess becoming more popular, with children playing both online and over the board, and the KNSB describing chess as having "taken flight". Chess schools in cities such as Amsterdam <a href="https://www.nhnieuws.nl/nieuws/314578/schaken-razend-populair-bij-kinderen-stoffige-karakter-is-eraf" rel="noopener">run lessons twice a week and monthly youth tournaments</a>.',
+          "For expat families the catch is language and timing: most club and school lessons are in Dutch. Our lessons are in English, booked in Dutch time, and work alongside a local club once your child is ready for over-the-board games.",
+        ],
+      },
+    ],
+    relatedPosts: [
+      "how-to-choose-an-online-chess-coach",
+      "are-online-chess-classes-effective",
+      "private-vs-group-chess-lessons",
     ],
     timeZones: [{ zone: "Netherlands (CET / CEST)", standard: 1, daylight: 2 }],
     exampleZone: "Netherlands (CET / CEST)",
@@ -579,7 +607,7 @@ export const intlMarkets: Market[] = [
     },
     proof: { heading: "", items: [] },
     currencies: ["EUR"],
-    lastUpdated: UPDATED,
+    lastUpdated: "2026-12-31",
     faqs: [
       {
         question: "Do you teach chess in English in the Netherlands?",
@@ -646,6 +674,20 @@ export const intlMarkets: Market[] = [
           `Yes. Students preparing for club or junior events can add ${T}: openings, time management and playing on a clock. We do not promise results.`,
         ],
       },
+      {
+        // Added 2026-12-31 from seo/research/parent-problems.md.
+        eyebrow: "Parents' options",
+        heading: "Are there chess classes in English in Switzerland?",
+        paragraphs: [
+          'Some exist locally. In Zurich, for example, at least one provider listed on <a href="https://www.kindaling.de/nachhilfe-lernen-kurse/schachkurse-und-camps-fuer-kinder-ab-4-jahren/zuerich" rel="noopener">Kindaling</a> runs small-group children\'s courses in German and English, and Swiss clubs run junior training, weekend courses and holiday camps. Outside the bigger cities, English-language options are thinner, and club training is usually in the local language.',
+          "An online academy fills that gap wherever you live in Switzerland: lessons in English, in Swiss time, with a structured level-by-level curriculum. Many families pair it with a local club for over-the-board games.",
+        ],
+      },
+    ],
+    relatedPosts: [
+      "how-to-choose-an-online-chess-coach",
+      "how-to-reduce-your-childs-screen-time-without-a-daily-battle",
+      "private-vs-group-chess-lessons",
     ],
     timeZones: [{ zone: "Switzerland (CET / CEST)", standard: 1, daylight: 2 }],
     exampleZone: "Switzerland (CET / CEST)",
@@ -660,7 +702,7 @@ export const intlMarkets: Market[] = [
     },
     proof: { heading: "", items: [] },
     currencies: ["CHF"],
-    lastUpdated: UPDATED,
+    lastUpdated: "2026-12-31",
     faqs: [
       {
         question: "Do you teach chess in English for children in Switzerland?",
