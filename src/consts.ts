@@ -28,6 +28,14 @@ export const EMAIL = "darklightchess64@gmail.com";
 export interface Branch {
   id: string;
   label: string;
+  name: string; // short locality name used in headings and the form, e.g. "Saibaba Colony"
+  // Dedicated landing page + LocalBusiness entity. Only the Saibaba Colony
+  // branch has these (owner decision 2026-12-31: SEO focus on Saibaba Colony only).
+  path?: string;
+  localBusinessId?: string; // stable JSON-LD @id for this location
+  // Areas the site already describes as convenient for this branch. Keep to
+  // areas the academy has confirmed; never add travel times or distances.
+  nearbyAreas?: string[];
   streetAddress: string;
   addressLocality: string;
   addressRegion: string;
@@ -43,6 +51,12 @@ export interface Branch {
 export const BRANCH_SAIBABA_COLONY: Branch = {
   id: "saibaba-colony",
   label: "Branch 1 — Saibaba Colony",
+  name: "Saibaba Colony",
+  path: "/chess-classes-saibaba-colony/",
+  // Kept identical to the long-standing primary-location id so existing
+  // references (hub page, Google's index) keep pointing at the same entity.
+  localBusinessId: LOCAL_BUSINESS_ID,
+  nearbyAreas: ["RS Puram", "Vadavalli", "Gandhipuram"],
   streetAddress: "4th Street, NSR Rd, Saibaba Colony",
   addressLocality: "Coimbatore",
   addressRegion: "Tamil Nadu",
@@ -56,6 +70,7 @@ export const BRANCH_SAIBABA_COLONY: Branch = {
 export const BRANCH_SOWRIPALAYAM: Branch = {
   id: "sowripalayam",
   label: "Branch 2 — Sowripalayam",
+  name: "Sowripalayam",
   streetAddress: "VV Complex, 14, Sowripalayam Rd, opp. Kendriya Vidyalaya, Rukmani Nagar",
   addressLocality: "Coimbatore",
   addressRegion: "Tamil Nadu",

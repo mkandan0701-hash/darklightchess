@@ -79,8 +79,25 @@ for (const file of htmlFiles) {
 const isErrorPage = (path) => path === "/404.html";
 const indexable = [...pages.entries()].filter(([p, d]) => !d.noindex && !isErrorPage(p));
 
+// LocalBusiness entities seen per @id, to catch one id with two addresses.
+const localBusinessById = new Map();
+// Coimbatore offline pages: no offline fee is confirmed for publication
+// (owner, 2026-12-29), so no price may appear in their visible text.
+const NO_PRICE_PATHS = new Set([
+  "/chess-academy-coimbatore/",
+  "/chess-classes-coimbatore/",
+  "/chess-classes-for-kids-coimbatore/",
+  "/chess-classes-saibaba-colony/",
+]);
+const typesOf = (n) => (Array.isArray(n["@type"]) ? n["@type"] : [n["@type"]]);
+
 // ---------- per-page checks ----------
 for (const [path, d] of pages) {
+  if (NO_PRICE_PATHS.has(path)) {
+    const text = decodeEntities(d.html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " "));
+    const hit = text.match(/₹\s?\d|\bINR\b|\bRs\.?\s?\d|per hour|per class/i);
+    if (hit) err(path, `price text on a Coimbatore offline page (offline fee not confirmed): "${hit[0]}"`);
+  }
   if (isErrorPage(path)) continue;
   if (!d.title) err(path, "missing <title>");
   else if (d.title.length > 65) warn(path, `title is ${d.title.length} chars (may truncate): "${d.title}"`);
@@ -114,6 +131,14 @@ for (const [path, d] of pages) {
       for (const n of nodes) {
         const need = REQUIRED[n["@type"]];
         if (need) for (const f of need) if (n[f] === undefined) err(path, `${n["@type"]} schema missing "${f}"`);
+        if (typesOf(n).includes("LocalBusiness")) {
+          for (const f of ["@id", "name", "address", "telephone"]) if (n[f] === undefined) err(path, `LocalBusiness schema missing "${f}"`);
+          if (n.offers || n.priceRange) err(path, "LocalBusiness schema carries price data (offline fee not confirmed)");
+          const addr = JSON.stringify(n.address ?? null);
+          const seen = localBusinessById.get(n["@id"]);
+          if (seen && seen.addr !== addr) err(path, `LocalBusiness ${n["@id"]} has a different address than on ${seen.path}`);
+          else if (!seen) localBusinessById.set(n["@id"], { addr, path });
+        }
         if (n["@type"] === "FAQPage") {
           const visible = visibleText(d.html);
           for (const q of n.mainEntity ?? []) {

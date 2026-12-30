@@ -1,0 +1,171 @@
+---
+// Landing page for the Saibaba Colony branch, the primary Coimbatore centre.
+// Owner decision 2026-12-31: only this branch gets a dedicated page; no pages
+// for areas without a branch (RS Puram, Vadavalli, Gandhipuram are covered here
+// as nearby areas).
+//
+// Facts confirmed by the owner for publication (2026-12-29): weekend offline
+// batches; weekday evening (after-school) offline batches.
+// NOT confirmed, keep off this page: offline fees, opening hours, which coach
+// teaches here, batch sizes as a number.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import AnswerFirst from "../components/AnswerFirst.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import FaqSchema from "../components/schema/FaqSchema.astro";
+import { BRANCH_SAIBABA_COLONY as branch, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_LINK } from "../consts";
+import { levels } from "../data/levels";
+
+const path = branch.path!;
+const nearby = branch.nearbyAreas ?? [];
+const fullAddress = `${branch.streetAddress}, ${branch.addressLocality}, ${branch.addressRegion} ${branch.postalCode}`;
+const waMessage = "Hi Darklight Chess Academy! I'd like a free chess assessment at the Saibaba Colony branch.";
+
+const faqs = [
+  {
+    question: "Where exactly is the Saibaba Colony branch?",
+    answer:
+      "It is at 4th Street, NSR Road, Saibaba Colony, Coimbatore 641011. The Get Directions button on this page opens the location in Google Maps. If you are unsure on the day, WhatsApp us and we will guide you.",
+  },
+  {
+    question: "Are there weekend chess classes at Saibaba Colony?",
+    answer:
+      "Yes. Weekend offline batches run at this branch, which suits families whose weekdays are taken up by school and tuition. Tell us your child's age and level and we will suggest a weekend batch that fits.",
+  },
+  {
+    question: "Can my child attend after school on weekdays?",
+    answer:
+      "Yes, weekday evening batches run offline for school-age children. Days and times depend on your child's level, so the coach confirms the exact slot after the free assessment.",
+  },
+  {
+    question: "Which levels are taught at this branch?",
+    answer:
+      "Group batches and one-to-one coaching cover every level, from children who have never played to students preparing for rated tournaments. Children are placed by level, not just age, after a free chess assessment.",
+  },
+  {
+    question: "Can brothers and sisters join together?",
+    answer:
+      "Yes. Siblings can join the same batch if their levels are close, or separate batches if they are not. The free assessment helps the coach decide which works better for each child.",
+  },
+  {
+    question: "Can we try a class before joining?",
+    answer:
+      "Yes. Book a free chess assessment. A coach plays a few positions with your child, checks what they already know and recommends a level and batch. There is no obligation to join afterwards.",
+  },
+  {
+    question: "What if we cannot travel to Saibaba Colony some weeks?",
+    answer:
+      "Students can mix formats. The online classes follow the same curriculum, so a child can attend in person on weekends and join online during a busy week without falling behind.",
+  },
+];
+---
+
+<BaseLayout
+  title="Saibaba Colony Chess Classes | Darklight Chess Academy"
+  description="Offline chess classes for kids at Darklight's Saibaba Colony branch, Coimbatore. Weekend and after-school batches, beginner to tournament. Free assessment."
+  path={path}
+  includeLocalBusinessSchema={true}
+>
+  <PageHero
+    eyebrow="Coimbatore · Saibaba Colony branch"
+    title="Chess Classes in <span class='gold'>Saibaba Colony</span>, Coimbatore"
+    subtitle="Darklight's main centre on NSR Road: in-person chess coaching for children, from first moves to tournament preparation."
+    breadcrumbItems={[
+      { name: "Home", path: "/" },
+      { name: "Chess Academy in Coimbatore", path: "/chess-academy-coimbatore/" },
+      { name: "Saibaba Colony Branch", path },
+    ]}
+  />
+
+  <AnswerFirst
+    lead="Darklight Chess Academy's main Coimbatore centre is on 4th Street, NSR Road, Saibaba Colony. Children learn chess in person in level-based group batches or one-to-one, with weekend batches and weekday after-school batches. Families from RS Puram, Vadavalli and Gandhipuram often choose this branch. The first step is a free chess assessment."
+    facts={[
+      { label: "Address", text: fullAddress },
+      { label: "Batches", text: "weekend batches and weekday after-school batches" },
+      { label: "Formats", text: "small group batches by level, or one-to-one coaching; online classes on the same curriculum" },
+      { label: "Ages and levels", text: `from age ${levels[0].age.replace("+", "")} upwards, complete beginner to tournament level` },
+      { label: "Nearby areas", text: nearby.join(", ") },
+      { label: "First step", text: "a free chess assessment with a coach" },
+    ]}
+  />
+
+  <section class="section bg-soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Find Us</p>
+        <h2>How to reach the Saibaba Colony branch</h2>
+      </div>
+      <div class="maps-grid">
+        <div class="map-wrap">
+          <p class="map-label">📍 {branch.label}</p>
+          <iframe
+            title="Darklight Chess Academy, Saibaba Colony branch on Google Maps"
+            src={branch.mapEmbedSrc}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <a class="map-directions btn btn-gold" href={branch.directionsUrl} target="_blank" rel="noopener">📍 Get Directions</a>
+        </div>
+        <div>
+          <p>The branch is on 4th Street, off NSR Road in Saibaba Colony (postcode 641011). Use the map or the <strong>Get Directions</strong> button to open the exact location in Google Maps.</p>
+          <p>It sits in the west of the city, so it is a practical choice for families in {nearby.join(", ")}. See all <a href="/chess-academy-coimbatore/">Coimbatore centres</a> if you live elsewhere in the city.</p>
+          <p>Questions before you visit? Call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a> or <a href={`${WHATSAPP_LINK}?text=${encodeURIComponent(waMessage)}`} target="_blank" rel="noopener" data-whatsapp="branch-page">message us on WhatsApp</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">Classes at this branch</p>
+        <h2>What your child can learn at Saibaba Colony</h2>
+      </div>
+      <p>
+        Every class follows the same pattern: the coach teaches one idea on the board, students practise it in paired games or puzzles, and the coach reviews what happened before the class ends. Children are grouped by level, so a seven-year-old beginner and a rated teenager are not in the same batch. You can read more about <a href="/chess-classes-coimbatore/">how a Darklight class works</a>.
+      </p>
+      <ul class="check-list">
+        <li><a href="/chess-classes-for-kids-coimbatore/">Kids' chess classes</a>: age-appropriate pacing for younger children</li>
+        <li><a href="/chess-classes-for-beginners/">Beginner classes</a>: rules, basic tactics and opening principles</li>
+        <li><a href="/tournament-chess-coaching/">Tournament preparation</a>: game review, endgames and event preparation</li>
+        <li><a href="/one-to-one-chess-coaching/">One-to-one coaching</a>: individual pacing with a coach's full attention</li>
+      </ul>
+      <p>
+        Weekend batches suit families whose weekdays are full; weekday after-school batches suit children who prefer a short session during the week. See <a href="/class-timings/">class timings</a> for how scheduling works, or compare <a href="/blog/online-vs-offline-chess-classes-coimbatore/">online and offline classes</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-soft">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions about the Saibaba Colony branch</h2>
+      </div>
+      <div class="accordion">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+      <FaqSchema items={faqs} />
+      <p style="margin-top:1.4rem;">
+        Choosing between academies? Read our guide on <a href="/blog/how-to-choose-the-right-chess-academy-in-coimbatore/">how to choose a chess academy in Coimbatore</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <CtaBanner
+        heading="Book a Free Assessment at Saibaba Colony"
+        subtext="A coach meets your child, checks their level and suggests the right batch. No commitment."
+        course="Free Demo"
+        mode="offline"
+        whatsappMessage={waMessage}
+      />
+    </div>
+  </section>
+</BaseLayout>

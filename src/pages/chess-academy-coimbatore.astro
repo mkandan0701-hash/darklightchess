@@ -3,7 +3,60 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import FaqSchema from "../components/schema/FaqSchema.astro";
+import AnswerFirst from "../components/AnswerFirst.astro";
 import { BRANCH_SAIBABA_COLONY, BRANCH_SOWRIPALAYAM } from "../consts";
+
+// Parents' questions (brief §8, 2026-12-29), answered question-first for
+// search snippets and AI answers. Facts only from the site / owner-confirmed:
+// age 4+, ages 4-7 game-based format, Beginner level = 24 classes over ~3 months,
+// weekend batches at both branches, weekday evening batches. No offline fee.
+const parentQuestions = [
+  {
+    question: "Where can I find good chess classes for my child in Coimbatore?",
+    answer:
+      "Coimbatore has several chess academies, so compare them on structure rather than claims: a level-based curriculum, batches small enough for the coach to watch every board, regular feedback to parents and a free trial. Darklight runs offline classes at two centres, Saibaba Colony and Sowripalayam, plus live online classes on the same curriculum.",
+  },
+  {
+    question: "What is the right age to start chess?",
+    answer:
+      "Many children are ready from about age 4, once they can sit for a short, game-based session and follow simple rules. Darklight's Beginner level starts at age 4, and children aged 4 to 7 get a shorter, playful format. Older beginners, teenagers and adults start at the same level but move faster.",
+  },
+  {
+    question: "Are offline chess classes better for beginners?",
+    answer:
+      "Not always, but they help some children. Young beginners often focus better with a coach and a real board in the room, and they enjoy playing other children face to face. Children who are comfortable on a screen can learn just as well online. Both formats follow the same curriculum, so you can switch or mix them.",
+  },
+  {
+    question: "What should I check before joining a chess academy?",
+    answer:
+      "Ask how children are placed by level, how many students one coach handles, what is taught in the first three months, how homework is set and checked, how parents hear about progress, and whether you can attend a free trial. Coaches' FIDE IDs can be checked on ratings.fide.com.",
+  },
+  {
+    question: "How do chess classes work for complete beginners?",
+    answer:
+      "A complete beginner starts with how the pieces move, then simple tactics, checkmate patterns and opening principles. At Darklight the Beginner level is 24 live classes over about three months. Each class has a short lesson, guided practice games and a review of the mistakes made during practice.",
+  },
+  {
+    question: "How do I know whether my child is improving?",
+    answer:
+      "Look for fewer pieces left undefended, faster checkmates and the ability to explain a move. Darklight coaches note each student's recurring mistakes, set homework that targets them and check it in the next class. Parents can ask the coach for an update at any time; tournament results come later.",
+  },
+  {
+    question: "Are weekend chess classes available in Coimbatore?",
+    answer:
+      "Yes. Darklight runs weekend offline batches in Coimbatore, including at the main Saibaba Colony centre, and weekday evening batches for children who prefer an after-school session. Online classes add more weekday options. The coach confirms the exact batch after the free assessment, because batches are grouped by level.",
+  },
+  {
+    question: "How does tournament preparation work?",
+    answer:
+      "Tournament preparation starts once a child plays complete games confidently. It covers reviewing the child's own games, endgame technique, opening preparation, clock use and tournament etiquette. Regular academy tournaments give students low-pressure practice before they enter open or FIDE-rated events.",
+  },
+  {
+    question: "What is the difference between group and individual coaching?",
+    answer:
+      "Group batches put a child with peers at a similar level, which keeps practice games competitive and fun. One-to-one coaching gives full attention and its own pace, which suits children who are well ahead, stuck, or preparing for a specific tournament. Many children start in a group.",
+  },
+];
 
 const faqs = [
   {
@@ -47,6 +100,16 @@ const faqs = [
     breadcrumbItems={[
       { name: "Home", path: "/" },
       { name: "Chess Academy in Coimbatore", path: "/chess-academy-coimbatore/" },
+    ]}
+  />
+
+  <AnswerFirst
+    lead="Darklight Chess Academy teaches chess to children in Coimbatore at two centres, Saibaba Colony and Sowripalayam, and online. Classes are grouped by level, from age 4 and complete beginners to tournament players, with weekend batches and weekday after-school batches. Every child starts with a free chess assessment before joining."
+    facts={[
+      { label: "Branches", text: `<a href="${BRANCH_SAIBABA_COLONY.path}">Saibaba Colony</a> (main centre) and Sowripalayam` },
+      { label: "Batches", text: "weekend batches and weekday after-school batches" },
+      { label: "Formats", text: "offline group, one-to-one, online, or a mix" },
+      { label: "First step", text: "a free chess assessment with a coach" },
     ]}
   />
 
@@ -195,7 +258,25 @@ const faqs = [
         </div>
       </div>
       <p style="margin-top:1.6rem; color:var(--muted); text-align:center;">
-        Our Saibaba Colony branch is easily reached from RS Puram, Vadavalli and Gandhipuram. The Sowripalayam branch is convenient for families in Peelamedu, Singanallur and Ramanathapuram. If neither commute works for you, our <a href="/online-chess-classes/">online classes</a> are the same curriculum, live, from home.
+        Our <a href={BRANCH_SAIBABA_COLONY.path}>Saibaba Colony branch</a> is easily reached from RS Puram, Vadavalli and Gandhipuram. The Sowripalayam branch is convenient for families in Peelamedu, Singanallur and Ramanathapuram. If neither commute works for you, our <a href="/online-chess-classes/">online classes</a> are the same curriculum, live, from home.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow">Parents' Questions</p>
+        <h2>Choosing chess classes for your child in Coimbatore</h2>
+      </div>
+      {parentQuestions.map((q) => (
+        <>
+          <h3>{q.question}</h3>
+          <p>{q.answer}</p>
+        </>
+      ))}
+      <p>
+        For a longer checklist, read <a href="/blog/how-to-choose-the-right-chess-academy-in-coimbatore/">how to choose the right chess academy in Coimbatore</a> and <a href="/blog/what-age-should-a-child-start-chess-lessons/">what age a child should start chess lessons</a>.
       </p>
     </div>
   </section>
@@ -214,7 +295,7 @@ const faqs = [
           </details>
         ))}
       </div>
-      <FaqSchema items={faqs} />
+      <FaqSchema items={[...faqs, ...parentQuestions]} />
     </div>
   </section>
 

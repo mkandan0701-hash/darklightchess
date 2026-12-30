@@ -13,6 +13,7 @@
 // ?type=enroll deep links preset them.
 import { dialCountries } from "../data/dial-codes";
 import { levels } from "../data/levels";
+import { BRANCHES } from "../consts";
 
 interface Props {
   initial?: "demo" | "enroll";
@@ -139,6 +140,15 @@ const pagePath = Astro.url.pathname;
       </div>
     </fieldset>
 
+    <!-- Shown only when Offline is chosen (main.js applyMode). -->
+    <div class="lf-group" data-show-mode="Offline" hidden={!offline}>
+      <label class="lf-label" for="fBranch">Preferred Coimbatore branch <span class="lf-opt">(optional)</span></label>
+      <select id="fBranch" name="branch" disabled={!offline}>
+        <option value="">No preference</option>
+        {BRANCHES.map((b) => <option value={b.name}>{b.name}</option>)}
+      </select>
+    </div>
+
     <div class="lf-group">
       <label class="lf-label" for="fEmail">Email <span class="lf-opt">(optional)</span></label>
       <input type="email" id="fEmail" name="email" placeholder="you@example.com" autocomplete="email" maxlength="200" aria-describedby="fEmailErr" />
@@ -153,7 +163,7 @@ const pagePath = Astro.url.pathname;
     <input type="hidden" name="page" value={pagePath} />
     <input type="hidden" name="timezone" value="" data-timezone />
     <!-- Attribution: filled by main.js from the first landing URL + UTM/gclid of the visit -->
-    {["landing_url", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"].map((n) => <input type="hidden" name={n} value="" data-attrib={n} />)}
+    {["landing_url", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "referrer_host", "source_channel"].map((n) => <input type="hidden" name={n} value="" data-attrib={n} />)}
 
     <div class="lf-status" role="alert" aria-live="assertive" data-status></div>
 
