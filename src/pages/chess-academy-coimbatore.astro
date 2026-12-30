@@ -4,17 +4,19 @@ import PageHero from "../components/PageHero.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import FaqSchema from "../components/schema/FaqSchema.astro";
 import AnswerFirst from "../components/AnswerFirst.astro";
-import { BRANCH_SAIBABA_COLONY, BRANCH_SOWRIPALAYAM } from "../consts";
+import { BRANCH_SAIBABA_COLONY, BRANCH_SOWRIPALAYAM, BRANCH_THOPPAMPATTI } from "../consts";
 
 // Parents' questions (brief §8, 2026-12-29), answered question-first for
 // search snippets and AI answers. Facts only from the site / owner-confirmed:
 // age 4+, ages 4-7 game-based format, Beginner level = 24 classes over ~3 months,
-// weekend batches at both branches, weekday evening batches. No offline fee.
+// weekend batches at Saibaba Colony and Sowripalayam, weekday evening batches.
+// Thoppampatti (Kurudampalayam, added 2026-12-31): batch details not confirmed,
+// so no batch or format claims are made for it. No offline fee.
 const parentQuestions = [
   {
     question: "Where can I find good chess classes for my child in Coimbatore?",
     answer:
-      "Coimbatore has several chess academies, so compare them on structure rather than claims: a level-based curriculum, batches small enough for the coach to watch every board, regular feedback to parents and a free trial. Darklight runs offline classes at two centres, Saibaba Colony and Sowripalayam, plus live online classes on the same curriculum.",
+      "Coimbatore has several chess academies, so compare them on structure rather than claims: a level-based curriculum, batches small enough for the coach to watch every board, regular feedback to parents and a free trial. Darklight runs offline classes at three centres, Saibaba Colony, Sowripalayam and Thoppampatti (Kurudampalayam), plus live online classes on the same curriculum.",
   },
   {
     question: "What is the right age to start chess?",
@@ -62,12 +64,12 @@ const faqs = [
   {
     question: "Where is Darklight Chess Academy located in Coimbatore?",
     answer:
-      "Our primary centre is in Saibaba Colony, Coimbatore, with a second branch in Sowripalayam. We also teach online, so families anywhere can join a live class even if they aren't near either centre.",
+      "Our primary centre is in Saibaba Colony, Coimbatore, with branches in Sowripalayam and Thoppampatti (Kurudampalayam). We also teach online, so families anywhere can join a live class even if they aren't near any of our centres.",
   },
   {
     question: "Does the academy have more than one branch in Coimbatore?",
     answer:
-      "Yes. Our Saibaba Colony branch is the main centre, and we also run classes from our Sowripalayam branch. Both offer offline group and one-to-one coaching; check the location section below for exact addresses and directions.",
+      "Yes. Our Saibaba Colony branch is the main centre, and we also run classes from our Sowripalayam and Thoppampatti (Kurudampalayam) branches. Saibaba Colony and Sowripalayam offer offline group and one-to-one coaching; check the location section below for exact addresses and directions.",
   },
   {
     question: "Is Darklight Chess Academy suitable for complete beginners as well as tournament players?",
@@ -104,9 +106,9 @@ const faqs = [
   />
 
   <AnswerFirst
-    lead="Darklight Chess Academy teaches chess to children in Coimbatore at two centres, Saibaba Colony and Sowripalayam, and online. Classes are grouped by level, from age 4 and complete beginners to tournament players, with weekend batches and weekday after-school batches. Every child starts with a free chess assessment before joining."
+    lead="Darklight Chess Academy teaches chess to children in Coimbatore at three centres, Saibaba Colony, Sowripalayam and Thoppampatti (Kurudampalayam), and online. Classes are grouped by level, from age 4 and complete beginners to tournament players, with weekend batches and weekday after-school batches. Every child starts with a free chess assessment before joining."
     facts={[
-      { label: "Branches", text: `<a href="${BRANCH_SAIBABA_COLONY.path}">Saibaba Colony</a> (main centre) and Sowripalayam` },
+      { label: "Branches", text: `<a href="${BRANCH_SAIBABA_COLONY.path}">Saibaba Colony</a> (main centre), Sowripalayam and Thoppampatti (Kurudampalayam)` },
       { label: "Batches", text: "weekend batches and weekday after-school batches" },
       { label: "Formats", text: "offline group, one-to-one, online, or a mix" },
       { label: "First step", text: "a free chess assessment with a coach" },
@@ -235,7 +237,7 @@ const faqs = [
         <p class="eyebrow">Coimbatore Locations</p>
         <h2>Find Us in Coimbatore</h2>
       </div>
-      <div class="maps-grid">
+      <div class="maps-grid three">
         <div class="map-wrap">
           <p class="map-label">📍 {BRANCH_SAIBABA_COLONY.label}</p>
           <iframe
@@ -256,9 +258,19 @@ const faqs = [
             allowfullscreen></iframe>
           <a class="map-directions btn btn-gold" href={BRANCH_SOWRIPALAYAM.directionsUrl} target="_blank" rel="noopener">📍 Get Directions</a>
         </div>
+        <div class="map-wrap">
+          <p class="map-label">📍 {BRANCH_THOPPAMPATTI.label}</p>
+          <iframe
+            title="Darklight Chess Academy, Thoppampatti (Kurudampalayam) branch on Google Maps"
+            src={BRANCH_THOPPAMPATTI.mapEmbedSrc}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <a class="map-directions btn btn-gold" href={BRANCH_THOPPAMPATTI.directionsUrl} target="_blank" rel="noopener">📍 Get Directions</a>
+        </div>
       </div>
       <p style="margin-top:1.6rem; color:var(--muted); text-align:center;">
-        Our <a href={BRANCH_SAIBABA_COLONY.path}>Saibaba Colony branch</a> is easily reached from RS Puram, Vadavalli and Gandhipuram. The Sowripalayam branch is convenient for families in Peelamedu, Singanallur and Ramanathapuram. If neither commute works for you, our <a href="/online-chess-classes/">online classes</a> are the same curriculum, live, from home.
+        Our <a href={BRANCH_SAIBABA_COLONY.path}>Saibaba Colony branch</a> is easily reached from RS Puram, Vadavalli and Gandhipuram. The Sowripalayam branch is convenient for families in Peelamedu, Singanallur and Ramanathapuram. Our third branch is in Thoppampatti (Kurudampalayam). If none of these commutes works for you, our <a href="/online-chess-classes/">online classes</a> are the same curriculum, live, from home.
       </p>
     </div>
   </section>

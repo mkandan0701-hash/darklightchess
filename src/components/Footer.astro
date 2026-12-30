@@ -3,6 +3,7 @@ import {
   BRANCHES,
   BRANCH_SAIBABA_COLONY,
   BRANCH_SOWRIPALAYAM,
+  BRANCH_THOPPAMPATTI,
   EMAIL,
   LOGO_PATH,
   PHONE_DISPLAY,
@@ -77,6 +78,7 @@ const logo = imageSize(LOGO_PATH);
       <h4>Contact</h4>
       <p><strong>Branch 1:</strong> {BRANCH_SAIBABA_COLONY.streetAddress},<br />{BRANCH_SAIBABA_COLONY.addressLocality}, {BRANCH_SAIBABA_COLONY.addressRegion} {BRANCH_SAIBABA_COLONY.postalCode}</p>
       <p><strong>Branch 2:</strong> {BRANCH_SOWRIPALAYAM.streetAddress},<br />{BRANCH_SOWRIPALAYAM.addressLocality}, {BRANCH_SOWRIPALAYAM.addressRegion} {BRANCH_SOWRIPALAYAM.postalCode}</p>
+      <p><strong>Branch 3:</strong> {BRANCH_THOPPAMPATTI.streetAddress},<br />{BRANCH_THOPPAMPATTI.addressLocality}, {BRANCH_THOPPAMPATTI.addressRegion}{BRANCH_THOPPAMPATTI.postalCode ? ` ${BRANCH_THOPPAMPATTI.postalCode}` : ""}</p>
       <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
       <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       <a href={WHATSAPP_LINK} target="_blank" rel="noopener">WhatsApp Us</a>

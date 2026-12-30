@@ -27,7 +27,7 @@ HARD RULES:
 - End with a short CTA to book a free demo class. Make no promises about student results or search rankings.
 - Output Markdown body only (no frontmatter).`;
 
-export const FACTS = `Darklight Chess Academy: chess academy in Coimbatore, Tamil Nadu, India. Live online classes for students worldwide; offline classes at two centres in Coimbatore. Children and adults from beginner to tournament level. Beginner level starts at age 4. Free demo class available. WhatsApp +91 83001 55259. Pricing and coach details: see site pages /pricing/ and /coaches/ (do not quote numbers not given here).`;
+export const FACTS = `Darklight Chess Academy: chess academy in Coimbatore, Tamil Nadu, India. Live online classes for students worldwide; offline classes at three centres in Coimbatore. Children and adults from beginner to tournament level. Beginner level starts at age 4. Free demo class available. WhatsApp +91 83001 55259. Pricing and coach details: see site pages /pricing/ and /coaches/ (do not quote numbers not given here).`;
 
 export function frontmatter({ title, description, primaryKeyword, secondaryKeywords, category, nextStep, date }) {
   return [

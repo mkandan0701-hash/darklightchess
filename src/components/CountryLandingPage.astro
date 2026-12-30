@@ -176,7 +176,7 @@ const levels = [
         <p>All our physical classes are in Coimbatore. Everywhere else in India, students learn online on the same curriculum.</p>
         <ul class="check-list">
           {BRANCHES.map((b) => (
-            <li><strong>{b.label}:</strong> {b.streetAddress}, {b.addressLocality}, {b.addressRegion} {b.postalCode}</li>
+            <li><strong>{b.label}:</strong> {b.streetAddress}, {b.addressLocality}, {b.addressRegion}{b.postalCode ? ` ${b.postalCode}` : ""}</li>
           ))}
         </ul>
         <p><a href="/chess-academy-coimbatore/">See our Coimbatore academy, directions and offline batches →</a></p>

@@ -6,6 +6,7 @@ import Img from "../components/Img.astro";
 import {
   BRANCH_SAIBABA_COLONY,
   BRANCH_SOWRIPALAYAM,
+  BRANCH_THOPPAMPATTI,
   EMAIL,
   PHONE_DISPLAY,
   PHONE_TEL,
@@ -51,6 +52,11 @@ import {
               <a href={BRANCH_SOWRIPALAYAM.directionsUrl} target="_blank" rel="noopener">Get Directions ↗</a></div>
             </li>
             <li>
+              <span class="ci-icon">📍</span>
+              <div><strong>{BRANCH_THOPPAMPATTI.label}</strong><br />{BRANCH_THOPPAMPATTI.streetAddress},<br />{BRANCH_THOPPAMPATTI.addressLocality}, {BRANCH_THOPPAMPATTI.addressRegion}{BRANCH_THOPPAMPATTI.postalCode ? ` ${BRANCH_THOPPAMPATTI.postalCode}` : ""}<br />
+              <a href={BRANCH_THOPPAMPATTI.directionsUrl} target="_blank" rel="noopener">Get Directions ↗</a></div>
+            </li>
+            <li>
               <span class="ci-icon">📞</span>
               <div><strong>Call / WhatsApp</strong><br /><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></div>
             </li>
@@ -81,7 +87,7 @@ import {
         </div>
         <EnquiryForm />
       </div>
-      <div class="maps-grid">
+      <div class="maps-grid three">
         <div class="map-wrap">
           <p class="map-label">📍 {BRANCH_SAIBABA_COLONY.label}</p>
           <iframe
@@ -101,6 +107,16 @@ import {
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen></iframe>
           <a class="map-directions btn btn-gold" href={BRANCH_SOWRIPALAYAM.directionsUrl} target="_blank" rel="noopener">📍 Get Directions</a>
+        </div>
+        <div class="map-wrap">
+          <p class="map-label">📍 {BRANCH_THOPPAMPATTI.label}</p>
+          <iframe
+            title="Darklight Chess Academy, Thoppampatti (Kurudampalayam) branch on Google Maps"
+            src={BRANCH_THOPPAMPATTI.mapEmbedSrc}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <a class="map-directions btn btn-gold" href={BRANCH_THOPPAMPATTI.directionsUrl} target="_blank" rel="noopener">📍 Get Directions</a>
         </div>
       </div>
     </div>

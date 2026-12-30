@@ -11,7 +11,7 @@ export const STUDENT_PORTAL_URL = "https://learn.darklightchess.com";
 // One canonical description of the business, reused by Organization schema,
 // llms.txt and About page so every surface describes the academy identically.
 export const SITE_DESCRIPTION =
-  "Darklight Chess Academy is a chess academy based in Coimbatore, Tamil Nadu, India. It teaches live online chess classes to students worldwide and offline classes at two centres in Coimbatore, for children and adults from complete beginner to tournament level.";
+  "Darklight Chess Academy is a chess academy based in Coimbatore, Tamil Nadu, India. It teaches live online chess classes to students worldwide and offline classes at three centres in Coimbatore, for children and adults from complete beginner to tournament level.";
 
 // Stable JSON-LD node ids so page-level schema (articles, courses, coaches)
 // can reference the organization instead of redefining it.
@@ -39,7 +39,8 @@ export interface Branch {
   streetAddress: string;
   addressLocality: string;
   addressRegion: string;
-  postalCode: string;
+  // Optional: not yet confirmed for the Thoppampatti branch. Never guess one.
+  postalCode?: string;
   mapEmbedSrc: string;
   directionsUrl: string;
 }
@@ -81,7 +82,23 @@ export const BRANCH_SOWRIPALAYAM: Branch = {
     "https://www.google.com/maps/dir/?api=1&destination=Darklight+Chess+Academy+-+Puliyakulam,+VV+COMPLEX,+14,+Sowripalayam+Rd,+Rukmani+Nagar,+Coimbatore,+Tamil+Nadu+641028&destination_place_id=ChIJvZZJk6JZuDsRVCl1kDZbLsc",
 };
 
-export const BRANCHES: Branch[] = [BRANCH_SAIBABA_COLONY, BRANCH_SOWRIPALAYAM];
+// Branch 3, added 2026-12-31. Google Business Profile name: "Darklight Chess
+// Academy - Kurudampalayam" (pin 11.0969538, 76.9335506). Street address and
+// PIN code are not confirmed yet, so only the locality is shown. Listed like
+// Sowripalayam: no landing page, no LocalBusiness entity, no nearby-area claims.
+export const BRANCH_THOPPAMPATTI: Branch = {
+  id: "thoppampatti",
+  label: "Branch 3 — Thoppampatti (Kurudampalayam)",
+  name: "Thoppampatti (Kurudampalayam)",
+  streetAddress: "Thoppampatti (Kurudampalayam)",
+  addressLocality: "Coimbatore",
+  addressRegion: "Tamil Nadu",
+  mapEmbedSrc:
+    "https://maps.google.com/maps?q=Darklight+Chess+Academy+-+Kurudampalayam@11.0969538,76.9335506&z=17&output=embed",
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=11.0969538,76.9335506",
+};
+
+export const BRANCHES: Branch[] = [BRANCH_SAIBABA_COLONY, BRANCH_SOWRIPALAYAM, BRANCH_THOPPAMPATTI];
 
 // Chosen as the single primary LocalBusiness location per owner decision (2026-09-05).
 export const PRIMARY_BRANCH: Branch = BRANCH_SAIBABA_COLONY;

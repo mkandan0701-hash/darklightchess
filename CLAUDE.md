@@ -24,7 +24,7 @@ Astro 7 static site deployed on Vercel. Canonical origin: `https://www.darklight
 - **No invented facts:** search volumes, rankings, traffic, statistics, reviews, testimonials, credentials, awards, prices, opening hours or parent quotes. Missing data is written `unavailable`. Every statistic carries a linked, dated source.
 - **Keep existing URLs.** No folder restructures. A new country or city page needs unique local value (no doorway pages). Check `seo/research/international-keywords.csv` for an existing target first.
 - **Never publish unreviewed content.** New blog posts are `draft: true` until a coach reviews them (`reviewedBy`). New markets are `published: false`.
-- **Coimbatore:** local SEO targets only the **Saibaba Colony** branch (`/chess-classes-saibaba-colony/`). Sowripalayam stays listed as-is (address, map, footer). Don't remove it, and don't build pages or schema for it. No branch exists in RS Puram, Vadavalli, Gandhipuram, Peelamedu or Singanallur, so no pages for them.
+- **Coimbatore:** local SEO targets only the **Saibaba Colony** branch (`/chess-classes-saibaba-colony/`). Sowripalayam and Thoppampatti (Kurudampalayam, added 2026-12-31; street address and PIN not yet confirmed) stay listed as-is (address, map, footer). Don't remove them, and don't build pages or schema for them. No branch exists in RS Puram, Vadavalli, Gandhipuram, Peelamedu or Singanallur, so no pages for them.
 - **No offline price** anywhere until the owner confirms one (`seo-check` fails on price text on the Coimbatore offline pages).
 - **Lessons are online and live, from India.** Don't claim chess cures screen addiction, or that lessons are screen-free.
 - **Secrets:** CRM keys live only in Vercel env vars. Never commit `.env*`.

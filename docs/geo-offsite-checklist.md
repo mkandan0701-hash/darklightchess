@@ -4,6 +4,7 @@ Nothing here has been done. Each item is for the owner to carry out. Keep the na
 
 ## Profiles and listings
 - [ ] Google Business Profile for both Coimbatore branches (Saibaba Colony, Sowripalayam), with the same NAP as the site. https://business.google.com
+- [ ] Thoppampatti branch: its Google Business Profile is named "Darklight Chess Academy - Kurudampalayam". Confirm the street address and PIN code, then add them to `BRANCH_THOPPAMPATTI` in `src/consts.ts` and to `llms*.txt` so the site matches the profile.
 - [ ] Lichess and Chess.com coach or club profiles linking to the country pages.
 - [ ] Apply to the English Chess Federation's list of registered coaches, if eligible. https://www.englishchess.org.uk/
 - [ ] UK and Gulf tutor directories (only ones with genuine vetting; avoid pay-for-link farms).

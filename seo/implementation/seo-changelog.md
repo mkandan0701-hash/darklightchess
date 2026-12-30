@@ -2,6 +2,23 @@
 
 Newest first. Earlier history: `docs/seo-changelog.md`. Each entry lists what changed, what was verified and what was not.
 
+## 2026-12-31: branch `branch-thoppampatti`: third Coimbatore branch
+**Site**
+- **Added** `BRANCH_THOPPAMPATTI` in `src/consts.ts`: "Branch 3 — Thoppampatti (Kurudampalayam)". The map embed and directions use the owner's Google Maps pin. `BRANCHES` now has 3 entries, so the enquiry form, About, country-page branch lists and footer pick it up.
+- `Branch.postalCode` is now optional; templates print the PIN only when it is set.
+- Map card and address block added on `/contact/` and `/chess-academy-coimbatore/`. New `.maps-grid.three` CSS: 3 columns, 2 below 1100px, 1 below 820px.
+- "Two centres" changed to "three centres", with all three named, in `SITE_DESCRIPTION`, the hub (answer block, quick facts, parent questions, FAQs), the classes and kids pages, FAQ, courses, about, online classes, the India market copy, `seo-agent` FACTS, `llms.txt` and `llms-full.txt`.
+- Scope follows the owner's decision: the new branch is listed the way Sowripalayam is. No landing page, no LocalBusiness entity, no nearby-area claims, no batch or format claims. LocalBusiness schema is unchanged.
+
+**Verified**
+- `npm test`: 0 errors, 20 warnings (the same as the baseline).
+- Built HTML: no "undefined" and no empty PIN on footer, contact, about or the India page. The form has 3 branch options. No branch is added to LocalBusiness JSON-LD.
+- The Google Business Profile name "Darklight Chess Academy - Kurudampalayam" and the pin (11.0969538, 76.9335506) come from the owner's Maps link.
+
+**Not verified**
+- Street address, PIN code, opening hours, and the batches or formats offered at Thoppampatti: shown as `unavailable` or left out.
+- Layout of the 3-card map grid in a real browser.
+
 ## 2026-12-31: branch `seo-intl-local`
 **Site**
 - **Added** `/chess-classes-saibaba-colony/` (`src/pages/chess-classes-saibaba-colony.astro`). It has an answer-first block, address, map, directions, weekend and after-school batches, nearby areas (RS Puram, Vadavalli, Gandhipuram), levels and 7 FAQs, with LocalBusiness schema reusing the existing `@id`.

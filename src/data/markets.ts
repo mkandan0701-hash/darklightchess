@@ -502,9 +502,9 @@ export const baseMarkets: Market[] = [
     eyebrow: "Online Chess Classes · India",
     heroTitle: "Online Chess Classes Across <span class='gold'>India</span>",
     heroSubtitle:
-      "IST-timed live batches for students anywhere in India — and, for families in Coimbatore, the option to mix online with classes at our two centres.",
+      "IST-timed live batches for students anywhere in India — and, for families in Coimbatore, the option to mix online with classes at our three centres.",
     intro: [
-      "Darklight Chess Academy is an Indian academy based in Coimbatore, Tamil Nadu. Students elsewhere in India learn with us online in standard India-timing batches, weekday or weekend; families in Coimbatore can also attend our Saibaba Colony or Sowripalayam centres, or combine the two.",
+      "Darklight Chess Academy is an Indian academy based in Coimbatore, Tamil Nadu. Students elsewhere in India learn with us online in standard India-timing batches, weekday or weekend; families in Coimbatore can also attend our Saibaba Colony, Sowripalayam or Thoppampatti (Kurudampalayam) centres, or combine online and offline.",
       `Online classes are live with a coach on a shared digital board, as group batches or one-to-one, and follow exactly the same curriculum as our <a href="/chess-academy-coimbatore/">offline classes in Coimbatore</a>.`,
     ],
     // Answer-first upgrade added 2026-12-31 (the India page had none).
@@ -582,7 +582,7 @@ export const baseMarkets: Market[] = [
       {
         question: "Do you have offline centres outside Coimbatore?",
         answer:
-          "No. Our two physical centres are in Coimbatore — Saibaba Colony and Sowripalayam. Students in every other city learn with us online.",
+          "No. Our three physical centres are in Coimbatore — Saibaba Colony, Sowripalayam and Thoppampatti (Kurudampalayam). Students in every other city learn with us online.",
       },
       {
         question: "Do you prepare students for FIDE-rated tournaments in India?",

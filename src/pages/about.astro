@@ -28,7 +28,7 @@ const philosophy = [
 
 <BaseLayout
   title="About Us | Darklight Chess Academy, Online & Coimbatore"
-  description={`About Darklight Chess Academy: our founders, coaches and teaching approach, with two centres in Coimbatore and live online classes in ${countriesServed}+ countries.`}
+  description={`About Darklight Chess Academy: our founders, coaches and teaching approach, with three centres in Coimbatore and live online classes in ${countriesServed}+ countries.`}
   path="/about/"
   image="/assets/images/about-olympiad.jpg"
   imageAlt="At the 44th FIDE Chess Olympiad with an international chess player"
@@ -142,7 +142,7 @@ const philosophy = [
           <dt>Offline centres</dt>
           <dd>
             {BRANCHES.map((b) => (
-              <>{b.streetAddress}, {b.addressLocality} {b.postalCode}<br /></>
+              <>{b.streetAddress}, {b.addressLocality}{b.postalCode ? ` ${b.postalCode}` : ""}<br /></>
             ))}
           </dd>
           <dt>Online classes</dt>
