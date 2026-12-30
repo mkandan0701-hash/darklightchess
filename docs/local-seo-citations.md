@@ -16,7 +16,7 @@ Every "Status" cell below should be filled in by the owner after checking — th
 
 | Platform | URL | Status | Business Name | Address | Phone | Website | Login/Owner | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Google Business Profile | https://business.google.com | TODO: check if a profile already exists before creating a new one | Darklight Chess Academy | Saibaba Colony address above | +91 83001 55259 | https://www.darklightchess.com | | Most important listing. Verify the address matches 641011 exactly. Add real business hours once decided (see `docs/seo-audit.md`). |
+| Google Business Profile | https://business.google.com | EXISTS (owner confirmed 2026-12-29): optimise, do not create a second profile. Set the website link to /chess-classes-saibaba-colony/?utm_source=google&utm_medium=organic&utm_campaign=gbp-saibaba (see seo/strategy/local-seo-strategy.md §2) | Darklight Chess Academy | Saibaba Colony address above | +91 83001 55259 | https://www.darklightchess.com | | Most important listing. Verify the address matches 641011 exactly. Add real business hours once decided (see `docs/seo-audit.md`). |
 | Bing Places for Business | https://www.bingplaces.com | TODO | Darklight Chess Academy | Saibaba Colony address above | +91 83001 55259 | https://www.darklightchess.com | | Can often import directly from Google Business Profile. |
 | Apple Maps (Apple Business Connect) | https://businessconnect.apple.com | TODO | Darklight Chess Academy | Saibaba Colony address above | +91 83001 55259 | https://www.darklightchess.com | | Free; increasingly used by iPhone users for local search. |
 

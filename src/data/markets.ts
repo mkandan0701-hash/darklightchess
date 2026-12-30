@@ -395,7 +395,7 @@ export const baseMarkets: Market[] = [
         eyebrow: "Parents' concerns",
         heading: "Is chess coaching worth the cost for Canadian families?",
         paragraphs: [
-          'Activity costs weigh on many Canadian families. In a <a href="https://www.ctvnews.ca/business/inflation/article/canadian-parents-go-into-debt-reduce-expenses-to-pay-for-their-childrens-activities-nanos/" rel="noopener">Nanos survey for CTV News</a> (November 2026), 30 per cent of parents said they cut other expenses to pay for their children\'s activities and 14 per cent said they go into debt.',
+          'Activity costs weigh on many Canadian families. In a <a href="https://www.bnnbloomberg.ca/business/economics/2026/11/13/canadian-parents-go-into-debt-reduce-expenses-to-pay-for-their-childrens-activities-nanos/" rel="noopener">Nanos survey for CTV News</a> of 475 parents (November 2026), 30 per cent said they cut other expenses to pay for their children\'s activities and 14 per cent said they go into debt.',
           'That is why we publish our one-to-one price in Canadian dollars, offer a sibling discount and start every family with a free chess assessment, so you can see a real lesson before paying anything. Chess also needs no equipment beyond a computer or tablet and a board at home.',
         ],
       },

@@ -1,6 +1,6 @@
 # SEO Changelog
 
-Newest first. Earlier work is documented in `docs/seo-audit.md` (Sept), `docs/seo-report-2026-10.md` (Oct) and `docs/au-seo/`, `docs/na-seo/`, `research/europe/`.
+Newest first. **From 2026-12-29 the changelog continues in `seo/implementation/seo-changelog.md`.** Earlier work is documented in `docs/seo-audit.md` (Sept), `docs/seo-report-2026-10.md` (Oct) and `docs/au-seo/`, `docs/na-seo/`, `research/europe/`.
 
 ## 2026-12-24 — branch `seo-mobile-leadgen`
 - **Audit:** `docs/audit-2026-12-mobile/` (mobile, 9 widths, Lighthouse lab, funnel, roadmap, keyword map without volumes: Semrush had no API units).
