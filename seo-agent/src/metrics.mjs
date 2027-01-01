@@ -18,6 +18,41 @@ export function sumGsc(rows) {
   return { clicks, impressions, ctr: impressions ? clicks / impressions : null, avgPosition: pos };
 }
 
+// Google Business Profile: no API is connected, so the owner copies numbers
+// from GBP -> Performance into data/gbp-insights.csv (one row per profile per
+// week). A blank cell stays "unknown"; a profile with no row is "unavailable".
+export const GBP_PROFILES = { "saibaba-colony": "Saibaba Colony", sowripalayam: "Sowripalayam", thoppampatti: "Thoppampatti (Kurudampalayam)" };
+export const GBP_METRICS = [["profile_views", "Views"], ["searches", "Searches"], ["calls", "Calls"], ["direction_requests", "Directions"], ["website_clicks", "Website clicks"], ["rating", "Rating"], ["review_count", "Reviews"]];
+const GBP_REQ = "No row in seo-agent/data/gbp-insights.csv. Copy last full week from GBP -> Performance (see seo-agent/data/gbp-insights-howto.md).";
+
+export function collectGbp(csvText, reportDate = today()) {
+  const rows = parseCsv(csvText).filter((r) => GBP_PROFILES[r.profile] && /^\d{4}-\d\d-\d\d$/.test(r.period_end));
+  const num = (v) => (v !== undefined && v.trim() !== "" && Number.isFinite(Number(v)) ? Number(v) : U);
+  const pick = (r) => r && { periodStart: r.period_start, periodEnd: r.period_end, ...Object.fromEntries(GBP_METRICS.map(([k]) => [k, num(r[k])])) };
+  const profiles = {};
+  for (const id of Object.keys(GBP_PROFILES)) {
+    const mine = rows.filter((r) => r.profile === id).sort((a, b) => a.period_end.localeCompare(b.period_end));
+    // A row older than 14 days was not updated this week: show it, flagged, but keep it out of totals.
+    const stale = mine.length > 0 && (Date.parse(reportDate) - Date.parse(mine.at(-1).period_end)) / 864e5 > 14;
+    profiles[id] = mine.length ? { status: "measured (manual entry)", stale, latest: pick(mine.at(-1)), previous: pick(mine.at(-2)) ?? null } : { status: "unavailable", requirement: GBP_REQ };
+  }
+  const any = Object.values(profiles).some((p) => p.status !== "unavailable");
+  return { status: any ? "measured (manual entry)" : "unavailable", source: "GBP Performance, entered by owner", profiles };
+}
+
+function gbpSection(g) {
+  const lines = ["## Google Business Profile (Coimbatore, manual entry from GBP Performance)"];
+  if (!g || g.status === "unavailable") return [...lines, `Unavailable. ${GBP_REQ}`].join("\n");
+  lines.push("", `| Profile | Period | ${GBP_METRICS.map(([, l]) => l).join(" | ")} |`, `|---|---|${GBP_METRICS.map(() => "---|").join("")}`);
+  for (const [id, p] of Object.entries(g.profiles)) {
+    if (p.status === "unavailable") { lines.push(`| ${GBP_PROFILES[id]} | unavailable |${GBP_METRICS.map(() => " |").join("")}`); continue; }
+    const cell = (k) => { const c = p.latest[k], pv = p.previous?.[k]; const d = k === "rating" ? 1 : 0; return typeof pv === "number" && typeof c === "number" ? `${f(c, d)} (${pct(c, pv)})` : f(c, d); };
+    lines.push(`| ${GBP_PROFILES[id]} | ${p.latest.periodStart}–${p.latest.periodEnd}${p.stale ? " (stale: not updated)" : ""} | ${GBP_METRICS.map(([k]) => cell(k)).join(" | ")} |`);
+  }
+  lines.push("", "Change in brackets is against that profile's previous entry. Profiles missing from the CSV are unavailable, not zero.");
+  return lines.join("\n");
+}
+
 export async function collectMetrics() {
   const week = isoWeek(), date = today();
   const m = { week, date, search: { status: "unavailable" }, analytics: { status: "unavailable" }, backlinks: { status: "unavailable" }, content: {}, technical: {}, keywords: {} };
@@ -58,6 +93,8 @@ export async function collectMetrics() {
 
   const bl = ahrefsStatus();
   m.backlinks = bl.status === "ok" ? { status: "token-present", note: "Ahrefs fetch not implemented in this build; see automation-setup.md" } : { status: "unavailable", requirement: bl.requirement, referringDomains: U };
+
+  m.gbp = collectGbp(readText(join(DATA, "gbp-insights.csv")), date);
 
   const kws = parseCsv(readText(join(DATA, "keywords.csv")));
   m.keywords = { tracked: kws.length, discoveredThisWeek: kws.filter((k) => k.date_discovered >= weekStart(date)).length, withKnownVolume: kws.filter((k) => k.volume && k.volume !== U && k.volume !== "unknown").length };
@@ -136,6 +173,7 @@ export function weeklyReport(cur, prev) {
     "", "## Organic traffic and leads (GA4, last 7 days)",
     a.status === "measured" ? [`- Organic sessions: ${a.organicSessions} (last week ${f(pa?.organicSessions)})`, `- Form submissions (generate_lead): ${a.formSubmissions}`, `- WhatsApp clicks: ${a.whatsappClicks}`, `- Demo bookings: ${a.demoBookings}`,
       `- Conversion rate (leads/sessions): ${typeof a.formSubmissions === "number" && a.organicSessions ? ((a.formSubmissions / a.organicSessions) * 100).toFixed(2) + "%" : U}`].join("\n") : `Unavailable. ${a.requirement}`,
+    "", gbpSection(cur.gbp),
     ...Object.entries(cur.markets ?? {}).flatMap(([name, mk]) => ["", marketSection(name, mk, prev?.markets?.[name])]),
     "", "## Backlinks / referring domains", cur.backlinks.status === "unavailable" ? `unknown. ${cur.backlinks.requirement}` : cur.backlinks.note,
     "", "## Content and keywords (counted from the repo)",
@@ -146,10 +184,18 @@ export function weeklyReport(cur, prev) {
   ].join("\n") + "\n";
 }
 
+// Sum of one GBP metric across profiles for a week; null if any profile lacks it.
+const gbpTotal = (h, k) => {
+  const ps = Object.values(h.gbp?.profiles ?? {});
+  if (!ps.length || ps.some((p) => p.stale || typeof p.latest?.[k] !== "number")) return null;
+  return ps.reduce((a, p) => a + p.latest[k], 0);
+};
+
 export function monthlyRollup(history) {
   const last4 = history.slice(-4), prev4 = history.slice(-8, -4);
   const tot = (arr, fn) => (arr.length && arr.every((h) => typeof fn(h) === "number") ? arr.reduce((a, h) => a + fn(h), 0) : null);
-  const rows = [["Clicks", (h) => (h.search.status === "measured" ? h.search.clicks : null)], ["Impressions", (h) => (h.search.status === "measured" ? h.search.impressions : null)], ["Organic sessions", (h) => (h.analytics.status === "measured" ? h.analytics.organicSessions : null)], ["Form submissions", (h) => (h.analytics.status === "measured" ? h.analytics.formSubmissions : null)], ["WhatsApp clicks", (h) => (h.analytics.status === "measured" ? h.analytics.whatsappClicks : null)]];
+  const rows = [["Clicks", (h) => (h.search.status === "measured" ? h.search.clicks : null)], ["Impressions", (h) => (h.search.status === "measured" ? h.search.impressions : null)], ["Organic sessions", (h) => (h.analytics.status === "measured" ? h.analytics.organicSessions : null)], ["Form submissions", (h) => (h.analytics.status === "measured" ? h.analytics.formSubmissions : null)], ["WhatsApp clicks", (h) => (h.analytics.status === "measured" ? h.analytics.whatsappClicks : null)],
+    ...[["GBP calls", "calls"], ["GBP direction requests", "direction_requests"], ["GBP website clicks", "website_clicks"]].map(([l, k]) => [l, (h) => gbpTotal(h, k)])];
   return [`# Monthly comparison (last ${last4.length} weeks vs previous ${prev4.length})`, "", "| Metric | Last 4 weeks | Previous 4 weeks | Change |", "|---|---|---|---|",
     ...rows.map(([l, fn]) => `| ${l} | ${f(tot(last4, fn))} | ${f(tot(prev4, fn))} | ${pct(tot(last4, fn), tot(prev4, fn))} |`), "", "unknown = a week in the window had no measured data."].join("\n") + "\n";
 }

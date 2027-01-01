@@ -37,7 +37,7 @@ The owner confirmed a GBP exists. Work through this list in the GBP dashboard; n
 10. **Q&A:** seed with real questions parents asked on WhatsApp, answered by the owner.
 11. **Reviews:** ask every family after their first month, in person and with a short WhatsApp link. **Never** incentivise, gate or write reviews. Reply to every review.
 12. **Send the GBP URL** so it can be added to `SOCIALS`/`sameAs` in `src/consts.ts`. That links the website entity to the Maps entity.
-13. **Record** rating and review count monthly in the weekly report (Local section). A search-result summary claimed "4.9 from 32 reviews"; this has not been verified, so don't quote it until confirmed.
+13. **Record** the Performance numbers (views, searches, calls, directions, website clicks) plus rating and review count **weekly**, for all three profiles, in `seo-agent/data/gbp-insights.csv` (steps: `seo-agent/data/gbp-insights-howto.md`). The weekly report reads that file. A search-result summary claimed "4.9 from 32 reviews"; this has not been verified, so don't quote it until confirmed.
 
 ## 3. NAP consistency
 - **Canonical website URL everywhere:** `https://www.darklightchess.com` (fixed in `docs/local-seo-citations.md` on 2026-12-31; the doc had the bare domain).

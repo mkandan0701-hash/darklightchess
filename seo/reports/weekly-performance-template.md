@@ -5,7 +5,7 @@ Copy to `seo/reports/weekly/YYYY-Www.md` each Sunday. Extends `reports/weekly-re
 **Rule:** every number is labelled **M** (measured, source named), **E** (estimate, method stated) or **UNAVAILABLE** (why). Never fill a cell from memory or a guess.
 
 ## 0. Data connections this week
-GSC: ___ · GA4 (`PUBLIC_GA4_ID` live?): ___ · Bing Webmaster: ___ · GBP Insights: ___ · CRM export: ___ · Keyword/backlink tool: ___
+GSC: ___ · GA4 (`PUBLIC_GA4_ID` live?): ___ · Bing Webmaster: ___ · GBP Insights: manual (`seo-agent/data/gbp-insights.csv` updated? Y/N) · CRM export: ___ · Keyword/backlink tool: ___
 
 ## 1. Search overview (GSC, last 7 days vs previous 7 and 4 weeks ago)
 | Metric | This week | Δ wk | Δ 4 wk | Source |
@@ -31,11 +31,16 @@ GSC: ___ · GA4 (`PUBLIC_GA4_ID` live?): ___ · Bing Webmaster: ___ · GBP Insig
 | Other | | | | | | | | | |
 
 ## 3. Coimbatore local
+**Google Business Profile** (copy from `seo-agent/data/gbp-insights.csv`; how to fill it: `seo-agent/data/gbp-insights-howto.md`). Write the change against the previous week in brackets.
+
+| Profile | Period | Views | Searches | Calls | Directions | Website clicks | Rating | Reviews |
+|---|---|---|---|---|---|---|---|---|
+| Saibaba Colony | | | | | | | | |
+| Sowripalayam | | | | | | | | |
+| Thoppampatti (Kurudampalayam) | | | | | | | | |
+
 | Metric | This week | Δ | Source |
 |---|---|---|---|
-| GBP profile views / searches | | | GBP Insights |
-| GBP calls / direction requests / website clicks | | | GBP Insights |
-| GBP rating and review count | | | GBP |
 | Impressions + clicks: /chess-classes-saibaba-colony/, /chess-academy-coimbatore/, /chess-classes-coimbatore/, /chess-classes-for-kids-coimbatore/ | | | GSC |
 | Offline leads (CRM `Mode: Offline`) / with branch set | | | CRM |
 | Local pack position for 5 tracked queries (from a Coimbatore device) | | | manual |

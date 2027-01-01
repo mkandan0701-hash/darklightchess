@@ -2,6 +2,18 @@
 
 Newest first. Earlier history: `docs/seo-changelog.md`. Each entry lists what changed, what was verified and what was not.
 
+## 2027-01-01: branch `gbp-tracking`: Google Business Profile tracking
+- **New** `seo-agent/data/gbp-insights.csv` (header only, no data) and `gbp-insights-howto.md`, for weekly manual entry from GBP → Performance for the 3 profiles (Saibaba Colony, Sowripalayam, Thoppampatti/Kurudampalayam).
+- `seo-agent/src/metrics.mjs`:
+  - `collectGbp()` stores `gbp` in each week's metrics JSON.
+  - The weekly report has a GBP table per profile, with the change against the previous entry.
+  - The monthly rollup adds GBP calls, direction requests and website clicks.
+  - Rows older than 14 days are flagged stale and kept out of totals. Blank cells show `unknown`, and a profile with no row shows `unavailable`.
+- `seo/reports/weekly-performance-template.md` §0 and §3: per-profile GBP table. `seo/strategy/local-seo-strategy.md` §2.13: weekly, all profiles.
+
+**Verified:** report output tested in isolation with an empty CSV (GBP section `unavailable`), with dummy rows in a scratch test that were not committed (table, change, stale flag, blank → `unknown`), and with an old metrics JSON that has no `gbp` (no crash; rollup shows `unknown`). `npm test` unchanged.
+**Not verified:** no real GBP numbers yet. The Saibaba Colony profile's rating/review count ("4.9 from 32" in an earlier search summary) is still unconfirmed.
+
 ## 2026-12-31: branch `branch-thoppampatti`: third Coimbatore branch
 **Site**
 - **Added** `BRANCH_THOPPAMPATTI` in `src/consts.ts`: "Branch 3 — Thoppampatti (Kurudampalayam)". The map embed and directions use the owner's Google Maps pin. `BRANCHES` now has 3 entries, so the enquiry form, About, country-page branch lists and footer pick it up.
